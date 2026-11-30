@@ -11,7 +11,7 @@ import { FURNITURE_BY_ITEM } from '../data/furniture';
 import { FINDS } from '../data/fossils';
 import { NPC_BY_ID } from '../data/npcs';
 import { RARE_BAND } from '../data/wardrobe';
-import { activeWish, askWish, canFolkDance, checkWishLetter, folkDance, fulfillWish, matchesNeed, wardrobeFor, wishProgress, wishTeaser } from './wishes';
+import { activeWish, askWish, canFolkDance, checkWishLetter, folkDance, fulfillWish, matchesNeed, ownsLei, wardrobeFor, wearLei, wishProgress, wishTeaser } from './wishes';
 import { Session } from './session';
 
 vi.mock('../gfx/items', () => ({ itemIconUrl: () => '' }));
@@ -179,6 +179,37 @@ describe('Herzenswünsche – Phase 2', () => {
     expect(r.lines.join(' ')).toContain('Matcha');
     expect(s.data!.money).toBe(500);
     expect(s.data!.flags['wunsch-jens-urlaub-japan']).toBe(true);
+  });
+
+  it('Jens: der Urlaub ist eine Reise (Abblende mit Text); bei Hawaii kommt Lina mit Blumenkette zurück', () => {
+    const s = newSession();
+    s.data!.flags[wishFlag('jens-aquarium')] = true;
+    s.data!.money = 2000;
+    addItem(s.data!.inventory, 'ruehrei', 1, maxStackOf);
+    addItem(s.data!.inventory, 'obstsalat', 1, maxStackOf);
+    expect(ownsLei(s)).toBe(false);
+    const r = fulfillWish(s, 'jens', 'hawaii')!;
+    expect(r.trip).toContain('Hawaii');
+    expect(r.lei).toBe(true);
+    expect(ownsLei(s)).toBe(true);
+    wearLei(s, true);
+    expect(s.data!.player.appearance.lei).toBe(true);
+    wearLei(s, false);
+    expect(s.data!.player.appearance.lei).toBeUndefined();
+  });
+
+  it('Jens: Japan ist auch eine Reise, aber ohne Blumenkette', () => {
+    const s = newSession();
+    s.data!.flags[wishFlag('jens-aquarium')] = true;
+    s.data!.money = 2000;
+    addItem(s.data!.inventory, 'ruehrei', 1, maxStackOf);
+    addItem(s.data!.inventory, 'obstsalat', 1, maxStackOf);
+    const r = fulfillWish(s, 'jens', 'japan')!;
+    expect(r.trip).toContain('Japan');
+    expect(r.lei).toBeUndefined();
+    expect(ownsLei(s)).toBe(false);
+    wearLei(s, true);
+    expect(s.data!.player.appearance.lei).toBeUndefined();
   });
 
   it('Lars: Wolframit gegen sein Lieblingsbuch', () => {

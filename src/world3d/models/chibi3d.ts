@@ -916,6 +916,21 @@ export class Chibi3D {
       this.body.add(chain);
     }
 
+    // Hawaii-Blumenkette: ein Kranz aus kleinen Blüten außen um den Kragen des Oberteils (auch über Oversize-Sweatshirts), vorne etwas tiefer
+    if (a.lei) {
+      const colors = ['#f7a8be', '#ffd38f', '#fff6e8', '#f4a37a', '#e88ab8'];
+      const n = 18;
+      const rx = Math.max(topR * 0.8, taper * ssx) + 0.012;
+      const rz = Math.max(topR * 0.8, taper * ssz) + 0.012;
+      const top = Math.min(neckY, sy + ssy / 2);
+      for (let i = 0; i < n; i++) {
+        const ang = (i / n) * Math.PI * 2;
+        const front = Math.max(0, Math.cos(ang)); // vorne (z+) hängt die Kette tiefer
+        const flower = part(sphereLow, colors[i % colors.length], 0.034, 0.026, 0.034, Math.sin(ang) * rx * (1 + front * 0.05), top - 0.005 - front * 0.07, Math.cos(ang) * rz * (1 + front * 0.12));
+        this.body.add(flower);
+      }
+    }
+
     // Arme (Drehpunkt an der Schulter)
     const shoulderY = this.hipY + torso * 0.92;
     const sleeve = o === 'weste' ? a.accentColor : top;

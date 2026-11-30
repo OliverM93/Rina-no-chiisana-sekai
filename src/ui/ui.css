@@ -2392,6 +2392,22 @@ body:has(.dialog-layer) .decor-bar {
   opacity: 1;
 }
 
+/* Text auf der Abblende (Reise mit Jens) – mittig, über dem Schwarz */
+.fade-caption {
+  position: fixed;
+  left: 50%;
+  top: 46%;
+  transform: translateX(-50%);
+  width: min(620px, calc(100% - 48px));
+  text-align: center;
+  color: var(--ui-panel);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.5;
+  pointer-events: none;
+  z-index: 6;
+}
+
 /* ---------------------------------------------------------------- M8a: Lautstärke */
 
 .menu-volume {

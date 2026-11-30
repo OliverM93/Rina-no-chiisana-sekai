@@ -48,6 +48,8 @@ export interface Appearance {
   band?: string;
   /** feine Halskette (nur Bewohner, z. B. Mo) */
   chain?: boolean;
+  /** Hawaii-Blumenkette (Lina, nach dem Urlaub mit Jens) */
+  lei?: boolean;
 }
 
 export interface Option<T> {
@@ -256,6 +258,7 @@ export function normalizeAppearance(raw: unknown, fallback: Appearance = DEFAULT
     shoes: pick(r.shoes, SHOES, fallback.shoes),
     faceShape: pick(r.faceShape, FACE_SHAPES, fallback.faceShape),
     ...((typeof r.chain === 'boolean' ? r.chain : fallback.chain) ? { chain: true } : {}),
+    ...((typeof r.lei === 'boolean' ? r.lei : fallback.lei) ? { lei: true } : {}),
   };
 }
 
@@ -280,6 +283,7 @@ export function appearanceKey(a: Appearance): string {
     a.scarf,
     a.earrings ? 1 : 0,
     a.chain ? 1 : 0,
+    a.lei ? 1 : 0,
     a.shoes,
     a.faceShape,
   ].join('|');

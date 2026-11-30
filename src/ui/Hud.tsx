@@ -44,12 +44,19 @@ export function Hud({ session }: { session: Session }) {
   useEffect(() => session.bus.on('overlay:stars', setStars), [session]);
   const [fade, setFade] = useState(false);
   useEffect(() => session.bus.on('overlay:fade', setFade), [session]);
+  const [caption, setCaption] = useState<string | null>(null);
+  useEffect(() => session.bus.on('overlay:caption', setCaption), [session]);
   return (
     <>
       {/* Regenbogen nur draußen – drinnen sieht man keinen Himmel */}
       {weather.rainbow && !inside && <div class="rainbow-overlay" aria-hidden="true" />}
       {stars && <StarsOverlay season={season} />}
       <div class={`door-fade ${fade ? 'on' : ''}`} aria-hidden="true" />
+      {caption && fade && (
+        <div class="fade-caption pop-in" aria-hidden="true">
+          {caption}
+        </div>
+      )}
       {isFireworkTime(now) && !inside && <FireworksOverlay />}
       <div class="hud-clock pop-in">
         <div class="hud-time">

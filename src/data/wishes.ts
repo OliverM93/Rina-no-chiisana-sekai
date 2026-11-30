@@ -47,7 +47,20 @@ export interface WishDef {
   /** Rezept, das Lina lernt, sobald der Bewohner von seinem Wunsch erzählt */
   recipe?: string;
   /** Wunsch mit Wahl (z. B. Hawaii oder Japan): Danke-Szene und Geschenk hängen von der Wahl ab */
-  options?: ReadonlyArray<{ id: string; label: string; done: readonly string[]; rewardItems: ReadonlyArray<{ itemId: string; count: number }> }>;
+  options?: ReadonlyArray<WishOption>;
+  /** Reise-Wunsch: Abblenden, kurzer Text während der Reise, Aufblenden – erst dann die Danke-Szene */
+  trip?: boolean;
+}
+
+export interface WishOption {
+  id: string;
+  label: string;
+  done: readonly string[];
+  rewardItems: ReadonlyArray<{ itemId: string; count: number }>;
+  /** Text, während das Bild abgeblendet ist (Reise) */
+  tripText?: string;
+  /** Lina kommt mit einer Hawaii-Blumenkette zurück (trägt sie gleich; abnehmen unter „Aussehen ändern“) */
+  lei?: boolean;
 }
 
 /** Flag einer gewählten Option */
@@ -317,12 +330,15 @@ export const WISHES_2: readonly WishDef[] = [
     needs: [{ category: 'essen', count: 2, label: 'Reiseproviant (zwei Gerichte)' }],
     stars: 1500,
     done: [],
+    trip: true,
     options: [
       {
         id: 'hawaii',
         label: '🌺 Hawaii',
+        tripText: '✈️ Zwei Wochen Hawaii … Sonne, Brandung und Jens im Blumenhemd. 🌺',
+        lei: true,
         done: [
-          'Aloha! Blumenketten, Brandung, ein Sonnenuntergang wie von mir gemalt – und ich hab mich sofort verbrannt. Stilvoll natürlich!',
+          'Aloha! Blumenketten, Brandung, ein Sonnenuntergang wie von mir gemalt – und ich hab mich sofort verbrannt. Stilvoll natürlich! Deine Blumenkette steht dir übrigens fabelhaft.',
           'Du hast im Meer geplanscht, ich hab Skizzen gemacht. Und ein Kellner hat „Lina“ auf deinen Becher geschrieben. Mit Herz.',
           'Ich hab dir eine Tasse mitgebracht. Und mir ein Hemd gekauft, das nie wieder jemand sehen darf. Merci!',
         ],
@@ -331,6 +347,7 @@ export const WISHES_2: readonly WishDef[] = [
       {
         id: 'japan',
         label: '🗾 Japan',
+        tripText: '✈️ Zwei Wochen Japan … Tempel, Matcha und Rehe, die sich verbeugen. 🗾',
         done: [
           'Konnichiwa! Du hast tatsächlich ein bisschen Japanisch gesprochen. Ich hab nur genickt und gelächelt. Das reicht meistens.',
           'Tempel, Tee und Rehe, die sich verbeugen. Wir haben stundenlang Matcha getrunken und kein Wort gesagt. Ein Wunder!',
