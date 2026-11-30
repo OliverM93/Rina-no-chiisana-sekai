@@ -1,12 +1,16 @@
 /**
  * Titelbildschirm über der schwebenden Dorfansicht.
  */
+import { useState } from 'preact/hooks';
 import type { Session } from '../game/session';
 import { pickTextFile } from './files';
+import { IntroScreen, introSeen } from './IntroScreen';
 import { showToast, ui } from './store';
 
 export function TitleScreen({ session }: { session: Session }) {
   const hasSave = session.hasSave();
+  // Olis Gruß: beim allerersten Start von selbst, sonst über den Knopf
+  const [intro, setIntro] = useState(() => !introSeen());
 
   const continueGame = () => {
     if (session.continueGame()) ui.set({ screen: 'playing' });
@@ -42,6 +46,8 @@ export function TitleScreen({ session }: { session: Session }) {
     showToast(`Willkommen zurück in ${result.data.villageName}! 💕`);
   };
 
+  if (intro) return <IntroScreen onDone={() => setIntro(false)} />;
+
   return (
     <div class="title-layer">
       <div class="title-logo pop-in">
@@ -63,6 +69,9 @@ export function TitleScreen({ session }: { session: Session }) {
         </button>
         <button class="btn ghost" onClick={load}>
           Spielstand aus Datei laden
+        </button>
+        <button class="btn ghost" onClick={() => setIntro(true)}>
+          💌 Olis Gruß
         </button>
       </div>
     </div>

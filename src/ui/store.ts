@@ -25,6 +25,8 @@ export interface UIState {
   /** Tasche, Verkaufskiste, Briefkasten, Geschenk-Auswahl */
   panel: UiPanel | null;
   toast: { id: number; text: string; icon?: string } | null;
+  /** Olis Gruß (Intro) aus dem Spielmenü geöffnet */
+  intro: boolean;
 }
 
 type Listener = (s: UIState) => void;
@@ -39,6 +41,7 @@ class UIStore {
     confirm: null,
     panel: null,
     toast: null,
+    intro: false,
   };
 
   set(patch: Partial<UIState>) {
@@ -75,7 +78,7 @@ export function useSessionVersion(session: Session): number {
 /** Hält `session.uiBlocking` passend zum Oberflächenzustand. */
 export function connectBlocking(session: Session) {
   const sync = (s: UIState) => {
-    session.uiBlocking = s.screen !== 'playing' || s.menuOpen || s.dialog !== null || s.confirm !== null || s.panel !== null;
+    session.uiBlocking = s.screen !== 'playing' || s.menuOpen || s.dialog !== null || s.confirm !== null || s.panel !== null || s.intro;
   };
   sync(ui.state);
   ui.subscribe(sync);
