@@ -12,6 +12,7 @@ import { DialogBox } from './DialogBox';
 import { Hud } from './Hud';
 import { Menu } from './Menu';
 import { TitleScreen } from './TitleScreen';
+import { IntroScreen } from './IntroScreen';
 import { InventoryPanel } from './InventoryPanel';
 import { MailPanel } from './MailPanel';
 import { CollectionBook } from './CollectionBook';
@@ -54,7 +55,7 @@ export function App({ session }: { session: Session }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const s = ui.state;
-      const free = s.screen === 'playing' && !s.menuOpen && !s.dialog && !s.confirm && !s.panel;
+      const free = s.screen === 'playing' && !s.menuOpen && !s.dialog && !s.confirm && !s.panel && !s.intro;
       const typing = document.activeElement instanceof HTMLInputElement;
       if (e.code === 'Escape' && free && session.decorActive) session.bus.emit('decor:command', { kind: 'stop' });
       else if (e.code === 'Escape' && free) ui.set({ menuOpen: true });
@@ -132,6 +133,7 @@ export function App({ session }: { session: Session }) {
       )}
       {state.screen === 'playing' && <Hud session={session} />}
       {state.menuOpen && <Menu session={session} />}
+      {state.intro && <IntroScreen onDone={() => ui.set({ intro: false })} />}
       {state.panel?.kind === 'mail' && <MailPanel session={session} />}
       {state.panel?.kind === 'book' && <CollectionBook session={session} />}
       {state.panel?.kind === 'catalog' && <CatalogPanel session={session} />}

@@ -129,6 +129,9 @@ export function Menu({ session }: { session: Session }) {
           <button class="btn" onClick={() => setHelp(!help)} aria-expanded={help}>
             ❓ Steuerung
           </button>
+          <button class="btn" onClick={() => ui.set({ menuOpen: false, intro: true })}>
+            💌 Olis Gruß
+          </button>
         </div>
         {help && (
           <div class="help">

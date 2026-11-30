@@ -13,11 +13,18 @@ interface Props {
   angle: number;
   /** Jahreszeit im Dorf (für Schuhe „je nach Jahreszeit“) */
   season?: Season;
+  /** Zähler: jede Erhöhung lässt die Figur einmal winken (z. B. im Intro) */
+  wave?: number;
+  /** eigene CSS-Klasse für die Leinwand (Standard: kleine Vorschau) */
+  className?: string;
 }
 
-export function Preview3D({ appearance, angle, season = 'sommer' }: Props) {
+/** Dauer eines Winkens (Sekunden) */
+const WAVE_TIME = 1.6;
+
+export function Preview3D({ appearance, angle, season = 'sommer', wave = 0, className = 'preview-canvas' }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const state = useRef<{ chibi: Chibi3D; renderer: THREE.WebGLRenderer; angle: number } | null>(null);
+  const state = useRef<{ chibi: Chibi3D; renderer: THREE.WebGLRenderer; angle: number; waveLeft: number } | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -36,7 +43,7 @@ export function Preview3D({ appearance, angle, season = 'sommer' }: Props) {
     camera.lookAt(0, 0.5, 0);
     const chibi = new Chibi3D(appearance, season);
     scene.add(chibi.root);
-    state.current = { chibi, renderer, angle };
+    state.current = { chibi, renderer, angle, waveLeft: wave > 0 ? WAVE_TIME : 0 };
     let t = 0;
     let blinkIn = 2;
     let blink = 0;
@@ -52,7 +59,9 @@ export function Preview3D({ appearance, angle, season = 'sommer' }: Props) {
       if (!st) return;
       const r = chibi.root.rotation.y;
       chibi.root.rotation.y = r + (st.angle - r) * 0.15;
-      chibi.pose({ step: 0, moving: false, running: false, sitting: false, blink: blink > 0, t });
+      st.waveLeft = Math.max(0, st.waveLeft - 1 / 60);
+      const waving = st.waveLeft > 0 ? 1 - st.waveLeft / WAVE_TIME : undefined;
+      chibi.pose({ step: 0, moving: false, running: false, sitting: false, blink: blink > 0, t, wave: waving });
       renderer.render(scene, camera);
     });
     return () => {
@@ -71,5 +80,9 @@ export function Preview3D({ appearance, angle, season = 'sommer' }: Props) {
     if (state.current) state.current.angle = angle;
   }, [angle]);
 
-  return <canvas ref={canvasRef} class="preview-canvas" />;
+  useEffect(() => {
+    if (state.current && wave > 0) state.current.waveLeft = WAVE_TIME;
+  }, [wave]);
+
+  return <canvas ref={canvasRef} class={className} />;
 }
