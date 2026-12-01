@@ -102,8 +102,9 @@ export const VILLAGE_OBJECTS: readonly MapObjectDef[] = [
   { id: 'laterne-platz-3', kind: 'lantern', x: 23, y: 22 },
   { id: 'laterne-platz-4', kind: 'lantern', x: 31, y: 22 },
   { id: 'bank-platz', kind: 'bench', x: 29, y: 22 },
-  // Punschstand neben dem Weihnachtsbaum – steht nur im Dezember bis Weihnachten (virtuelles Flag)
-  { id: 'punschstand', kind: 'stall', x: 29, y: 19, requires: 'adventszeit' },
+  // Punschstand – steht nur im Dezember bis Weihnachten (virtuelles Flag). Östlich vom Dorfplatz auf der Wiese, südlich vom Weg
+  // zur Brücke: auf dem Platz stand er dem Samenstand im Weg.
+  { id: 'punschstand', kind: 'stall', x: 33, y: 21, requires: 'adventszeit' },
 
   // Christins Samenstand (Samen für Linas Beet) – steht, sobald Olaf & Christin eingezogen sind. Er steht auf der
   // Ostseite des Dorfplatzes: Die Kamera schaut schräg von Süden, hohe Stände würden sonst die Fassade dahinter (Praxis!) verdecken.
