@@ -107,6 +107,7 @@ const list: ItemDef[] = [
   { id: 'airfryer-pommes', name: 'AirFryer-Pommes', plural: 'Portionen AirFryer-Pommes', category: 'essen', price: 90, description: 'Goldgelb und knusprig, mit ganz wenig Öl. Oma hat erst „pfui“ gesagt – und dann die Hälfte gegessen.' },
   { id: 'kohlchips', name: 'Knusprige Kohlchips', plural: 'Schälchen Kohlchips', category: 'essen', price: 70, description: 'Kohlblätter mit etwas Salz und Paprika, knusprig aus dem AirFryer. Lars nennt sie „ärztlich vertretbare Chips“.' },
   { id: 'krautsalat', name: 'Krautsalat', plural: 'Schüsseln Krautsalat', category: 'essen', price: 80, description: 'Fein gehobelter Kohl mit Karotte und einem Hauch Essig. Gehört zu Rippchen wie Winston zu Lina.' },
+  { id: 'omas-gruenkohl', name: 'Omas Grünkohl', plural: 'Teller Omas Grünkohl', category: 'essen', price: 220, description: 'Grünkohl mit Kartoffeln und Rippchen, nach Oma Giselas Rezept aus Dessau. Je länger er zieht, desto besser. „Und nicht sparen!“' },
   { id: 'kohleintopf', name: 'Kohleintopf', plural: 'Teller Kohleintopf', category: 'essen', price: 170, description: 'Kohl, Kartoffeln und Karotten, lange geschmort. Wärmt von innen. Oma sagt: „So hat man das in Dessau gemacht.“' },
   { id: 'kuerbissuppe', name: 'Kürbissuppe', plural: 'Teller Kürbissuppe', category: 'essen', price: 200, description: 'Cremig, orange, mit einem Zweig Thymian. Das Beste an kalten Tagen.' },
   // Aus der Kochshow

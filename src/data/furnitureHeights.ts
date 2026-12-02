@@ -135,6 +135,7 @@ export const FURNITURE_HEIGHTS: Readonly<Record<string, number>> = {
   'poster-grusel': 0.93,
   'poster-kaffee': 0.95,
   'poster-verlorene-autobahn': 0.95,
+  'poster-sumo': 0.95,
   'priesterkalender': 0.78,
   'regal': 0.95,
   'reisekoffer': 0.32,

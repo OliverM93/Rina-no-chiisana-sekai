@@ -147,11 +147,13 @@ export function fulfillWish(session: Session, npcId: string, optionId?: string):
   data.flags[wishToldFlag(w.id)] = true;
   data.world.dates[`wunsch-datum-${w.id}`] = session.today(); // z. B. für Pater Matteos Briefe
   if (option) data.flags[wishOptionFlag(w.id, option.id)] = true;
+  if (w.recipe) learnRecipe(session, w.recipe); // falls Lina den Wunsch erfüllt, ohne vorher nachzufragen
   const lines = [...(option ? option.done : w.done), ...addFriendship(session, npcId, WISH_FRIENDSHIP)];
   const rewards = [...(option ? option.rewardItems : (w.rewardItems ?? []))].map((r) => ({ ...r }));
   session.changed();
   session.save();
-  return { lines, rewards, ...(w.trip && option?.tripText ? { trip: option.tripText } : {}), ...(option?.lei ? { lei: true } : {}) };
+  const tripText = option?.tripText ?? w.tripText;
+  return { lines, rewards, ...(w.trip && tripText ? { trip: tripText } : {}), ...(option?.lei ? { lei: true } : {}) };
 }
 
 /** Kleiderschrank eines Bewohners – Olis seltenes Tourshirt kommt dazu, sobald sein Wunsch erfüllt ist */

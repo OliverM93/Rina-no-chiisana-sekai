@@ -195,6 +195,30 @@ const MOTIFS: Record<PosterMotif, (ctx: C, w: number, h: number) => void> = {
       ctx.fill();
     }
   },
+  sumo: (ctx, w, h) => {
+    // zwei runde Ringer im Kreis (Dohyō), mit Mawashi und Haarknoten
+    ctx.strokeStyle = '#a8602e';
+    ctx.lineWidth = Math.max(2, w * 0.02);
+    ctx.beginPath();
+    ctx.ellipse(w * 0.5, h * 0.7, w * 0.42, h * 0.1, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    for (const [x, dir] of [[0.36, 1], [0.64, -1]] as const) {
+      const cx = w * x;
+      ctx.fillStyle = '#f2c9a0';
+      ctx.beginPath();
+      ctx.ellipse(cx, h * 0.55, w * 0.13, h * 0.13, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(cx + dir * w * 0.04, h * 0.37, w * 0.07, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#2a2a30';
+      ctx.beginPath();
+      ctx.arc(cx + dir * w * 0.02, h * 0.31, w * 0.025, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = dir > 0 ? '#c9302c' : '#3a4a8a';
+      ctx.fillRect(cx - w * 0.12, h * 0.58, w * 0.24, h * 0.05);
+    }
+  },
   kultfilm: (ctx, w, h) => {
     // Schwarz-Weiß: Autobahn bei Nacht, Mittelstreifen laufen zum Fluchtpunkt, Scheinwerferkegel im Nebel
     const vx = w * 0.5;
