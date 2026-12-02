@@ -7,6 +7,9 @@
   Werkbank/Küche/Apotheke, Feste inklusive Winterzauber, Klang (Musik, Stimmen, Geräusche), Spielstand mit Migrationen.
 - **Qualitätssicherung:** 36 Testdateien (217 Tests) inkl. Durchlauf-Test der ganzen Geschichte; CI prüft jeden Pull
   Request (Typecheck, Tests, Build); jeder Merge nach `main` wird automatisch auf GitHub Pages veröffentlicht.
+- ✅ **Desktop-App (Dez. 2026):** Das Spiel läuft standalone als App auf Mac und Windows (Electron, `desktop/`), gebaut über
+  GitHub Actions („Desktop-App“). Spielstand dauerhaft im App-Ordner, Laptop-Wechsel per Export/Import (kein automatischer
+  Abgleich – bewusst). Details: [`desktop-app.md`](desktop-app.md).
 - **Als Nächstes denkbar:** Fotomodus & Tagebuch, Oma Giselas Geburtstag (Datum offen), Blumen-Kreuzungen,
   siehe „Ideen-Parkplatz“ und „Offene Fragen“ unten.
 - **Game Design:** Wissensbasis in [`game-design/`](game-design/README.md) mit Analyse und priorisierter

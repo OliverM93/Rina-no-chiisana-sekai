@@ -14,7 +14,7 @@ export const INTRO_LINES: readonly string[] = [
   'Die ein oder andere Person wirst du wiedererkennen.',
   'Je nach Monat und Jahreszeit kannst du in der Welt andere Dinge entdecken. Geburtstagsfeiern, Weihnachtszeit und Feten gibt es auch – alles in Echtzeit.',
   'So bleibt das Spiel über das ganze Jahr interessant und macht dir hoffentlich immer wieder eine Freude. Und keine Sorge: Du verpasst nichts für immer – spiel einfach, wann du Lust hast.',
-  'Dein Spielstand wird im Browser gespeichert. Lösch also nicht deine Browserdaten – und sicher ihn ab und zu im Menü unter „Spielstand exportieren“.',
+  'Dein Spielstand wird auf diesem Laptop gespeichert. Sicher ihn ab und zu im Menü unter „Spielstand exportieren“ – damit kannst du auch auf dem anderen Laptop weiterspielen.',
   'Ein kleiner Tipp: Wenn du bei all deinen Liebsten alle Herzen gesammelt hast, gibt es noch einen kleinen Bonus.',
   'So, ich muss jetzt wieder zurück. Ich liebe dich! 💕',
 ];

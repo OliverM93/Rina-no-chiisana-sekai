@@ -10,9 +10,13 @@ Zeit ziehen ihre Liebsten dazu.
 
 ## Spielen
 
-👉 **<https://oliverm93.github.io/Rina-no-chiisana-sekai/>**
+**Als App auf dem Laptop (Mac & Windows):** GitHub → Actions → „Desktop-App“ → „Run workflow“, danach die fertige
+`.dmg` (Mac) bzw. `.exe` (Windows) unter „Artifacts“ herunterladen. Der Spielstand liegt dann dauerhaft auf dem Laptop;
+zum Wechseln zwischen Laptops: Menü → „Spielstand exportieren“ / „Spielstand laden“. Alles Weitere (erster Start,
+Warnung von macOS/Windows, wo der Spielstand liegt): [`docs/desktop-app.md`](docs/desktop-app.md).
 
-Läuft in jedem modernen Browser auf Laptop oder PC. Der Spielstand wird automatisch im Browser gespeichert.
+**Im Browser:** 👉 **<https://oliverm93.github.io/Rina-no-chiisana-sekai/>** – läuft in jedem modernen Browser, der Spielstand
+wird dort im Browser gespeichert.
 
 | | Tastatur | Maus |
 |---|---|---|

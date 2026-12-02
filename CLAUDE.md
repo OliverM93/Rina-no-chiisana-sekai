@@ -92,6 +92,7 @@ Die Doku liegt in `docs/` – **bei Änderungen die passende Datei mitpflegen**:
 | [`docs/game-mechanics.md`](docs/game-mechanics.md) | Fortschritt, Bewohner, Natur, Zuhause, Garten, Feste, Winterzauber … mit Ort im Code | neue oder geänderte Spielregeln, Inhalte, Bewohner-Features |
 | [`docs/development-status.md`](docs/development-status.md) | Meilensteine (✅/🚧/⬜), aktueller Stand, Ideen-Parkplatz, offene Fragen | ein Feature fertig wird oder Pläne sich ändern |
 | [`README.md`](README.md) | Spielen, Steuerung, Entwickeln, Veröffentlichung | Steuerung/Befehle ändern sich |
+| [`docs/desktop-app.md`](docs/desktop-app.md) | Desktop-App (Electron) für Mac & Windows: bauen, erster Start, Spielstand-Ordner, Laptop-Wechsel | sich an `desktop/` oder am Bau der App etwas ändert |
 | [`docs/game-design/`](docs/game-design/README.md) | Game-Design-Wissensbasis: Vision, Designsäulen, Loops, Progression, Ökonomie, Balancing, Pacing, Psychologie, Playtesting, Entscheidungen, priorisierte Verbesserungen | neue Mechaniken, Balancing-Änderungen, Designentscheidungen |
 | [`docs/narrative/`](docs/narrative/dialogue-audit.md) | Narrative- und Dialog-Audit: Figurenstimmen, Bewertung jeder Spieltext-Zeile, problematische Texte mit Alternativen, Maßnahmenplan | Figurentexte geschrieben oder geändert werden (Konzept-Abgleich, Formeln, Dubletten) |
 

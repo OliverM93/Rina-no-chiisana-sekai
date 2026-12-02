@@ -10,3 +10,7 @@ fotos/
 *.jpg
 *.jpeg
 *.heic
+
+# Desktop-App (Build-Ergebnisse)
+desktop/app/
+desktop/release/
