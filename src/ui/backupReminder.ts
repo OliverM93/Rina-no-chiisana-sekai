@@ -1,6 +1,6 @@
 /**
- * Spielstand-Schutz: Der Spielstand liegt nur im Browser. Damit er ein ganzes Jahr hält,
- * 1) bitten wir den Browser, ihn nicht von selbst zu löschen (`navigator.storage.persist`), und
+ * Spielstand-Schutz: Der Spielstand liegt im Speicher der Desktop-App (bzw. des Browsers). Damit er ein ganzes Jahr hält,
+ * 1) bitten wir den Browser, ihn nicht von selbst zu löschen (`navigator.storage.persist`; in der App ohnehin dauerhaft), und
  * 2) erinnern wir ganz sanft ans Exportieren – höchstens alle 30 Tage, nie mit Druck.
  */
 

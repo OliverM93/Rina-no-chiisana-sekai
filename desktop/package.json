@@ -1,0 +1,36 @@
+{
+  "name": "rina-no-chiisana-sekai-desktop",
+  "productName": "Rina no Chiisana Sekai",
+  "description": "Linas kleine Welt – ein gemütliches Life-Sim-Spiel",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.cjs",
+  "author": "Oli",
+  "scripts": {
+    "prepare-app": "node prepare-app.cjs",
+    "start": "npm run prepare-app && electron .",
+    "dist:mac": "npm run prepare-app && electron-builder --mac --publish never",
+    "dist:win": "npm run prepare-app && electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "de.rina.chiisana-sekai",
+    "productName": "Rina no Chiisana Sekai",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["main.cjs", "app/**/*"],
+    "mac": {
+      "category": "public.app-category.games",
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "Rina-no-Chiisana-Sekai-Mac.${ext}"
+    },
+    "dmg": { "title": "Rina no Chiisana Sekai" },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }] },
+    "nsis": { "artifactName": "Rina-no-Chiisana-Sekai-Windows-Setup.${ext}", "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "Rina no Chiisana Sekai" },
+    "portable": { "artifactName": "Rina-no-Chiisana-Sekai-Windows-ohne-Installation.exe" }
+  }
+}

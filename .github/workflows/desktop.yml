@@ -1,0 +1,54 @@
+# Baut die Desktop-App für Mac und Windows. Start: GitHub → Actions → „Desktop-App“ → „Run workflow“
+# (oder automatisch bei einem Tag wie v1.0.0). Die fertigen Dateien liegen danach unten im Lauf unter „Artifacts“.
+name: Desktop-App
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+  # Probebau, wenn sich an der App selbst etwas ändert
+  pull_request:
+    paths: ['desktop/**', '.github/workflows/desktop.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: App (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: mac
+            files: |
+              desktop/release/*.dmg
+          - os: windows-latest
+            target: win
+            files: |
+              desktop/release/*.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Desktop-Abhängigkeiten
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+      - name: App bauen (${{ matrix.target }})
+        working-directory: desktop
+        env:
+          # Kein Apple-/Microsoft-Zertifikat: App bleibt unsigniert (Mac: Ad-hoc-Signatur)
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run dist:${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rina-no-Chiisana-Sekai-${{ matrix.target }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error

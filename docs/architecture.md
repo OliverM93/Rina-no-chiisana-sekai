@@ -157,7 +157,7 @@ src/
   `Chibi3D.poseAct`, abgespielt über `Character.playAct`, ausgelöst in `World3D.updateIdle`.
 - **Spielstand:** `SAVE_VERSION` + `MIGRATIONS` in `core/save.ts`. Nach jeder Migration wird normalisiert
   (fehlende Felder → Standardwerte). Vor jedem Speichern bleibt der alte Stand als Backup erhalten.
-  **Spielstand-Schutz** (`ui/backupReminder.ts`): Beim Spielen wird der Browser per `navigator.storage.persist()` gebeten, den Spielstand
+  **Spielstand-Schutz** (`ui/backupReminder.ts`): In der Desktop-App liegt der Spielstand ohnehin dauerhaft im App-Ordner. Im Browser wird dieser per `navigator.storage.persist()` gebeten, den Spielstand
   nicht von selbst zu löschen. Ab 14 Tagen Spielzeit erinnert höchstens alle 30 Tage ein sanfter Hinweis ans Exportieren – nicht, wenn
   gerade erst exportiert wurde (`localStorage`-Merker `rina-letzter-export`, `rina-export-hinweis`).
 
@@ -169,3 +169,7 @@ src/
 - **CI** (`.github/workflows/ci.yml`): bei jedem Pull Request Typecheck, Tests und Build.
 - **Deployment** (`.github/workflows/deploy.yml`): jeder Merge nach `main` wird gebaut und auf GitHub Pages
   veröffentlicht (Vite `base: './'`).
+- **Desktop-App** (`desktop/`, `.github/workflows/desktop.yml`): Electron-Hülle für Mac und Windows. `desktop/main.cjs` liefert das
+  gebaute Spiel über das eigene Protokoll `app://rina/…` aus (über `file://` blockiert Chromium die Modul-Skripte), dadurch bleibt
+  `localStorage` dauerhaft im App-Ordner. Eigene `package.json`, unabhängig vom Hauptprojekt. Bauen, erster Start, Spielstand-Ordner:
+  [`desktop-app.md`](desktop-app.md).

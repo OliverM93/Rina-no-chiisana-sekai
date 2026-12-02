@@ -27,7 +27,7 @@ export function Menu({ session }: { session: Session }) {
   }, []);
 
   const saveNow = () => {
-    showToast(session.save() ? 'Gespeichert! 💾' : 'Speichern im Browser nicht möglich – bitte exportieren.');
+    showToast(session.save() ? 'Gespeichert! 💾' : 'Speichern gerade nicht möglich – bitte exportieren.');
   };
 
   const exportSave = () => {

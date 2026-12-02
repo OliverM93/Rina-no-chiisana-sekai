@@ -10,8 +10,8 @@ Legende: 🔴 vor der Übergabe klären · 🟠 wichtig · 🟡 behoben/klein ·
 
 | | Befund | Stand |
 |---|---|---|
-| 🔴 | **Spiel und Quellcode sind öffentlich.** Das Repository ist `public`, die GitHub-Pages-Seite damit für alle mit Link erreichbar. Im Code stehen Namen, Geburtstage und viele persönliche Details der Familie (keine Fotos). | **Entscheidung von Oli** (siehe unten) |
-| 🟠 | **Spielstand liegt nur im Browser.** Browser können Website-Daten löschen (z. B. „Verlauf löschen“; Safari nach 7 Tagen ohne Besuch). | ✅ verbessert: Browser wird um dauerhaften Speicher gebeten (`navigator.storage.persist`), sanfter Export-Hinweis höchstens alle 30 Tage (ab 14 Tagen Spielzeit), Intro erwähnt das Exportieren |
+| 🔴 | **Spiel und Quellcode sind öffentlich.** Das Repository ist `public`, die GitHub-Pages-Seite damit für alle mit Link erreichbar. Im Code stehen Namen, Geburtstage und viele persönliche Details der Familie (keine Fotos). Mit der Desktop-App wird die Webseite nicht mehr gebraucht. | **Entscheidung von Oli** (siehe unten) |
+| 🟠 | **Spielstand liegt nur im Browser.** Browser können Website-Daten löschen (z. B. „Verlauf löschen“; Safari nach 7 Tagen ohne Besuch). | ✅ gelöst: Das Spiel läuft jetzt als **Desktop-App** für Mac & Windows ([`desktop-app.md`](desktop-app.md)) – der Spielstand liegt dauerhaft im App-Ordner. Dazu sanfter Export-Hinweis höchstens alle 30 Tage (ab 14 Tagen Spielzeit), Intro erwähnt das Exportieren (auch zum Laptop-Wechseln) |
 | 🟡 | **Dialog blitzt kurz falsch auf:** Folgt ein Dialog direkt auf den nächsten (z. B. Omas Begrüßung), war für einen Moment die Zeile des vorigen Dialogs zu sehen (bei Oma: „… Und zwar bald.“). | ✅ behoben (jeder Dialog bekommt ein frisches Fenster) |
 | 🟡 | **Ankunft an Heiligabend ohne Weihnachten:** Schnee und Lichter waren da, aber Oma sagte kein Wort zu Weihnachten – dabei startet Lina sehr wahrscheinlich genau an diesem Tag. | ✅ ergänzt: am 24.–26.12. wünscht Oma bei der Begrüßung frohe Weihnachten |
 | 🟢 | Erster Start: Olis Gruß → Titel → Lina gestalten → Einzug → Oma: läuft durch, **keine Fehler in der Konsole**. Intro kommt nur einmal. | ok |
@@ -24,14 +24,16 @@ Legende: 🔴 vor der Übergabe klären · 🟠 wichtig · 🟡 behoben/klein ·
 
 ## Vor der Übergabe (Checkliste für Oli)
 
-1. **Öffentlichkeit entscheiden.** Möglichkeiten:
-   - so lassen (der Link ist schwer zu erraten, aber nicht geheim),
-   - Repository auf privat stellen – GitHub Pages für private Repositories braucht ein bezahltes Konto (GitHub Pro),
-   - oder anderswo mit Passwort hosten.
-2. **Auf Linas Laptop testen – aber im privaten Fenster** (Inkognito). Sonst landet dein Test-Spielstand in ihrem Browser und Olis Gruß
-   gilt dort schon als „gesehen“. Kurz laufen, Haus betreten, Dorfplatz anschauen: ruckelt es?
-3. **Browser:** am besten Chrome, Edge oder Firefox (Safari löscht Website-Daten nach 7 Tagen ohne Besuch).
-4. Link als Lesezeichen anlegen (oder auf den Desktop ziehen), damit Lina ihn wiederfindet.
+1. **Desktop-App bauen** (GitHub → Actions → „Desktop-App“ → „Run workflow“) und auf **beiden** Laptops installieren – Anleitung
+   und erster Start (Warnung von macOS/Windows einmal bestätigen): [`desktop-app.md`](desktop-app.md).
+2. **Öffentlichkeit entscheiden.** Da das Spiel nicht mehr gehostet werden muss:
+   - Repository auf **privat** stellen (die Desktop-App lässt sich auch aus einem privaten Repository bauen; GitHub Pages fällt dann weg),
+   - und/oder die GitHub-Pages-Seite abschalten (Settings → Pages) bzw. `deploy.yml` entfernen.
+   Achtung: Solange das Repository öffentlich ist, kann jede angemeldete GitHub-Person auch die gebauten Apps unter „Artifacts“ laden.
+3. **Testen, ohne Linas Spielstand zu verbrauchen:** Der Test-Spielstand landet im App-Ordner, Olis Gruß gilt danach als „gesehen“.
+   Nach dem Test den Ordner `Rina no Chiisana Sekai` löschen (Mac: `~/Library/Application Support/`, Windows: `%APPDATA%`)
+   – dann startet die App wie neu. Beim Test: kurz laufen, Haus betreten, Dorfplatz anschauen: ruckelt es?
+4. Welcher Laptop ist der „Hauptlaptop“? Spielstände gleichen sich **nicht** automatisch ab – Wechsel nur über Export/Import.
 
 ## Nicht geprüft
 
