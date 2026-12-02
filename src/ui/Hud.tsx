@@ -76,7 +76,7 @@ export function Hud({ session }: { session: Session }) {
         <span />
         <span />
       </button>
-      <div class="hud-zoom pop-in">
+      <div class="hud-zoom pop-in" hidden={fade}>
         <button aria-label="Hineinzoomen" title="Hineinzoomen" disabled={busy} onClick={() => session.bus.emit('camera:zoom', 'in')}>
           ＋
         </button>

@@ -274,6 +274,7 @@ Legende: ✅ erledigt · 🚧 in Arbeit · ⬜ geplant
 - ✅ **Oli in Stufen:** „Zeit zu zweit“-Szenen (eine je Herz), „Zur Herzbank“ mit Jahreszeiten-Zeilen, Jubiläums-Briefe nach 100 Tagen und einem Jahr (Audit F6)
 - ✅ **Einrichten im Fluss:** Katalog im Einrichtungsmodus (Kaufen = in die Hand), Vorrat aus Tasche + Truhe, C „noch eins“, V/1–9 Farbe, Strg+Z rückgängig
 - ✅ **Café-Gäste (Nov. 2026):** Bewohner sitzen ab und zu in Chez Jens, trinken etwas und kommentieren das Café. ✅ Gäste reden an den Tischen miteinander und mit Jens (Sprechblasen, Nov. 2026)
+- ✅ **Dritte Herzenswünsche (Dez. 2026):** Oma (Grünkohl in Dessau), Olaf (Ostsee), Christin (Schwarzwald), Lars (Sumo-Abend mit Ronny), Jens (Steffen zu Besuch) – jeweils als Szene, mit neuen Städte-Tassen, Sumo-Poster und Omas Grünkohl-Rezept
 - ✅ **Urlaub mit Jens als Szene (Nov. 2026):** Abblende mit Reisetext statt nur Text; bei Hawaii trägt Lina danach eine Blumenkette (abnehmbar unter „Aussehen ändern“)
 - ✅ **Olis Gruß (Nov. 2026):** Intro beim ersten Start – Oli erklärt das Spiel (Echtzeit, Feste, Spielstand sichern, Bonus-Tipp); im Hauptmenü und Spielmenü wieder abrufbar
 - ✅ **Vorratstruhe 120 Plätze (Nov. 2026):** statt 60; alte Spielstände wachsen beim Laden mit, ohne Migration

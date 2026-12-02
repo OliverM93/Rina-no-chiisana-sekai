@@ -1,3 +1,4 @@
+import { ALL_WISHES } from './wishes';
 import { describe, expect, it } from 'vitest';
 import { FURNITURE_BY_ITEM } from './furniture';
 import { NPCS } from './npcs';
@@ -20,10 +21,11 @@ describe('Sammeltassen', () => {
     expect(new Set(TASSEN.filter((t) => t.kind === 'saison').map((t) => t.season)).size).toBe(4);
   });
 
-  it('jede Städte-Tasse hat eine Quelle: Jens’ Reisen, Thalias oder Olis Briefe', () => {
+  it('jede Städte-Tasse hat eine Quelle: Jens’ Reisen, Briefe oder Herzenswünsche', () => {
     const fromTravels = new Set(TRAVELS.flatMap((t) => [t.souvenir, t.mug ?? '']));
     const fromLetters = new Set([...NPCS.flatMap((n) => [...n.letters, ...Object.values(n.heartLetters)]), ...MATTEO_LETTERS].map((l) => l.gift?.itemId ?? ''));
-    for (const t of TASSEN.filter((x) => x.kind === 'stadt')) expect(fromTravels.has(t.id) || fromLetters.has(t.id), t.id).toBe(true);
+    const fromWishes = new Set(ALL_WISHES.flatMap((w) => [...(w.rewardItems ?? []), ...(w.options?.flatMap((o) => o.rewardItems) ?? [])]).map((r) => r.itemId));
+    for (const t of TASSEN.filter((x) => x.kind === 'stadt')) expect(fromTravels.has(t.id) || fromLetters.has(t.id) || fromWishes.has(t.id), t.id).toBe(true);
   });
 
   it('Jens schickt zu den ersten Reisen eine zweite Karte mit Tasse, bei den neuen ist die Tasse das Andenken', () => {

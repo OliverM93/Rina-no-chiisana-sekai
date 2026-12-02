@@ -421,6 +421,10 @@ body {
   background: var(--ui-accent);
 }
 
+.hud-zoom[hidden] {
+  display: none;
+}
+
 .hud-zoom {
   position: fixed;
   right: 16px;
@@ -2394,10 +2398,12 @@ body:has(.dialog-layer) .decor-bar {
 
 /* Text auf der Abblende (Reise mit Jens) – mittig, über dem Schwarz */
 .fade-caption {
+  /* mittig ohne transform – die Einblend-Animation (pop-in) setzt selbst ein transform */
   position: fixed;
-  left: 50%;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   top: 46%;
-  transform: translateX(-50%);
   width: min(620px, calc(100% - 48px));
   text-align: center;
   color: var(--ui-panel);
