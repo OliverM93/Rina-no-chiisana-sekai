@@ -103,6 +103,23 @@ export interface WishResult {
   lines: string[];
   /** Geschenke des Bewohners (World3D legt sie in die Tasche oder vor Linas Füße) */
   rewards: Array<{ itemId: string; count: number }>;
+  /** Reise: Text während der Abblende (dann erst die Danke-Szene) */
+  trip?: string;
+  /** Lina kommt mit Blumenkette zurück (World3D legt sie ihr hinter der Abblende um: `wearLei`) */
+  lei?: boolean;
+}
+
+/** Hat Lina eine Hawaii-Blumenkette? (aus dem Urlaub mit Jens) */
+export function ownsLei(session: Session): boolean {
+  return !!session.data?.flags[wishOptionFlag('jens-urlaub', 'hawaii')];
+}
+
+/** Blumenkette umlegen oder abnehmen (Aussehen wird gespeichert) */
+export function wearLei(session: Session, on = true) {
+  const a = session.data?.player.appearance;
+  if (!a || !ownsLei(session)) return;
+  const { lei: _old, ...rest } = a;
+  session.setAppearance(on ? { ...rest, lei: true } : rest);
 }
 
 /**
@@ -134,7 +151,7 @@ export function fulfillWish(session: Session, npcId: string, optionId?: string):
   const rewards = [...(option ? option.rewardItems : (w.rewardItems ?? []))].map((r) => ({ ...r }));
   session.changed();
   session.save();
-  return { lines, rewards };
+  return { lines, rewards, ...(w.trip && option?.tripText ? { trip: option.tripText } : {}), ...(option?.lei ? { lei: true } : {}) };
 }
 
 /** Kleiderschrank eines Bewohners – Olis seltenes Tourshirt kommt dazu, sobald sein Wunsch erfüllt ist */
