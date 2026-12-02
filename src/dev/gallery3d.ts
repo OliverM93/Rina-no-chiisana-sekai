@@ -41,7 +41,7 @@ const content = new THREE.Group();
 scene.add(content);
 
 const allPeople: Array<[string, Appearance]> = [
-  ['Lina', { ...DEFAULT_LINA, faceShape: (params.get('gesicht') as Appearance['faceShape'] | null) ?? DEFAULT_LINA.faceShape }],
+  ['Lina', { ...DEFAULT_LINA, faceShape: (params.get('gesicht') as Appearance['faceShape'] | null) ?? DEFAULT_LINA.faceShape, ...(params.get('lei') ? { lei: true } : {}) }],
   ['Gisela', LOOKS.gisela],
   ['Olaf', LOOKS.olaf],
   ['Christin', LOOKS.christin],

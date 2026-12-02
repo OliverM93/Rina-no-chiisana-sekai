@@ -11,6 +11,7 @@ import { CharacterEditor } from './CharacterEditor';
 import { DialogBox } from './DialogBox';
 import { Hud } from './Hud';
 import { Menu } from './Menu';
+import { ownsLei } from '../game/wishes';
 import { TitleScreen } from './TitleScreen';
 import { IntroScreen } from './IntroScreen';
 import { InventoryPanel } from './InventoryPanel';
@@ -123,6 +124,7 @@ export function App({ session }: { session: Session }) {
           initial={state.editorMode === 'edit' && session.data ? session.data.player.appearance : DEFAULT_LINA}
           initialVillage={state.editorMode === 'edit' ? session.data?.villageName : undefined}
           season={session.season}
+          leiOwned={state.editorMode === 'edit' && ownsLei(session)}
           onCancel={() => ui.set({ screen: state.editorMode === 'edit' ? 'playing' : session.playing ? 'playing' : 'title' })}
           onDone={(appearance, village) => {
             if (state.editorMode === 'new') session.startNewGame(appearance, village);

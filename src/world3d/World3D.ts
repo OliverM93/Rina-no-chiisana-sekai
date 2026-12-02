@@ -81,7 +81,7 @@ import type { UnternehmungDef } from '../data/unternehmungen';
 import { tipsyComment } from '../game/tipsy';
 import { arrivalLines, canInvite, finishVisit, inviteNpc, visitDue, visitCount, visitLine } from '../game/besuch';
 import { addFriendship, catchUpHeartLetters } from '../game/gameplay';
-import { activeWish, askWish, canFolkDance, checkWishLetter, folkDance, fulfillWish, wardrobeFor, wishTeaser } from '../game/wishes';
+import { activeWish, askWish, canFolkDance, checkWishLetter, folkDance, fulfillWish, wardrobeFor, wearLei, wishTeaser } from '../game/wishes';
 import { OLAF_CALENDAR_JOKES } from '../data/npcs/olaf';
 import type { DecorCommand, FxKind } from '../game/session';
 import { Particles3D } from './Particles3D';
@@ -2135,6 +2135,32 @@ export class World3D {
     const lines = result?.lines;
     if (!wish || !result || !lines) return this.npcDialog(npc, ['Hm, da fehlt wohl doch noch was. Macht nichts!'], npcHearts(this.session, id));
     this.syncMapObjects();
+    // Reise (Jens' Urlaub): kurz abblenden, Reisetext, aufblenden – bei Hawaii kommt Lina mit Blumenkette zurück
+    if (result.trip) {
+      this.cutscene = true;
+      this.player?.cancelPath();
+      this.session.bus.emit('overlay:fade', true);
+      const trip = result.trip;
+      window.setTimeout(() => this.session.bus.emit('overlay:caption', trip), 500);
+      window.setTimeout(() => {
+        if (result.lei) wearLei(this.session, true);
+        // zurück: Lina schaut in die Kamera (man soll die Blumenkette sehen), Jens neben ihr
+        this.player?.face('down');
+      }, 1500);
+      window.setTimeout(() => {
+        this.session.bus.emit('overlay:caption', null);
+        this.session.bus.emit('overlay:fade', false);
+        this.cutscene = false;
+        this.wishThanks(npc, wish, result, lines);
+      }, 4200);
+      return;
+    }
+    this.wishThanks(npc, wish, result, lines);
+  }
+
+  /** Danke-Szene nach einem erfüllten Herzenswunsch (Konfetti, Zeilen, Geschenk) */
+  private wishThanks(npc: Npc, wish: NonNullable<ReturnType<typeof activeWish>>, result: NonNullable<ReturnType<typeof fulfillWish>>, lines: string[]) {
+    const id = npc.def.id;
     this.session.bus.emit('sfx', 'bauen');
     this.session.bus.emit('fx', { kind: 'konfetti' });
     this.session.bus.emit('fx', { kind: 'herzen', npc: id });
@@ -2150,6 +2176,9 @@ export class World3D {
         this.session.bus.emit('toast', {
           text: wish.place ? `✨ Neu im Dorf: ${wish.title}! Schau doch gleich mal vorbei.` : gift ? `🎁 ${gift} – als Dank für „${wish.title}“!` : `✨ Wunsch erfüllt: ${wish.title}!`,
         });
+        if (result.lei) {
+          window.setTimeout(() => this.session.bus.emit('toast', { text: '🌺 Deine Hawaii-Blumenkette! Abnehmen (und wieder umlegen) kannst du sie im Menü unter „Aussehen ändern“.' }), 3500);
+        }
       },
     });
   }

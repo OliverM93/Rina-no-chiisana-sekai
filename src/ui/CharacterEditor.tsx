@@ -37,11 +37,13 @@ interface Props {
   initial: Appearance;
   initialVillage?: string;
   season: Season;
+  /** Hat Lina die Hawaii-Blumenkette (aus dem Urlaub mit Jens)? Dann gibt es sie hier zum Umlegen/Abnehmen */
+  leiOwned?: boolean;
   onDone: (appearance: Appearance, villageName: string) => void;
   onCancel: () => void;
 }
 
-export function CharacterEditor({ mode, initial, initialVillage, season, onDone, onCancel }: Props) {
+export function CharacterEditor({ mode, initial, initialVillage, season, leiOwned = false, onDone, onCancel }: Props) {
   const [a, setA] = useState<Appearance>(initial);
   const [village, setVillage] = useState(initialVillage ?? DEFAULT_VILLAGE_NAME);
   const [angle, setAngle] = useState(0);
@@ -138,6 +140,11 @@ export function CharacterEditor({ mode, initial, initialVillage, season, onDone,
               <Chip active={a.scarf !== ''} onClick={() => set('scarf', a.scarf ? '' : a.accentColor)}>
                 🧣 Halstuch
               </Chip>
+              {leiOwned && (
+                <Chip active={!!a.lei} onClick={() => set('lei', !a.lei)}>
+                  🌺 Blumenkette
+                </Chip>
+              )}
             </OptionRow>
             {mode === 'new' && (
               <div class="option-row">

@@ -160,6 +160,8 @@ export type GameEvents = {
   voice: { speaker: string; syl: Syllable };
   /** Weiches Abblenden (Tür-Animation): true = dunkel */
   'overlay:fade': boolean;
+  /** Text mitten auf der Abblende (z. B. „Zwei Wochen Hawaii …“); null = weg */
+  'overlay:caption': string | null;
   /** Einrichtungsmodus: an/aus, was gerade gehalten wird */
   'decor:state': DecorState;
   /** Oberfläche → Welt: Einrichten steuern */

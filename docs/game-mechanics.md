@@ -133,6 +133,8 @@ Wetter und Feste laufen nach echter Zeit.
   Oma davon erzählt; 6 Eier + 3 Kekse am Herd/im Kochstudio; Dank: Likörchen-Set), **Olaf** baut mit Lina ein **Flugzeugmodell** (Äste, Kiesel, Muscheln,
   600 ⭐; Dank: sein Modell), **Christin** führt einen **Volkstanz** auf dem Dorfplatz auf (bunter Strauß + Apfelkuchen; danach „🪗 Volkstanz tanzen“ mit Christin
   & Olaf, einmal am Tag), **Jens** lädt zum **Urlaub** ein – **Hawaii oder Japan zur Wahl** (1.500 ⭐ + zwei Gerichte; Dank: die Tasse „Honolulu“ bzw. „Nara“),
+  **Reise-Szene (Nov. 2026):** Beim Erfüllen blendet das Bild ab, mittig steht ein Reisetext („✈️ Zwei Wochen Hawaii …“ bzw. Japan, `tripText`), dann blendet es wieder auf
+  und Jens bedankt sich. **Hawaii:** Lina kommt mit einer **Hawaii-Blumenkette** zurück (`Appearance.lei`, trägt sie gleich; umlegen/abnehmen im Menü unter „Aussehen ändern“, sobald sie eine hat – `ownsLei`/`wearLei` in `game/wishes.ts`).
   **Lars** wünscht sich einen **Wolframit** als Wertanlage (kein Steine-Hobby; neuer seltener Fund mit der Schaufel; Dank: sein Lieblingsbuch „Die Sandsterne“, das Oli ihm aufgeschwatzt hat) und **Thalia** eine **große Party**
   (vier Gerichte, bunter Strauß, 400 ⭐; Dank: die Discokugel). Geschenke kommen über `WishResult.rewards` (`giveOrDrop`), Wünsche mit Wahl über `options`.
 - **Pater Matteo – Thalias Brieffreund** (`WISHES_3`, `data/matteo.ts`, `game/matteo.ts`): Nach der Party wünscht sich Thalia einen Brieffreund: **Pater Matteo**, eine
