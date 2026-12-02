@@ -33,6 +33,7 @@ import { NotebookPanel } from './NotebookPanel';
 import { TvPanel } from './TvPanel';
 import { handleArrowKey } from './navigation';
 import { type ConfirmRequest, showToast, ui, useUI } from './store';
+import { backupHint, requestPersistentStorage } from './backupReminder';
 
 export function App({ session }: { session: Session }) {
   const state = useUI();
@@ -51,6 +52,18 @@ export function App({ session }: { session: Session }) {
     if (session.worldReady) onReady();
     return () => offs.forEach((off) => off());
   }, [session]);
+
+  // Spielstand-Schutz: Browser bitten, nichts von selbst zu löschen; ab und zu sanft ans Exportieren erinnern
+  const playing = state.screen === 'playing';
+  useEffect(() => {
+    if (!playing) return;
+    requestPersistentStorage();
+    const id = window.setTimeout(() => {
+      const hint = backupHint(session.data?.createdAt);
+      if (hint) showToast(hint);
+    }, 15_000);
+    return () => window.clearTimeout(id);
+  }, [playing, session]);
 
   // Esc öffnet das Menü
   useEffect(() => {

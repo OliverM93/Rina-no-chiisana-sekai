@@ -1,6 +1,7 @@
 /**
  * Spielmenü: Aussehen, Speichern, Export/Import, Vollbild, Hilfe, Neues Spiel.
  */
+import { noteExport } from './backupReminder';
 import { useEffect, useState } from 'preact/hooks';
 import type { Session } from '../game/session';
 import { downloadText, pickTextFile } from './files';
@@ -33,6 +34,7 @@ export function Menu({ session }: { session: Session }) {
     const file = session.exportSave();
     if (!file) return;
     downloadText(file.fileName, file.json);
+    noteExport();
     showToast('Spielstand exportiert 📤');
   };
 

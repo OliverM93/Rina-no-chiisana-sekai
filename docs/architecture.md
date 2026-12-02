@@ -157,6 +157,9 @@ src/
   `Chibi3D.poseAct`, abgespielt über `Character.playAct`, ausgelöst in `World3D.updateIdle`.
 - **Spielstand:** `SAVE_VERSION` + `MIGRATIONS` in `core/save.ts`. Nach jeder Migration wird normalisiert
   (fehlende Felder → Standardwerte). Vor jedem Speichern bleibt der alte Stand als Backup erhalten.
+  **Spielstand-Schutz** (`ui/backupReminder.ts`): Beim Spielen wird der Browser per `navigator.storage.persist()` gebeten, den Spielstand
+  nicht von selbst zu löschen. Ab 14 Tagen Spielzeit erinnert höchstens alle 30 Tage ein sanfter Hinweis ans Exportieren – nicht, wenn
+  gerade erst exportiert wurde (`localStorage`-Merker `rina-letzter-export`, `rina-export-hinweis`).
 
 ## Build, Tests & Veröffentlichung
 
