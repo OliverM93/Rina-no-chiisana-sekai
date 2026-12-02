@@ -225,6 +225,12 @@ export const GISELA_WELCOME: readonly string[] = [
   'Und hör gut hin, Kind: Hier fiept und raschelt es manchmal. Vielleicht findet dich jemand. Oder du ihn.',
 ];
 
+/** Wenn Lina an den Weihnachtstagen (24.–26.12.) ankommt: nach „… seit zehn Minuten“ */
+export const GISELA_WELCOME_XMAS: readonly string[] = [
+  'Und frohe Weihnachten, Kindchen! Ausgerechnet heute ziehst du ein – das ist ja das schönste Geschenk.',
+  'Schnee, Lichter, und jetzt auch noch du. Ich sag ja: Wer nicht wagt, der nicht gewinnt.',
+];
+
 export const GISELA_WELCOME_2: readonly string[] = [
   'Und hör zu: Wenn du an den Bäumen rüttelst, fällt manchmal Obst runter. Am Strand liegen Muscheln.',
   'Was du nicht brauchst, steckst du in die Verkaufskiste vor deinem Haus. Dafür gibt\'s Sternchen.',

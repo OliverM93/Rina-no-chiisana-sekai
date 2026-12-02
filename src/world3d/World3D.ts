@@ -26,7 +26,7 @@ import { itemCountLabel, itemDef, type ToolId, TOOLS } from '../data/items';
 import { FISH_BY_ID, type FishHabitat } from '../data/species';
 import { fillPlaceholders, INTERACTIONS } from '../data/interactions';
 import { NPCS } from '../data/npcs';
-import { GISELA_TOOLS, GISELA_WELCOME, GISELA_WELCOME_2 } from '../data/npcs/gisela';
+import { GISELA_TOOLS, GISELA_WELCOME, GISELA_WELCOME_2, GISELA_WELCOME_XMAS } from '../data/npcs/gisela';
 import { INTRO_LINES } from '../data/story';
 import { itemIconUrl } from '../gfx/items';
 import {
@@ -1047,7 +1047,8 @@ export class World3D {
       const title = gisela.def.name;
       this.session.bus.emit('dialog:open', {
         title,
-        lines: [...GISELA_WELCOME],
+        // Ankunft an Weihnachten (Lina bekommt das Spiel an Heiligabend): Oma wünscht gleich frohe Weihnachten
+        lines: todaysFestivals(this.session).includes('weihnachten') ? [...GISELA_WELCOME.slice(0, 2), ...GISELA_WELCOME_XMAS, ...GISELA_WELCOME.slice(2)] : [...GISELA_WELCOME],
         onClose: () => {
           this.giveOrDrop('keks');
           this.session.bus.emit('dialog:open', {
