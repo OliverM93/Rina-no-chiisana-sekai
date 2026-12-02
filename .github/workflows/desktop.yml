@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
   push:
     tags: ['v*']
+  # Probebau, wenn sich an der App selbst etwas ändert
+  pull_request:
+    paths: ['desktop/**', '.github/workflows/desktop.yml']
 
 permissions:
   contents: read
