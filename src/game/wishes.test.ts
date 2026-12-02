@@ -5,7 +5,7 @@ import { addItem } from '../core/inventory';
 import { applyMapFlags, isActive, objectById } from '../core/worldmap';
 import { isKnownItem, itemDef, maxStackOf } from '../data/items';
 import { VILLAGE_OBJECTS } from '../data/maps/village';
-import { ALL_WISHES, WISHES, WISHES_2, wishFlag } from '../data/wishes';
+import { ALL_WISHES, WISHES, WISHES_2, WISHES_4, wishFlag } from '../data/wishes';
 import { RECIPE_BY_ID } from '../data/recipes';
 import { FURNITURE_BY_ITEM } from '../data/furniture';
 import { FINDS } from '../data/fossils';
@@ -263,5 +263,46 @@ describe('Herzenswünsche – Phase 2', () => {
     expect(folkDance(s).join(' ')).toMatch(/Christin|Olaf/);
     expect(s.data!.npcs.olaf.points).toBeGreaterThan(before);
     expect(canFolkDance(s)).toBe(false);
+  });
+});
+
+describe('Dritte Herzenswünsche (Ausflüge & Abende)', () => {
+  const prev: Record<string, string[]> = {
+    'oma-dessau': ['oma-beet', 'oma-likoer'],
+    'olaf-ostsee': ['olaf-steg', 'olaf-flugzeug'],
+    'christin-schwarzwald': ['christin-kraeuter', 'christin-volkstanz'],
+    'lars-sumo': ['lars-insekten', 'lars-wolfram'],
+    'jens-steffen': ['jens-aquarium', 'jens-urlaub'],
+  };
+
+  it('kommen nach den ersten beiden Wünschen, sind als Szene (Reise/Abend) angelegt und lassen sich erfüllen', () => {
+    for (const w of WISHES_4) {
+      const s = newSession();
+      for (const id of prev[w.id]) s.data!.flags[wishFlag(id)] = true;
+      expect(activeWish(s, w.npc)?.id, w.id).toBe(w.id);
+      expect(fulfillWish(s, w.npc), w.id).toBeNull(); // ohne Sachen nicht
+      s.data!.money = 5000;
+      for (const n of w.needs) {
+        const item = n.item ?? (n.category === 'essen' ? 'ruehrei' : undefined);
+        expect(item, `${w.id}: ${n.label}`).toBeTruthy();
+        addItem(s.data!.inventory, item!, n.count, maxStackOf);
+      }
+      const r = fulfillWish(s, w.npc)!;
+      expect(r, w.id).toBeTruthy();
+      expect(r.trip, w.id).toBeTruthy();
+      expect(r.rewards.length, w.id).toBeGreaterThan(0);
+      for (const g of r.rewards) expect(isKnownItem(g.itemId), g.itemId).toBe(true);
+      expect(activeWish(s, w.npc), w.id).toBeNull();
+    }
+  });
+
+  it('Oma verrät ihr Grünkohl-Rezept (Kohl, Kartoffeln, Rippchen), sobald sie vom Ausflug erzählt', () => {
+    const s = newSession();
+    s.data!.flags[wishFlag('oma-beet')] = true;
+    s.data!.flags[wishFlag('oma-likoer')] = true;
+    expect(s.data!.recipes).not.toContain('omas-gruenkohl');
+    askWish(s, 'gisela');
+    expect(s.data!.recipes).toContain('omas-gruenkohl');
+    expect(RECIPE_BY_ID['omas-gruenkohl'].ingredients.map((i) => i.itemId)).toEqual(['kohl', 'kartoffel', 'rippchen']);
   });
 });

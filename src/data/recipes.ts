@@ -69,6 +69,7 @@ export const RECIPES: readonly RecipeDef[] = [
   { id: 'ratatouille', station: 'kueche', result: 'ratatouille', ingredients: [{ itemId: 'tomate', count: 1 }, { itemId: 'zucchini', count: 1 }, { itemId: 'basilikum', count: 1 }, { itemId: 'thymian', count: 1 }], fund: 'thymian', hint: 'Pflanz Thymian im Beet – Jens liebt ihn …' },
   { id: 'gruener-salat', station: 'kueche', result: 'gruener-salat', ingredients: [{ itemId: 'salat', count: 2 }, { itemId: 'tomate', count: 1 }, { itemId: 'schnittlauch', count: 1 }], fund: 'salat', hint: 'Pflanz Salat im Beet …' },
   { id: 'krautsalat', station: 'kueche', result: 'krautsalat', count: 2, ingredients: [{ itemId: 'kohl', count: 1 }, { itemId: 'karotte', count: 1 }], fund: 'kohl', hint: 'Pflanz Kohl im Beet …' },
+  { id: 'omas-gruenkohl', station: 'kueche', result: 'omas-gruenkohl', ingredients: [{ itemId: 'kohl', count: 1 }, { itemId: 'kartoffel', count: 2 }, { itemId: 'rippchen', count: 1 }], wish: 'oma-dessau', hint: 'Oma Gisela hat ein Grünkohl-Rezept aus Dessau …' },
   { id: 'kohleintopf', station: 'kueche', result: 'kohleintopf', ingredients: [{ itemId: 'kohl', count: 1 }, { itemId: 'kartoffel', count: 2 }, { itemId: 'karotte', count: 1 }], fund: 'kohl', hint: 'Pflanz Kohl im Beet …' },
   // AirFryer (Linas Küchengerät aus dem Möbelkatalog – kocht nur dort)
   { id: 'airfryer-rippchen', station: 'airfryer', result: 'airfryer-rippchen', ingredients: [{ itemId: 'rippchen', count: 2 }, { itemId: 'krautsalat', count: 1 }], start: true, hint: '' },

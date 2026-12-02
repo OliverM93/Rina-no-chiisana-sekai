@@ -51,6 +51,10 @@ export const TASSEN: readonly TasseDef[] = [
   tasse('stadt-nara', 'Nara', 'stadt', '#c9a77a', '#3f7a62', 0, 'Mit einem kleinen Reh und rotem Torbogen. Aus dem Urlaub mit Onkel Jens – „Matcha und Stille. Mehr braucht’s nicht.“.'),
   tasse('stadt-montecielo', 'Montecielo', 'stadt', '#b8845a', '#f7f5ec', 0, 'Mit einem Kirchturm zwischen Zypressen. Von Pater Matteo – „für besondere Gäste“, sagt Signora Rosa.'),
   tasse('stadt-berlin', 'Berlin', 'stadt', '#5a5a64', '#f2c94c', 0, 'Mit Fernsehturm und Bär. Von Thalia, mit Konfetti am Henkel – aus einem Wochenende, das sie nur halb erinnert.'),
+  tasse('stadt-dessau', 'Dessau', 'stadt', '#3a6a9a', '#f7f5ec', 0, 'Mit Bauhaus-Fenstern und einem Grünkohlblatt. Vom Ausflug mit Oma Gisela in ihre alte Heimat – „die schönste Stadt, nach unserem Dorf“.'),
+  tasse('stadt-warnemuende', 'Warnemünde', 'stadt', '#f7f5ec', '#c9302c', 0, 'Mit rot-weißem Leuchtturm, Möwe und Strandkorb. Vom Ostsee-Ausflug mit Papa und Christin.'),
+  tasse('stadt-schwarzwald', 'Schwarzwald', 'stadt', '#2f4a3a', '#c9302c', 0, 'Mit Tannen, Kuckucksuhr und einem Bollenhut. Vom Wochenende mit Christin und Papa – inklusive Kirschtorte.'),
+  tasse('stadt-san-francisco', 'San Francisco', 'stadt', '#d8643c', '#f7f5ec', 0, 'Mit roter Brücke im Nebel und einer Cable Car. Von Steffen, Onkel Jens\' bestem Freund, als Dankeschön für den Abend.'),
   tasse('stadt-reykjavik', 'Reykjavík', 'stadt', '#6ab8c8', '#f7f5ec', 0, 'Mit Vulkan, Nordlicht und einem Papageitaucher. Von Thalia, von ihrer Island-Exkursion.'),
 ];
 

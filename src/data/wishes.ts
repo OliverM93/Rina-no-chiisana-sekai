@@ -50,6 +50,8 @@ export interface WishDef {
   options?: ReadonlyArray<WishOption>;
   /** Reise-Wunsch: Abblenden, kurzer Text während der Reise, Aufblenden – erst dann die Danke-Szene */
   trip?: boolean;
+  /** Text während der Abblende (Wünsche ohne Wahl; bei Wahl steht er an der Option) */
+  tripText?: string;
 }
 
 export interface WishOption {
@@ -462,7 +464,132 @@ export const WISHES_3: readonly WishDef[] = [
   },
 ];
 
-export const ALL_WISHES: readonly WishDef[] = [...WISHES, ...WISHES_2, ...WISHES_3];
+/**
+ * Dritte Herzenswünsche (Dez. 2026): gemeinsame Ausflüge und Abende – jeweils als kleine Szene mit Abblende (`trip`).
+ * Oma: Grünkohl-Einkauf in Dessau · Olaf: Ostsee · Christin: Schwarzwald · Lars: Sumo-Abend mit Ronny · Jens: Steffen zu Besuch.
+ */
+export const WISHES_4: readonly WishDef[] = [
+  {
+    id: 'oma-dessau',
+    npc: 'gisela',
+    order: 3,
+    title: 'Grünkohl aus Dessau',
+    intro: [
+      'Kindchen, hör mal. Jetzt im Winter gibt es in Dessau auf dem Markt den besten Grünkohl der Welt. Nicht den aus der Dose. Pfui!',
+      'Ich komm ja eigentlich von da. Ich möchte mit dir hinfahren, einkaufen, über den Markt schlendern – und dann zeig ich dir, wie man ihn richtig kocht. Mit Kartoffeln und Rippchen. Du magst doch Rippchen.',
+      'Für die Fahrkarten brauchen wir 250 Sternchen. Und Proviant für unterwegs, ein Gericht. Ich hab natürlich Kekse dabei, aber Kekse sind kein Mittagessen. Hat Ludwig immer gesagt. Ich hab nie zugehört.',
+    ],
+    reminder: ['Dessau läuft nicht weg, Kindchen. Aber der Grünkohl schon, wenn wir zu lange warten. Ich hab das letzte Wort.'],
+    recipe: 'omas-gruenkohl',
+    needs: [{ category: 'essen', count: 1, label: 'Reiseproviant (ein Gericht)' }],
+    stars: 250,
+    trip: true,
+    tripText: '🚆 Ein Tag in Dessau … der Wochenmarkt, Omas alte Straße, und jeder Händler kennt sie beim Vornamen. 🥬',
+    done: [
+      'Na, war das schön! Hast du gesehen, wie der Gemüsemann geguckt hat? „Gisela, du lebst ja noch!“ Frechheit. Aber er hat uns den besten Kohl gegeben.',
+      'Und jetzt kochst du ihn selbst: Kohl, zwei Kartoffeln und ein Rippchen, ab in die Küche. Und nicht sparen! Das Rezept gehört jetzt dir.',
+      'Ich hab dir noch eine Tasse vom Markt mitgebracht. Damit du Dessau nicht vergisst. Wie könntest du auch.',
+    ],
+    rewardItems: [
+      { itemId: 'omas-gruenkohl', count: 2 },
+      { itemId: 'tasse-stadt-dessau', count: 1 },
+    ],
+  },
+  {
+    id: 'olaf-ostsee',
+    npc: 'olaf',
+    order: 3,
+    title: 'Ein Tag an der Ostsee',
+    intro: [
+      'Lina, Christin und ich haben früher an der Ostsee gewohnt. Manchmal fehlt mir das Meer da oben. Der Wind, die Möwen, die Fischbrötchen.',
+      'Ich würde so gern mal wieder hinfahren. Zu dritt. Ich hab sogar schon gerechnet: Benzin, Parken, Fischbrötchen – 600 Sternchen. Mit Puffer. Ich bin ja nicht leichtsinnig.',
+      'Und zwei Gerichte als Proviant. Christin besteht darauf. Sie sagt, auf der Autobahn gibt es nur „Unfug zum Essen“.',
+    ],
+    reminder: ['Die Ostsee? Ich hab die Route schon dreimal geplant. Einmal mit Stau, einmal ohne, einmal mit Pause für Christin.'],
+    needs: [{ category: 'essen', count: 2, label: 'Proviant (zwei Gerichte)' }],
+    stars: 600,
+    trip: true,
+    tripText: '🚗 Ein Tag an der Ostsee … Wind, Möwen, Fischbrötchen, und Papa im Strandkorb, die Zeitung verkehrt herum. 🌊',
+    done: [
+      'Das war ein Tag! Ich hab drei Fischbrötchen gegessen. Christin sagt, es waren vier. Ich zähle das letzte als halbes, es hat eine Möwe mitgegessen.',
+      'Und unser alter Strandkorb steht noch. Nummer 112. Christin hat geweint, ich hab nur Sand im Auge gehabt. Viel Sand.',
+      'Hier, eine Tasse vom Leuchtturm. Damit du immer weißt, wo wir hingehören, wenn wir mal Heimweh haben: hierher. Zu dir.',
+    ],
+    rewardItems: [{ itemId: 'tasse-stadt-warnemuende', count: 1 }],
+  },
+  {
+    id: 'christin-schwarzwald',
+    npc: 'christin',
+    order: 3,
+    title: 'Ein Wochenende im Schwarzwald',
+    intro: [
+      'Lina, Olaf und ich waren schon ein paarmal im Schwarzwald. Diese Ruhe. Diese ordentlich gestapelten Holzscheite überall. Herrlich.',
+      'Ich möchte gern mit dir hin. Ein Wochenende: wandern, Kuckucksuhren angucken, Kirschtorte essen. Die Zugfahrt und die Pension kosten 600 Sternchen.',
+      'Und wenn du magst, backst du uns einen Apfelkuchen für die Fahrt. Und einen bunten Strauß für die Pensionswirtin – sie hat uns letztes Mal das Zimmer mit Blick geschenkt.',
+    ],
+    reminder: ['Der Schwarzwald? Ich hab die Wanderwege schon nach Länge sortiert. Und nach Steigung. Und nach Aussicht.'],
+    needs: [
+      { item: 'apfelkuchen', count: 1, label: 'Apfelkuchen' },
+      { item: 'strauss-bunt', count: 1, label: 'Bunter Strauß' },
+    ],
+    stars: 600,
+    trip: true,
+    tripText: '🚂 Ein Wochenende im Schwarzwald … Tannen, Nebel, eine Kuckucksuhr, die pünktlich ruft, und eine Kirschtorte, so hoch wie Papa. 🌲',
+    done: [
+      'Was für ein Wochenende. Die Wirtin hat sich so über den Strauß gefreut. Und Olaf hat versucht, eine Kuckucksuhr zu verstehen. Er hat verloren.',
+      'Weißt du, was ich am schönsten fand? Dass du da warst. Und dass du dein Bett gemacht hast. Ohne Erinnerung!',
+      'Ich hab dir eine Tasse mitgebracht. Mit Bollenhut. Bitte ganz gerade ins Regal stellen.',
+    ],
+    rewardItems: [{ itemId: 'tasse-stadt-schwarzwald', count: 1 }],
+  },
+  {
+    id: 'lars-sumo',
+    npc: 'lars',
+    order: 3,
+    title: 'Sumo-Abend mit Ronny',
+    intro: [
+      'Schwesterherz, am Wochenende läuft das große Sumo-Turnier. Live. Mitten in der Nacht, aber das ist mir egal.',
+      'Ronny kommt rüber. Ronny ist Polizist, der sorgt für Ordnung im Wohnzimmer. Und ich hätte gern, dass du dabei bist. Dann erkläre ich dir jede Regel. Zweimal.',
+      'Wir brauchen nur Snacks, zwei Gerichte. Ärztlich verordnet. Getränke bringt Ronny. Ich sag nichts dazu.',
+    ],
+    reminder: ['Das Sumo-Turnier! Ronny hat schon geübt, „Yokozuna“ richtig auszusprechen. Er schafft es nicht. Es ist herrlich.'],
+    needs: [{ category: 'essen', count: 2, label: 'Snacks (zwei Gerichte)' }],
+    trip: true,
+    tripText: '📺 Sumo-Abend bei Lars … Ronny brüllt „Yokozuna!“, Lars erklärt jede Regel zweimal, und alle stehen auf, wenn einer aus dem Ring fliegt. 🥢',
+    done: [
+      'Was für ein Abend! Ronny hat so laut gejubelt, dass sein eigener Funkwagen draußen gehupt hat. Glaub ich zumindest.',
+      'Und du hast den Sieger vorhergesagt. Dreimal! Ich bin Arzt, ich weiß, wann jemand Talent hat. Diagnose: Sumo-Expertin.',
+      'Hier, das Poster vom Turnier. Ronny hat was draufgeschrieben. Mit Kuli. Er hatte nichts anderes. Ärztlich unbedenklich.',
+    ],
+    rewardItems: [{ itemId: 'poster-sumo', count: 1 }],
+  },
+  {
+    id: 'jens-steffen',
+    npc: 'jens',
+    order: 3,
+    title: 'Steffen kommt zu Besuch',
+    intro: [
+      'Ma chérie, große Neuigkeiten! Steffen kommt aus San Francisco. Mein Steffen! Wir kennen uns seit Ewigkeiten, und er war noch nie hier im Dorf.',
+      'Ich möchte ein Abendessen geben, wie es sich gehört: lange Tafel, Kerzen, Stefan und Brocki kommen auch. Und du, meine Kleene, sitzt neben mir.',
+      'Ich koche, aber du hilfst: drei Gerichte für die Tafel und ein bunter Strauß für den Tisch. Nu glar, ohne Blumen ist es nur ein Abendessen. Mit Blumen ist es ein Fest.',
+    ],
+    reminder: ['Steffen landet bald! Ich hab die Tischordnung schon zwölfmal geändert. Du sitzt immer neben mir. Das ändert sich nicht.'],
+    needs: [
+      { category: 'essen', count: 3, label: 'Gerichte für die Tafel (drei)' },
+      { item: 'strauss-bunt', count: 1, label: 'Bunter Strauß' },
+    ],
+    trip: true,
+    tripText: '🍷 Ein langer Abend im Bistro … Steffen erzählt von San Francisco, Brocki von fernen Völkern, Stefan repariert nebenbei Jens’ Handy. 🕯️',
+    done: [
+      'Was für ein Abend, ma chérie. Steffen hat gesagt, er hat seit Jahren nicht so gelacht. Ich auch nicht. Brocki hat einen Vortrag über Tischsitten gehalten. Beim Dessert.',
+      'Steffen mag dich sehr. Er sagt, du hast „the best vibes in town“. Ich hab gesagt: Nu freilich, sie ist ja auch meine Nichte.',
+      'Er hat dir eine Tasse aus San Francisco dagelassen. Mit der roten Brücke. Fabelhaft, oder?',
+    ],
+    rewardItems: [{ itemId: 'tasse-stadt-san-francisco', count: 1 }],
+  },
+];
+
+export const ALL_WISHES: readonly WishDef[] = [...WISHES, ...WISHES_2, ...WISHES_3, ...WISHES_4];
 export const WISH_BY_ID: Readonly<Record<string, WishDef>> = Object.fromEntries(ALL_WISHES.map((w) => [w.id, w]));
 
 /** Omas Brief, sobald alle eingezogen sind: Es gibt Herzenswünsche */

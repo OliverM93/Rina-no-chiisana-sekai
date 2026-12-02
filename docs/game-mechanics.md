@@ -137,6 +137,13 @@ Wetter und Feste laufen nach echter Zeit.
   und Jens bedankt sich. **Hawaii:** Lina kommt mit einer **Hawaii-Blumenkette** zurück (`Appearance.lei`, trägt sie gleich; umlegen/abnehmen im Menü unter „Aussehen ändern“, sobald sie eine hat – `ownsLei`/`wearLei` in `game/wishes.ts`).
   **Lars** wünscht sich einen **Wolframit** als Wertanlage (kein Steine-Hobby; neuer seltener Fund mit der Schaufel; Dank: sein Lieblingsbuch „Die Sandsterne“, das Oli ihm aufgeschwatzt hat) und **Thalia** eine **große Party**
   (vier Gerichte, bunter Strauß, 400 ⭐; Dank: die Discokugel). Geschenke kommen über `WishResult.rewards` (`giveOrDrop`), Wünsche mit Wahl über `options`.
+- **Dritte Herzenswünsche – Ausflüge & Abende (Dez. 2026, `WISHES_4`):** Nach den ersten beiden Wünschen hat jetzt auch der Rest einen dritten, jeweils als
+  kleine Szene mit Abblende und Text (`trip`/`tripText`, wie Jens' Urlaub):
+  **Oma** – Grünkohl-Einkauf in Dessau (1 Gericht + 250 ⭐; Dank: 2× „Omas Grünkohl“, das Rezept Kohl + 2 Kartoffeln + Rippchen, Tasse „Dessau“),
+  **Olaf** – Tag an der Ostsee (2 Gerichte + 600 ⭐; Tasse „Warnemünde“),
+  **Christin** – Wochenende im Schwarzwald (Apfelkuchen + bunter Strauß + 600 ⭐; Tasse „Schwarzwald“),
+  **Lars** – Sumo-Abend mit Ronny (2 Gerichte; Poster „Großes Turnier“),
+  **Jens** – Steffen aus San Francisco zu Besuch, Abendessen mit Stefan und Brocki (3 Gerichte + bunter Strauß; Tasse „San Francisco“).
 - **Pater Matteo – Thalias Brieffreund** (`WISHES_3`, `data/matteo.ts`, `game/matteo.ts`): Nach der Party wünscht sich Thalia einen Brieffreund: **Pater Matteo**, eine
   **ausgedachte** Figur (Pfarrer in einem Bergdorf, schreibt über Steine und Wanderwege, bescheiden und humorvoll). Lina hilft beim Päckchen (Bergkristall, Lavendelkekse, 100 ⭐
   Porto). Danach schreibt er an Lina & Thalia, **2, 10, 25 und 50 Tage später** (je einmal), mit Basilikum- und Tomatensamen, einem Rosenquarz und zuletzt der Tasse „Montecielo“.

@@ -679,6 +679,13 @@ const DRAW: Record<string, Draw> = {
     roundRect(ctx, 4, 17, 24, 9, [1, 1, 9, 9], '#8a6a9e', darken('#8a6a9e', 0.35), 1.3);
     for (const x of [10, 16, 22]) ellipse(ctx, x, 21.5, 1, 1, '#f7f5ec');
   },
+  'omas-gruenkohl': (ctx) => {
+    // Teller mit dunkelgrünem Grünkohl, Kartoffeln und einem Rippchen
+    ellipse(ctx, 16, 19, 13, 7.5, '#f7f5ec', '#c9c2b0', 1.2);
+    for (const [x, y] of [[11, 18], [14, 16.5], [17, 18.5], [13, 20]] as const) ellipse(ctx, x, y, 3, 2, '#3f6a3a', '#2a4a28', 0.6);
+    for (const [x, y] of [[20, 17.5], [22.5, 19.5]] as const) ellipse(ctx, x, y, 2.2, 1.8, '#f2d78a', '#c9a96a', 0.6);
+    roundRect(ctx, 15, 20, 8, 3, 1.5, '#9a4a2a', '#6a2a1a', 0.8);
+  },
   keksrezept: (ctx) => {
     roundRect(ctx, 6, 4, 20, 25, 3, '#fff8e6', '#d9c4a0', 1.2);
     ctx.strokeStyle = '#c9b08f';
