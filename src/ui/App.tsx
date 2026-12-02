@@ -35,6 +35,18 @@ import { handleArrowKey } from './navigation';
 import { type ConfirmRequest, showToast, ui, useUI } from './store';
 import { backupHint, requestPersistentStorage } from './backupReminder';
 
+/** Jeder neue Dialog bekommt ein frisches Dialogfenster (sonst blitzt kurz die Zeile des vorigen Dialogs auf) */
+const dialogKeys = new WeakMap<object, number>();
+let nextDialogKey = 0;
+function dialogKey(d: object): number {
+  let k = dialogKeys.get(d);
+  if (k === undefined) {
+    k = ++nextDialogKey;
+    dialogKeys.set(d, k);
+  }
+  return k;
+}
+
 export function App({ session }: { session: Session }) {
   const state = useUI();
 
@@ -187,6 +199,7 @@ export function App({ session }: { session: Session }) {
       {state.panel && !['mail', 'book', 'catalog', 'bank', 'werkbank', 'kochstudio', 'apotheke', 'karte', 'galerie', 'tv', 'minispiel', 'zusammen', 'ukulele', 'notizbuch', 'herd', 'airfryer', 'samenstand', 'truhe', 'foto'].includes(state.panel.kind) && <InventoryPanel session={session} panel={state.panel} />}
       {state.dialog && (
         <DialogBox
+          key={dialogKey(state.dialog)}
           dialog={state.dialog}
           onClose={closeDialog}
           onChoose={chooseInDialog}
