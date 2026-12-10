@@ -223,8 +223,8 @@ export function InventoryPanel({ session, panel }: { session: Session; panel: Ui
           ) : (
             <p class="soft center">
               {empty
-                ? 'Deine Tasche ist noch leer. Schüttel Bäume, sammle Muscheln am Strand oder pflück ein paar Blumen!'
-                : 'Tippe einen Gegenstand an, um ihn dir anzusehen.'}
+                ? 'Deine Tasche ist noch leer. Schüttel Bäume, sammle Muscheln am Strand – unterwegs findest du bestimmt noch mehr!'
+                : 'Klick einen Gegenstand an, um ihn dir anzusehen.'}
             </p>
           )}
         </div>

@@ -179,14 +179,15 @@ body {
 .card.seedstand > .card-actions::after {
   display: none;
 }
-/* deckt den Innenabstand unter der Leiste ab, damit beim Scrollen nichts darunter hervorschaut */
+/* deckt den Innenabstand unter der Leiste ab, damit beim Scrollen nichts darunter hervorschaut
+   (genau so hoch wie der untere Innenabstand der Karte: 20px, auf kleinen Bildschirmen 16px) */
 .card > .card-actions::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
   top: 100%;
-  height: 14px;
+  height: 20px;
   background: var(--ui-panel);
   pointer-events: none;
 }
@@ -923,6 +924,10 @@ body {
   .card {
     padding: 16px 14px;
     border-radius: 24px;
+  }
+
+  .card > .card-actions::after {
+    height: 16px;
   }
 
   .hud-clock {
