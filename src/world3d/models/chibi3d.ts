@@ -455,9 +455,12 @@ function addHair(head: THREE.Group, a: Appearance, R: number) {
       for (const sd of [-1, 1]) head.add(part(sphere, a.skinTone, R * 0.17, R * 0.21, R * 0.12, sd * R * hairR * 0.97, -R * 0.05, 0));
       head.add(shell(R * 1.07 * k, col, FRONT - 1.0, 2.0, 0.42, 0.4));
       // abstehende, wuschelige Strähnen / Fransen (nicht direkt am Ohr)
+      // unter einer Mütze bleiben nur die Strähnen an den Seiten (die schauen keck darunter hervor)
+      const covered = a.hat && a.hat !== 'ohrenschuetzer' ? 0.95 : 0;
       for (let i = 0; i < 40; i++) {
         const theta = 0.15 + rnd() * 1.0;
         const phi = rnd() * Math.PI * 2;
+        if (theta < covered) continue;
         if (theta > 0.8 && fromFront(phi) < openFace) continue;
         if (theta > 0.85 && fromFront(phi) > 1.3 && fromFront(phi) < 1.85) continue;
         const p = onSphere(R * 1.05 * k, theta, phi);
@@ -541,6 +544,7 @@ export class Chibi3D {
   private faceOpen!: THREE.Texture;
   private faceBlink!: THREE.Texture;
   private extraTextures: THREE.Texture[] = [];
+  private extraMaterials: THREE.Material[] = [];
   private legs: THREE.Group[] = [];
   private arms: THREE.Group[] = [];
   private hipY = 0;
@@ -584,6 +588,112 @@ export class Chibi3D {
     this.faceBlink?.dispose();
     for (const t of this.extraTextures) t.dispose();
     this.extraTextures = [];
+    for (const m of this.extraMaterials) m.dispose();
+    this.extraMaterials = [];
+  }
+
+  /** Strickmaterial mit Rippen (für Mützen) – Textur & Material werden beim Umziehen wieder freigegeben */
+  private knit(base: string, rib: string, repeat: number, side: THREE.Side = THREE.FrontSide): THREE.Material {
+    const tex = stripeTexture(base, rib);
+    tex.repeat.set(repeat, 1);
+    this.extraTextures.push(tex);
+    const mat = toonUnique('#ffffff', { side });
+    mat.map = tex;
+    this.extraMaterials.push(mat);
+    return mat;
+  }
+
+  /**
+   * Wintermütze auf den Kopf (Kopfmitte = Ursprung). Etwas größer als jede Frisur, damit keine Haare durchstechen;
+   * kräftige Figuren haben breitere Köpfe → die Mütze wächst mit.
+   */
+  private addHat(a: Appearance, R: number) {
+    const head = this.head;
+    const k = R * Math.max(1, 1 + (a.build - 1) * 0.35);
+    const color = a.hatColor ?? '#3a3a44';
+    const accent = a.hatAccent ?? darken(color, 0.12);
+    switch (a.hat) {
+      case 'muetze':
+      case 'bommel': {
+        // Strickmütze: gerippte Kuppel (die Rippen laufen oben zusammen) und ein dicker Umschlag
+        const dome = mesh(new THREE.SphereGeometry(k * 1.14, 28, 14, 0, Math.PI * 2, 0, 1.28), this.knit(color, darken(color, 0.1), 14, THREE.DoubleSide));
+        dome.scale.y = 1.1;
+        head.add(dome);
+        const cuff = mesh(new THREE.CylinderGeometry(k * 1.1, k * 1.16, k * 0.26, 28, 1, true), this.knit(color, accent, 18, THREE.DoubleSide));
+        cuff.position.y = k * 0.4;
+        head.add(cuff);
+        const roll = mesh(new THREE.TorusGeometry(k * 1.1, k * 0.035, 6, 28), toon(color));
+        roll.rotation.x = Math.PI / 2;
+        roll.position.y = k * 0.53;
+        head.add(roll);
+        if (a.hat === 'bommel') {
+          // flauschiger Bommel aus ein paar Kugeln
+          const top = k * 1.14 * 1.1;
+          head.add(part(sphereLow, accent, k * 0.24, k * 0.22, k * 0.24, 0, top + k * 0.12, 0));
+          const rnd = mulberry32(7);
+          for (let i = 0; i < 7; i++) {
+            const ang = (i / 7) * Math.PI * 2;
+            head.add(part(sphereLow, lighten(accent, 0.04 * (i % 2)), k * 0.11, k * 0.1, k * 0.11, Math.cos(ang) * k * 0.17, top + k * (0.08 + rnd() * 0.12), Math.sin(ang) * k * 0.17));
+          }
+        }
+        break;
+      }
+      case 'schiebermuetze': {
+        // Schiebermütze: flache, nach vorn gezogene Kappe mit kurzem Schirm
+        const cap = new THREE.Group();
+        cap.position.set(0, k * 0.55, k * 0.05);
+        cap.rotation.x = 0.1;
+        const crown = mesh(new THREE.SphereGeometry(k * 1.07, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), toon(color, { side: THREE.DoubleSide }));
+        crown.scale.set(1, 0.6, 1.08);
+        cap.add(crown);
+        // Naht in der Mitte (von vorn nach hinten)
+        const seam = mesh(new THREE.TorusGeometry(k * 1.07, k * 0.012, 4, 24, Math.PI), toon(accent));
+        seam.rotation.y = Math.PI / 2;
+        seam.scale.set(1.08, 0.6, 1);
+        cap.add(seam);
+        // Schirm: flacher Halbkreis vorne, leicht nach unten
+        const brim = mesh(new THREE.CylinderGeometry(k * 0.62, k * 0.62, k * 0.05, 20, 1, false, -Math.PI / 2, Math.PI), toon(accent));
+        brim.scale.set(1.25, 1, 0.62);
+        brim.position.set(0, -k * 0.02, k * 1.0);
+        brim.rotation.x = 0.18;
+        cap.add(brim);
+        head.add(cap);
+        break;
+      }
+      case 'baske': {
+        // Baskenmütze: flacher „Pfannkuchen“, keck zur Seite geschoben, oben ein kleiner Stummel
+        const beret = new THREE.Group();
+        beret.position.set(-k * 0.1, k * 0.84, -k * 0.04);
+        beret.rotation.set(-0.06, 0, 0.22);
+        beret.add(part(sphere, color, k * 1.24, k * 0.3, k * 1.2));
+        const band = mesh(new THREE.TorusGeometry(k * 0.86, k * 0.04, 6, 24), toon(darken(color, 0.1)));
+        band.rotation.x = Math.PI / 2;
+        band.position.y = -k * 0.2;
+        beret.add(band);
+        beret.add(part(cylinder, color, k * 0.035, k * 0.12, k * 0.035, 0, k * 0.33, 0));
+        head.add(beret);
+        break;
+      }
+      case 'ohrenschuetzer': {
+        // Ohrenschützer: schmaler Bügel über den Kopf, dicke flauschige Fellpolster über den Ohren
+        const bandR = k * 1.15;
+        const band = mesh(new THREE.TorusGeometry(bandR, k * 0.03, 6, 24, Math.PI), toon(color));
+        band.position.z = -k * 0.06;
+        head.add(band);
+        const rnd = mulberry32(11);
+        for (const sd of [-1, 1]) {
+          const x = sd * k * 1.12;
+          head.add(part(sphere, accent, k * 0.2, k * 0.3, k * 0.3, x, -k * 0.06, -k * 0.04));
+          // Fell: viele kleine Kugeln rundherum
+          for (let i = 0; i < 10; i++) {
+            const ang = (i / 10) * Math.PI * 2;
+            const r = k * (0.24 + rnd() * 0.04);
+            head.add(part(sphereLow, lighten(accent, 0.03 * (i % 3)), k * 0.11, k * 0.11, k * 0.11, x + sd * k * 0.05, -k * 0.06 + Math.sin(ang) * r, -k * 0.04 + Math.cos(ang) * r));
+          }
+        }
+        break;
+      }
+    }
   }
 
   private build(a: Appearance) {
@@ -618,6 +728,15 @@ export class Chibi3D {
       case 'mantel':
         skirtColor = a.outfitColor;
         skirtLen = torso * 1.05;
+        break;
+      case 'parka':
+        // Parka: reicht bis über den Po (wie ein kurzer Mantel), darunter die Hose
+        skirtColor = a.outfitColor;
+        skirtLen = torso * 0.52;
+        pants = a.accentColor;
+        break;
+      case 'daune':
+        pants = a.accentColor;
         break;
       case 'latzhose':
         top = a.accentColor;
@@ -657,7 +776,8 @@ export class Chibi3D {
         break;
     }
     const shoes = shoesFor(a, this.season);
-    let legColor = skirtColor && o !== 'mantel' ? (o === 'kleid' ? '#3a3440' : skin) : pants;
+    const coat = o === 'mantel' || o === 'parka';
+    let legColor = skirtColor && !coat ? (o === 'kleid' ? '#3a3440' : skin) : pants;
     // zu Stiefeln im Winter: blickdichte Strumpfhose statt nackter Beine
     if (shoes === 'stiefel' && legColor === skin) legColor = '#2a2730';
 
@@ -713,8 +833,9 @@ export class Chibi3D {
     const torsoY = this.hipY + torso / 2;
     const topR = 0.108 * bw;
     if (skirtColor) {
-      const flare = o === 'mantel' ? 1.15 : 1.28;
-      const skirt = part(new THREE.CylinderGeometry(1, flare, 1, 20), skirtColor, topR * 1.25, skirtLen, topR * 1.18, 0, this.hipY - 0.03 + skirtLen / 2 - (o === 'mantel' ? 0.06 : 0), 0);
+      const flare = o === 'parka' ? 1.1 : o === 'mantel' ? 1.15 : 1.28;
+      const sw = o === 'parka' ? 1.34 : 1.25;
+      const skirt = part(new THREE.CylinderGeometry(1, flare, 1, 20), skirtColor, topR * sw, skirtLen, topR * (sw - 0.07), 0, this.hipY - 0.03 + skirtLen / 2 - (o === 'parka' ? 0.05 : o === 'mantel' ? 0.06 : 0), 0);
       this.body.add(skirt);
     } else {
       this.body.add(part(cylinder, pants, 0.12 * bw, torso * 0.42, 0.11 * bw, 0, this.hipY + torso * 0.15, 0));
@@ -736,11 +857,15 @@ export class Chibi3D {
       ? [0.9, topR * big, torso * (printed ? 1.04 : 0.98), topR * (big - 0.1), torsoY + torso * (printed ? -0.01 : 0.02)]
       : summer
         ? [0.86, topR * 1.18, torso * 0.7, topR * 1.08, torsoY + torso * 0.15]
-        : o === 'jacke'
-          ? [0.84, topR * 1.24, torso * 0.92, topR * 1.14, torsoY + torso * 0.04]
-          : o === 'bandshirt' || o === 'polo'
-            ? [0.84, topR * 1.2, torso * 0.84, topR * 1.12, torsoY + torso * 0.08]
-            : [0.82, topR * 1.15, torso * 0.78, topR * 1.05, torsoY + torso * 0.11];
+        : o === 'daune'
+          ? [0.86, topR * 1.42, torso * 1.04, topR * 1.32, torsoY - torso * 0.02]
+          : o === 'parka'
+            ? [0.84, topR * 1.3, torso * 0.9, topR * 1.2, torsoY + torso * 0.05]
+            : o === 'jacke'
+              ? [0.84, topR * 1.24, torso * 0.92, topR * 1.14, torsoY + torso * 0.04]
+              : o === 'bandshirt' || o === 'polo'
+                ? [0.84, topR * 1.2, torso * 0.84, topR * 1.12, torsoY + torso * 0.08]
+                : [0.82, topR * 1.15, torso * 0.78, topR * 1.05, torsoY + torso * 0.11];
     const [taper, ssx, ssy, ssz, sy] = shirtShape;
     this.body.add(part(new THREE.CylinderGeometry(taper, 1, 1, 20), shirtMat, ssx, ssy, ssz, 0, sy, 0));
     const printKind: PrintKind | null = printed ? printed.print : o === 'bandshirt' ? 'band' : null;
@@ -887,16 +1012,78 @@ export class Chibi3D {
       // Knöpfe
       for (let i = 0; i < 4; i++) this.body.add(part(sphereLow, darken(a.outfitColor, 0.35), 0.014, 0.014, 0.014, 0.028, torsoY + 0.09 - i * 0.07, topR * 1.08 - i * 0.003));
     }
+    /** vorne Mitte (z) des Oberteils auf Höhe f (0 = Saum, 1 = oben) */
+    const frontZ = (f: number) => ssz * (1 - (1 - taper) * f);
+    /** Reißverschluss vorne, folgt der Schräge des Oberteils */
+    const zipper = (color: string, y0: number, y1: number, out: number) => {
+      const f0 = (y0 - (sy - ssy / 2)) / ssy;
+      const f1 = (y1 - (sy - ssy / 2)) / ssy;
+      const z0 = frontZ(f0) + out;
+      const z1 = frontZ(f1) + out;
+      const zip = part(box, color, 0.008, Math.hypot(y1 - y0, z1 - z0), 0.006, 0, (y0 + y1) / 2, (z0 + z1) / 2);
+      zip.rotation.x = Math.atan2(z0 - z1, y1 - y0);
+      this.body.add(zip);
+    };
+    if (o === 'daune') {
+      // Daunenjacke: dicke, waagerecht abgesteppte Kammern (jede bauscht sich etwas nach außen), hoher Kragen, Reißverschluss
+      const chambers = 4;
+      const fill = toon(a.outfitColor);
+      for (let i = 0; i < chambers; i++) {
+        const f = (i + 0.5) / chambers;
+        const rx = ssx * (1 - (1 - taper) * f);
+        const rz = frontZ(f);
+        const r = (rx + rz) / 2;
+        const ring = mesh(new THREE.TorusGeometry(r - 0.012, 0.026, 8, 28), fill);
+        ring.rotation.x = Math.PI / 2;
+        ring.scale.set(rx / r, rz / r, (ssy / chambers) / 0.062);
+        ring.position.y = sy - ssy / 2 + ssy * f;
+        this.body.add(ring);
+      }
+      // Bündchen unten
+      this.body.add(part(cylinder, darken(a.outfitColor, 0.14), ssx * 0.99, 0.022, ssz * 0.99, 0, sy - ssy / 2 + 0.008, 0));
+      // hoher, gepolsterter Stehkragen (mit Schal liegt der Schal darüber)
+      const collar = mesh(new THREE.CylinderGeometry(topR * 0.72, topR * 0.86, 0.08, 18, 1, true), toon(a.outfitColor, { side: THREE.DoubleSide }));
+      collar.position.y = neckY + 0.025;
+      this.body.add(collar);
+      const rim = mesh(new THREE.TorusGeometry(topR * 0.72, 0.012, 6, 18), fill);
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = neckY + 0.065;
+      this.body.add(rim);
+      zipper('#9a97a1', sy - ssy / 2 + 0.01, neckY + 0.05, 0.03);
+    }
+    if (o === 'parka') {
+      // Parka: Kapuze mit Fellrand im Nacken, verdeckte Knopfleiste, aufgesetzte Taschen, Tunnelzug in der Taille
+      const dark = darken(a.outfitColor, 0.12);
+      this.body.add(part(sphereLow, darken(a.outfitColor, 0.06), topR * 1.15, 0.075, topR * 0.8, 0, neckY - 0.005, -topR * 0.6));
+      const fur = ['#d9c7aa', '#cbb796', '#e6d7bf'];
+      for (let i = 0; i < 16; i++) {
+        const ang = (i / 16) * Math.PI * 2;
+        const back = Math.max(0, -Math.cos(ang)); // hinten (z−) liegt der Fellrand höher und dicker
+        const rr = topR * (0.82 + back * 0.12);
+        this.body.add(part(sphereLow, fur[i % 3], 0.03 + back * 0.012, 0.026 + back * 0.012, 0.03, Math.sin(ang) * rr, neckY + 0.012 + back * 0.03, Math.cos(ang) * rr));
+      }
+      zipper(dark, this.hipY - 0.07, neckY - 0.01, 0.012);
+      // Tunnelzug: ein dunklerer Streifen in der Taille
+      this.body.add(part(cylinder, dark, ssx * 1.0, 0.012, ssz * 1.0, 0, this.hipY + 0.035, 0));
+      for (const sx of [-1, 1]) {
+        // Taschen auf dem Schoß, mit Klappe
+        const px = sx * topR * 0.62;
+        this.body.add(part(box, dark, 0.06, 0.045, 0.008, px, this.hipY - 0.03, topR * 1.39));
+        this.body.add(part(box, darken(a.outfitColor, 0.2), 0.064, 0.014, 0.01, px, this.hipY - 0.006, topR * 1.4));
+      }
+    }
+    const warm = o === 'mantel' || o === 'daune' || o === 'parka';
     const scarfColor = a.scarf || (o === 'mantel' ? a.accentColor : '');
     if (scarfColor) {
-      // Schal (Mantel) bzw. Halstuch mit Knoten
-      const thick = o === 'mantel' ? 0.032 : 0.022;
-      const scarf = mesh(new THREE.TorusGeometry(topR * 0.74, thick, 8, 18), toon(scarfColor));
+      // Schal (Mantel, Jacke) bzw. Halstuch mit Knoten
+      const thick = warm ? 0.032 : 0.022;
+      const jacket = o === 'daune' || o === 'parka';
+      const scarf = mesh(new THREE.TorusGeometry(topR * (jacket ? 0.86 : 0.74), thick, 8, 18), toon(scarfColor));
       scarf.rotation.x = Math.PI / 2;
-      scarf.position.y = neckY + 0.005;
+      scarf.position.y = neckY + (jacket ? 0.03 : 0.005);
       this.body.add(scarf);
-      if (o === 'mantel') {
-        const end = part(box, scarfColor, 0.045, 0.12, 0.02, -0.035, neckY - 0.07, topR * 1.02);
+      if (warm) {
+        const end = part(box, scarfColor, 0.045, 0.12, 0.02, -0.035, neckY - 0.07, jacket ? frontZ(0.85) + 0.022 : topR * 1.02);
         end.rotation.z = 0.15;
         this.body.add(end);
       } else {
@@ -907,8 +1094,8 @@ export class Chibi3D {
       }
     }
 
-    // feine Halskette: liegt als kleines U vorne auf der Brust
-    if (a.chain) {
+    // feine Halskette: liegt als kleines U vorne auf der Brust (unter Mantel & Jacke verschwindet sie)
+    if (a.chain && !warm) {
       const r = topR * 0.42;
       const chain = mesh(new THREE.TorusGeometry(r, 0.006, 5, 20, Math.PI), toon('#e0bd5a'));
       chain.rotation.set(-0.3, 0, Math.PI);
@@ -939,12 +1126,23 @@ export class Chibi3D {
       const arm = new THREE.Group();
       arm.position.set(side * (topR + 0.035), shoulderY, 0);
       arm.rotation.z = side * 0.25;
-      const thick = street ? (printed ? 1.42 : o === 'fleece' ? 1.4 : 1.28) : o === 'jacke' ? 1.12 : 1;
+      const thick = street ? (printed ? 1.42 : o === 'fleece' ? 1.4 : 1.28) : o === 'daune' ? 1.5 : o === 'parka' ? 1.24 : o === 'jacke' ? 1.12 : 1;
+      const bulky = street || o === 'daune' || o === 'parka';
       if (shortSleeves) {
         // kurze Ärmel, darunter nackter Arm
         arm.add(part(capsule, skin, 0.03 * Math.min(1.15, bw), 0.07 * Math.min(1.1, h), 0.03, 0, -0.105, 0));
         arm.add(part(sphere, sleeveMat, 0.045 * Math.min(1.15, bw), 0.05, 0.045, 0, -0.025, 0));
-      } else arm.add(part(capsule, sleeveMat, 0.035 * Math.min(1.15, bw) * thick, (street ? 0.075 : 0.1) * Math.min(1.1, h), 0.035 * thick, 0, street ? -0.065 : -0.08, 0));
+      } else arm.add(part(capsule, sleeveMat, 0.035 * Math.min(1.15, bw) * thick, (bulky ? 0.075 : 0.1) * Math.min(1.1, h), 0.035 * thick, 0, bulky ? -0.065 : -0.08, 0));
+      if (o === 'daune') {
+        // gesteppte Ärmel: zwei gepolsterte Wülste
+        const ar = 0.035 * Math.min(1.15, bw) * thick;
+        for (const y of [-0.055, -0.1]) {
+          const ring = mesh(new THREE.TorusGeometry(ar - 0.006, 0.011, 6, 16), sleeveMat);
+          ring.rotation.x = Math.PI / 2;
+          ring.position.y = y * Math.min(1.1, h);
+          arm.add(ring);
+        }
+      }
       if ((o === 'polo' || o === 'jacke') && side === 1) {
         // Abzeichen am linken Oberarm (eigenes Design: Knopf-Patch, keine echte Marke)
         const r = (shortSleeves ? 0.047 : 0.035 * thick) * Math.min(1.15, bw);
@@ -1019,6 +1217,7 @@ export class Chibi3D {
     }
 
     addHair(this.head, a, R);
+    if (a.hat) this.addHat(a, R);
 
     // Creolen
     if (a.earrings) {

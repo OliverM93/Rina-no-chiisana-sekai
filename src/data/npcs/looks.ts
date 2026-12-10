@@ -2,7 +2,7 @@
  * Aussehen von Linas Liebsten – nach Fotos nachempfunden (Chibi-Stil).
  * Die Fotos selbst sind NICHT Teil des Projekts.
  */
-import type { Appearance, WardrobeItem } from '../../core/appearance';
+import type { Appearance, WardrobeItem, WinterLook } from '../../core/appearance';
 import { palette } from '../../style/palette';
 import { RARE_BAND } from '../wardrobe';
 
@@ -187,3 +187,27 @@ export const OLI_RARE_WARDROBE: readonly WardrobeItem[] = [
   { outfit: 'bandshirt', outfitColor: OLI_BLACK, accentColor: OLI_PANTS.schwarz, shoes: 'chunky-schwarz', band: RARE_BAND },
   { outfit: 'bandshirt', outfitColor: OLI_BLACK, accentColor: OLI_PANTS.jeans, shoes: 'chunky', band: RARE_BAND },
 ];
+
+/**
+ * Winterkleidung der Bewohner – nur draußen im Winter (drinnen und auf der sonnigen Insel tragen sie ihre
+ * normalen Sachen). Passend zum Stil jeder Figur; was fehlt, bleibt vom Tagesoutfit
+ * (Olis Hose & Schuhe aus dem Kleiderschrank, Thalias Jeans, Giselas Mantel …).
+ */
+export const WINTER_LOOKS: Readonly<Record<string, WinterLook>> = {
+  /** Oma Gisela: ihr königsblauer Mantel mit rotem Tuch – dazu eine rote Bommelmütze mit cremeweißem Bommel */
+  gisela: { hat: 'bommel', hatColor: '#b8324a', hatAccent: '#f4ecdf' },
+  /** Olaf: dunkelblauer Wollmantel, grauer Schal und eine Schiebermütze (ganz der Herr vom Finanzamt) */
+  olaf: { outfit: 'mantel', outfitColor: '#2f3e5c', scarf: '#8e8f99', hat: 'schiebermuetze', hatColor: '#6f665e', hatAccent: '#5a524b' },
+  /** Christin: ordentliche korallrote Daunenjacke, dunkle Hose, flauschige Ohrenschützer (der Bob bleibt sichtbar) */
+  christin: { outfit: 'daune', outfitColor: '#e0654e', accentColor: '#3a3a48', hat: 'ohrenschuetzer', hatColor: '#e0654e', hatAccent: '#f6efe4' },
+  /** Lars: dicke dunkelblaue Daunenjacke (groß & knuddelig), Jeans, graue Strickmütze mit Bommel */
+  lars: { outfit: 'daune', outfitColor: '#2b3550', accentColor: '#4f6690', hat: 'bommel', hatColor: '#8d9099', hatAccent: '#e9e6e0' },
+  /** Jens: der Dandy – auberginefarbener Wollmantel, senfgelber Schal und eine schwarze Baskenmütze (très chic) */
+  jens: { outfit: 'mantel', outfitColor: '#5b3a5e', scarf: '#d4a23c', hat: 'baske', hatColor: '#1f1e24' },
+  /** Thalia: kurze schwarze Daunenjacke, ihr grünes Halstuch als Schal, weite Jeans, cremeweiße Strickmütze */
+  thalia: { outfit: 'daune', outfitColor: '#26252b', hat: 'muetze', hatColor: '#efe6d6', hatAccent: '#e2d7c4' },
+  /** Oli: schwarze Daunenjacke und schwarze Mütze – oben immer Schwarz; Hose & Schuhe bleiben aus seinem Kleiderschrank */
+  oli: { outfit: 'daune', outfitColor: '#1f1f25', hat: 'muetze', hatColor: '#1d1d22', hatAccent: '#2a2a30' },
+  /** Mo (zu Besuch): schwarzer Parka mit Fellkapuze, dunkle Hose, anthrazitfarbene Strickmütze */
+  mo: { outfit: 'parka', outfitColor: '#26252b', accentColor: '#2c2c34', hat: 'muetze', hatColor: '#4a4a52', hatAccent: '#3e3e46' },
+};

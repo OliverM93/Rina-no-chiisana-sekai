@@ -10,6 +10,9 @@
 - ✅ **Desktop-App (Dez. 2026):** Das Spiel läuft standalone als App auf Mac und Windows (Electron, `desktop/`), gebaut über
   GitHub Actions („Desktop-App“). Spielstand dauerhaft im App-Ordner, Laptop-Wechsel per Export/Import (kein automatischer
   Abgleich – bewusst). Details: [`desktop-app.md`](desktop-app.md).
+- ✅ **Winterkleidung (Dez. 2026):** Im Winter tragen die Bewohner draußen Jacke & Mütze passend zu ihrem Stil (Mantel,
+  Daunenjacke, Parka; Strick-, Bommel-, Schieber-, Baskenmütze, Ohrenschützer) – drinnen und auf der Insel ihre normalen
+  Sachen (D53).
 - **Als Nächstes denkbar:** Fotomodus & Tagebuch, Oma Giselas Geburtstag (Datum offen), Blumen-Kreuzungen,
   siehe „Ideen-Parkplatz“ und „Offene Fragen“ unten.
 - **Game Design:** Wissensbasis in [`game-design/`](game-design/README.md) mit Analyse und priorisierter

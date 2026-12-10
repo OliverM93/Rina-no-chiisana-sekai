@@ -6,7 +6,7 @@
  *  - Titel: Die Kamera schwebt langsam über das Dorf.
  *  - Spiel: Lina ist da und lässt sich steuern.
  */
-import { dressFor } from '../core/appearance';
+import { dressFor, winterDress } from '../core/appearance';
 import * as THREE from 'three';
 import { DPR, TILE, UNIT } from '../config';
 import { CollisionGrid, findPath, nearestWalkable, type Tile } from '../core/grid';
@@ -27,6 +27,7 @@ import { FISH_BY_ID, type FishHabitat } from '../data/species';
 import { fillPlaceholders, INTERACTIONS } from '../data/interactions';
 import { NPCS } from '../data/npcs';
 import { GISELA_TOOLS, GISELA_WELCOME, GISELA_WELCOME_2, GISELA_WELCOME_XMAS } from '../data/npcs/gisela';
+import { WINTER_LOOKS } from '../data/npcs/looks';
 import { INTRO_LINES } from '../data/story';
 import { itemIconUrl } from '../gfx/items';
 import {
@@ -3730,7 +3731,8 @@ export class World3D {
     }
     if (!this.mo) {
       const t = { x: 31, y: 20 };
-      this.mo = new Character(this.scene, MO_LOOK, (t.x + 0.5) * TILE, (t.y + 0.5) * TILE, 'left', this.view.terrain.heightAt, this.session.season, this.session.today());
+      const look = this.session.season === 'winter' ? winterDress(MO_LOOK, WINTER_LOOKS.mo) : MO_LOOK;
+      this.mo = new Character(this.scene, look, (t.x + 0.5) * TILE, (t.y + 0.5) * TILE, 'left', this.view.terrain.heightAt, this.session.season, this.session.today());
     }
     if (!this.mo.visible) this.mo.setVisible(true);
     this.mo.heightAt = this.view.terrain.heightAt;
