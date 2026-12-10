@@ -15,6 +15,13 @@ export const WINSTON_LOOK = {
   tag: '#f2c94c',
 };
 
+/** Winstons Wintermantel (nur draußen im Dorf im Winter): himbeerroter Steppmantel mit cremeweißem Teddykragen und Herzchen */
+export const WINSTON_COAT = {
+  cloth: '#d4506c',
+  trim: '#f6efe4',
+  heart: '#fbe3e8',
+};
+
 /** Streicheln – erstes Mal am Tag */
 export const PET_FIRST: readonly (readonly string[])[] = [
   ['Winston rollt sich sofort auf den Rücken. Bauch kraulen, bitte!', '💕'],

@@ -3,7 +3,7 @@
  * Ursprung = zwischen den Pfoten auf dem Boden, Blick nach +Z. Maße in Kacheln.
  */
 import * as THREE from 'three';
-import { WINSTON_LOOK } from '../../data/winston';
+import { WINSTON_COAT, WINSTON_LOOK } from '../../data/winston';
 import { darken, lighten } from '../../style/palette';
 import { mesh, toon } from '../materials';
 
@@ -49,6 +49,8 @@ export class Dog3D {
   private ears: THREE.Mesh[] = [];
   private eyes: THREE.Mesh[] = [];
   private lids: THREE.Mesh[] = [];
+  /** Wintermantel (erst beim ersten Anziehen gebaut) */
+  private coat: THREE.Group | null = null;
 
   constructor() {
     const { fur, belly, ears: earColor, collar, tag } = WINSTON_LOOK;
@@ -216,7 +218,62 @@ export class Dog3D {
     return 0.42 * SCALE;
   }
 
+  /** Wintermantel an/aus (im Winter draußen im Dorf) */
+  setCoat(on: boolean) {
+    if (!on && !this.coat) return;
+    if (!this.coat) {
+      this.coat = makeCoat();
+      this.body.add(this.coat);
+    }
+    this.coat.visible = on;
+  }
+
   dispose() {
     this.root.removeFromParent();
   }
+}
+
+/**
+ * Hundemantel: gesteppter Überwurf über Rücken und Flanken (Bauch & Beinchen bleiben frei), vorne ein flauschiger
+ * Teddykragen hinter dem Halsband, hinten ein Saum vor dem Schwanz, an den Seiten je ein kleines Herz.
+ */
+function makeCoat(): THREE.Group {
+  const { cloth, trim, heart } = WINSTON_COAT;
+  const g = new THREE.Group();
+  const span = 3.9; // etwa 220° rund um den Rücken
+  const len = 0.36;
+  const shell = mesh(new THREE.CylinderGeometry(0.114, 0.114, len, 20, 1, true, Math.PI - span / 2, span), toon(cloth, { side: THREE.DoubleSide }));
+  shell.rotation.x = Math.PI / 2;
+  shell.position.z = 0.02;
+  g.add(shell);
+  // Steppnähte quer über den Rücken
+  const seam = toon(darken(cloth, 0.14));
+  for (const z of [-0.1, -0.02, 0.06, 0.14]) {
+    const ring = mesh(new THREE.TorusGeometry(0.116, 0.004, 4, 20, span), seam);
+    ring.rotation.z = Math.PI / 2 - span / 2;
+    ring.position.z = z;
+    g.add(ring);
+  }
+  // flauschiger Kragen vorne und Saum hinten
+  for (const [z, r, tube] of [[0.2, 0.112, 0.024], [-0.16, 0.114, 0.014]] as const) {
+    const rim = mesh(new THREE.TorusGeometry(r, tube, 6, 20, span), toon(z > 0 ? trim : darken(cloth, 0.08)));
+    rim.rotation.z = Math.PI / 2 - span / 2;
+    rim.position.z = z;
+    g.add(rim);
+  }
+  // kleine Herzen an den Flanken (zwei Kugeln + Spitze)
+  for (const s of [-1, 1]) {
+    const h = new THREE.Group();
+    h.position.set(s * 0.117, 0.01, 0.03);
+    h.rotation.y = s * Math.PI / 2;
+    for (const dx of [-0.011, 0.011]) h.add(part(sphere, heart, 0.013, 0.013, 0.004, dx, 0.006, 0));
+    const tip = part(sphere, heart, 0.014, 0.016, 0.004, 0, -0.008, 0);
+    tip.rotation.z = Math.PI / 4;
+    h.add(tip);
+    g.add(h);
+  }
+  g.traverse((o) => {
+    if ((o as THREE.Mesh).isMesh) o.castShadow = true;
+  });
+  return g;
 }

@@ -3919,6 +3919,8 @@ export class World3D {
     }
 
     w.update(dtMs, { x: player.x, y: player.y, moving: player.moving }, night, solid);
+    // im Winter draußen im Dorf: Hundemantel (drinnen und auf der sonnigen Insel nicht)
+    w.dog.setCoat(this.session.season === 'winter' && !this.session.inside && w.tile.y < INSEL_Y0);
 
     // Draußen buddelt er einmal am Tag, wenn Lina kurz stehen bleibt
     if (!this.session.inside && !blocked && !night && this.linaIdle > 3 && w.resting && !w.stranded && winstonMayDig(this.session)) {
