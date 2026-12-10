@@ -10,6 +10,13 @@
 - ✅ **Desktop-App (Dez. 2026):** Das Spiel läuft standalone als App auf Mac und Windows (Electron, `desktop/`), gebaut über
   GitHub Actions („Desktop-App“). Spielstand dauerhaft im App-Ordner, Laptop-Wechsel per Export/Import (kein automatischer
   Abgleich – bewusst). Details: [`desktop-app.md`](desktop-app.md).
+- ✅ **Finalisierungs-Audit (10. Dez. 2026):** [`finalisierung-audit.md`](finalisierung-audit.md) – Produktions-Build,
+  Heiligabend-Start, volles Dorf, alle Fenster bei 1366 × 768, Dauerlauf, Desktop-App, alle Texte/Bezüge per Skript.
+  Behoben: Laden vom Titel ohne Rückfrage + Vergleich „welcher Stand ist weiter“ (Spielzeit), Export-Zeitstempel,
+  Riesen-Schneeflocken vor der Kamera, Symbole für Olis Mixtape/Foto, Omas Winter-Zeilen (Frühbeet statt „Gießen“),
+  Häuser verdecken Lina, doppelte UI-Schlüssel, Klicken statt Tippen, vollständige Tastenhilfe, Weihnachts-Meldung
+  nur mit Oma, Gespräch schließt Ansichtsfenster, Atemwölkchen, Desktop-App (Fenstergröße, Menü, F11).
+  ❓ Offen: jahreszeitliches Tageslicht, warmes „Schön, dass du da bist“ nach Pausen.
 - **Als Nächstes denkbar:** Fotomodus & Tagebuch, Oma Giselas Geburtstag (Datum offen), Blumen-Kreuzungen,
   siehe „Ideen-Parkplatz“ und „Offene Fragen“ unten.
 - **Game Design:** Wissensbasis in [`game-design/`](game-design/README.md) mit Analyse und priorisierter

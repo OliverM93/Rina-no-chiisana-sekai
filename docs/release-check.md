@@ -20,7 +20,8 @@ Legende: 🔴 vor der Übergabe klären · 🟠 wichtig · 🟡 behoben/klein ·
 | 🟢 | Spielstand ist klein (≈ 14 KB am Anfang; Browser erlauben ≈ 5 MB). Vor jedem Speichern bleibt ein Backup. | ok |
 | 🟢 | Deployment: Jeder Merge in `main` baut, testet und veröffentlicht automatisch (letzter Lauf erfolgreich). | ok |
 | 🟠 | **Leistung:** JS-Bundle 1,85 MB (574 KB gezippt). Im verschneiten Dorf bis ≈ 1 800 Draw-Calls / 550 000 Dreiecke pro Bild. Auf einem normalen Laptop sollte das flüssig sein, ist aber die wahrscheinlichste Stelle für Ruckeln (ältere Onboard-Grafik). Im Test-Container (Software-Rendering) nicht messbar. | **auf Linas Laptop kurz testen** (siehe unten) |
-| 🟢 | 664 Unit-Tests inkl. Durchlauf der ganzen Rahmenhandlung (`playthrough.test.ts`) grün. | ok |
+| 🟢 | 673 Unit-Tests inkl. Durchlauf der ganzen Rahmenhandlung (`playthrough.test.ts`) grün. | ok |
+| 🟢 | **Finalisierungs-Audit** (10. Dez.): Feinschliff, Laptop-Wechsel und Desktop-App gründlich geprüft – [`finalisierung-audit.md`](finalisierung-audit.md). | ok |
 
 ## Vor der Übergabe (Checkliste für Oli)
 
