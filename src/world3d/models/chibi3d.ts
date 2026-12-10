@@ -3,7 +3,7 @@
  *
  * Jede Figur entsteht vollständig aus `Appearance` (Frisur, Farben, Größe,
  * Statur, Bart, Brille, Augenfarbe, Sommersprossen, Lächeln …). Das Gesicht
- * ist eine gezeichnete Textur (mit Blinzel-Variante).
+ * ist eine gezeichnete Textur (`gfx/face.ts`, mit Blinzel-Variante und Manga-Ausdrücken).
  * Ursprung = zwischen den Füßen, Blickrichtung = +Z.
  */
 import type { IdleAct } from '../../data/idle';
@@ -14,6 +14,8 @@ import { mulberry32 } from '../../core/rng';
 import { darken, lighten, mixHex } from '../../style/palette';
 import { mesh, toon, toonUnique } from '../materials';
 import { drawPrint } from '../../gfx/prints';
+import { drawFace } from '../../gfx/face';
+import type { Mood } from '../../data/manga';
 import { BAND_NAMES, PRINTED, type PrintKind } from '../../data/wardrobe';
 
 const sphere = new THREE.SphereGeometry(1, 20, 16);
@@ -35,145 +37,14 @@ const FACE_PHI = 1.9;
 const FACE_THETA_START = 0.95;
 const FACE_THETA = 1.25;
 
-function drawFace(a: Appearance, blink: boolean): HTMLCanvasElement {
-  const c = document.createElement('canvas');
-  c.width = 512;
-  c.height = 384;
-  const ctx = c.getContext('2d') as CanvasRenderingContext2D;
-  ctx.scale(2, 2);
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  const eyeY = 80;
-  const eyes = [94, 162];
-  const browColor = darken(a.hairStyle === 'kurzgeschoren' ? a.beardColor || a.hairColor : a.hairColor, 0.15);
-
-  // Wangen
-  if (a.blush) {
-    ctx.fillStyle = 'rgba(255, 130, 150, 0.42)';
-    for (const x of [64, 192]) {
-      ctx.beginPath();
-      ctx.ellipse(x, eyeY + 32, 19, 10, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-  // Sommersprossen
-  if (a.freckles) {
-    const rnd = mulberry32(7);
-    ctx.fillStyle = 'rgba(170, 100, 70, 0.55)';
-    for (const cx of [72, 184]) {
-      for (let i = 0; i < 9; i++) {
-        ctx.beginPath();
-        ctx.arc(cx + (rnd() - 0.5) * 34, eyeY + 20 + (rnd() - 0.5) * 18, 1.6 + rnd() * 1.1, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    for (let i = 0; i < 5; i++) {
-      ctx.beginPath();
-      ctx.arc(128 + (rnd() - 0.5) * 20, eyeY + 14 + rnd() * 8, 1.3, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  // Augenbrauen (weich geschwungen)
-  ctx.strokeStyle = browColor;
-  ctx.lineWidth = a.beard !== 'keiner' || a.height > 1.1 ? 5.5 : 4.2;
-  for (const x of eyes) {
-    ctx.beginPath();
-    ctx.moveTo(x - 15, eyeY - 26);
-    ctx.quadraticCurveTo(x, eyeY - 35, x + 15, eyeY - 27);
-    ctx.stroke();
-  }
-
-  // Augen
-  for (const x of eyes) {
-    if (blink) {
-      ctx.strokeStyle = '#3d2d33';
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.moveTo(x - 14, eyeY);
-      ctx.quadraticCurveTo(x, eyeY + 10, x + 14, eyeY);
-      ctx.stroke();
-      continue;
-    }
-    // Augenweiß angedeutet, Iris in Augenfarbe, Pupille, Glanzlichter
-    ctx.fillStyle = '#3d2d33';
-    ctx.beginPath();
-    ctx.ellipse(x, eyeY, 13.5, 18, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = a.eyeColor;
-    ctx.beginPath();
-    ctx.ellipse(x, eyeY + 3, 10, 13, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = darken(a.eyeColor, 0.55);
-    ctx.beginPath();
-    ctx.ellipse(x, eyeY + 4, 5.5, 7.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.arc(x - 5, eyeY - 6, 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(x + 5, eyeY + 8, 2.2, 0, Math.PI * 2);
-    ctx.fill();
-    // obere Lidlinie (mit kleinem Wimpernschwung)
-    ctx.strokeStyle = '#3d2d33';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.arc(x, eyeY + 2, 16, Math.PI * 1.15, Math.PI * 1.85);
-    ctx.stroke();
-  }
-
-  // Nase (nur ein kleiner Schatten)
-  ctx.fillStyle = darken(a.skinTone, 0.18);
-  ctx.beginPath();
-  ctx.ellipse(128, eyeY + 22, 4, 2.6, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Mund
-  // Mit Bart sitzt der Mund in der Lücke zwischen Schnurrbart und Bart
-  const my = a.beard === 'voll' || a.beard === 'kurz' || a.beard === 'stoppel' ? eyeY + 43 : eyeY + 40;
-  const lip = darken(a.skinTone, 0.55);
-  if (a.smile === 'laecheln') {
-    ctx.strokeStyle = lip;
-    ctx.lineWidth = 4.5;
-    ctx.beginPath();
-    ctx.moveTo(115, my);
-    ctx.quadraticCurveTo(128, my + 10, 141, my);
-    ctx.stroke();
-  } else {
-    // offenes Grinsen (mit Zähnen, ggf. mit Zahnlücke)
-    const w = a.smile === 'zahnluecke' ? 21 : 18;
-    ctx.fillStyle = '#7a3b45';
-    ctx.beginPath();
-    ctx.moveTo(128 - w, my - 2);
-    ctx.quadraticCurveTo(128, my - 5, 128 + w, my - 2);
-    ctx.quadraticCurveTo(128, my + 22, 128 - w, my - 2);
-    ctx.fill();
-    ctx.save();
-    ctx.clip();
-    ctx.fillStyle = '#fffaf2';
-    ctx.fillRect(128 - w, my - 6, w * 2, 9);
-    if (a.smile === 'zahnluecke') {
-      ctx.fillStyle = '#7a3b45';
-      ctx.fillRect(124.5, my - 6, 7, 9);
-    }
-    ctx.fillStyle = '#f28aa0';
-    ctx.beginPath();
-    ctx.ellipse(128, my + 13, 9, 5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-  return c;
-}
-
 /** Gesicht mit derselben Toon-Beleuchtung wie der Kopf (kein heller „Fleck“) */
 function faceMaterial(map: THREE.Texture): THREE.MeshToonMaterial {
   const base = toon('#ffffff');
   return new THREE.MeshToonMaterial({ map, transparent: true, depthWrite: false, gradientMap: base.gradientMap, polygonOffset: true, polygonOffsetFactor: -1 });
 }
 
-function faceTexture(a: Appearance, blink: boolean): THREE.CanvasTexture {
-  const t = new THREE.CanvasTexture(drawFace(a, blink));
+function faceTexture(a: Appearance, blink: boolean, mood: Mood | null = null): THREE.CanvasTexture {
+  const t = new THREE.CanvasTexture(drawFace(a, blink, mood));
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
   return t;
@@ -519,6 +390,8 @@ export interface ChibiPose {
   act?: { id: IdleAct; k: number };
   /** Kniebeuge (Training mit Thalia): 0 = stehen, 1 = ganz unten */
   squat?: number;
+  /** Manga-Gesichtsausdruck (statt des normalen Gesichts, ohne Blinzeln) */
+  mood?: Mood;
 }
 
 /** Weiche Hüllkurve: einblenden, halten, ausblenden */
@@ -543,6 +416,10 @@ export class Chibi3D {
   private face!: THREE.Mesh;
   private faceOpen!: THREE.Texture;
   private faceBlink!: THREE.Texture;
+  /** Manga-Gesichtsausdrücke – werden erst gezeichnet, wenn sie gebraucht werden */
+  private moodFaces = new Map<Mood, THREE.Texture>();
+  private appearance!: Appearance;
+  private headRadius = 0.27;
   private extraTextures: THREE.Texture[] = [];
   private extraMaterials: THREE.Material[] = [];
   private legs: THREE.Group[] = [];
@@ -586,6 +463,8 @@ export class Chibi3D {
   private disposeTextures() {
     this.faceOpen?.dispose();
     this.faceBlink?.dispose();
+    for (const t of this.moodFaces.values()) t.dispose();
+    this.moodFaces.clear();
     for (const t of this.extraTextures) t.dispose();
     this.extraTextures = [];
     for (const m of this.extraMaterials) m.dispose();
@@ -702,6 +581,7 @@ export class Chibi3D {
     const legLen = 0.17 * h;
     const torso = 0.29 * h;
     const R = 0.27 * (0.95 + 0.05 * h);
+    this.headRadius = R;
     this.hipY = legLen + 0.04;
     const skin = a.skinTone;
     const o = outfitFor(a, this.season, this.day);
@@ -1173,6 +1053,7 @@ export class Chibi3D {
     }
     for (const s of [-1, 1]) this.head.add(part(sphere, skin, R * 0.17, R * 0.21, R * 0.12, s * R * 0.97 * wide, -R * 0.05, 0));
 
+    this.appearance = a;
     this.faceOpen = faceTexture(a, false);
     this.faceBlink = faceTexture(a, true);
     const faceGeo = new THREE.SphereGeometry(R * 1.005, 28, 18, FRONT - FACE_PHI / 2, FACE_PHI, FACE_THETA_START, FACE_THETA);
@@ -1271,10 +1152,31 @@ export class Chibi3D {
     });
   }
 
+  /** Woraus die Figur gebaut ist (z. B. für ein Porträt mit derselben Kleidung) */
+  get spec(): { appearance: Appearance; season: Season; day: string } {
+    return { appearance: this.appearance, season: this.season, day: this.day };
+  }
+
+  /** Mittelpunkt des Kopfes in Weltkoordinaten (für Manga-Zeichen & Porträts); `radius` = Kopfradius */
+  headCenter(target = new THREE.Vector3()): { center: THREE.Vector3; radius: number } {
+    this.root.updateWorldMatrix(true, true);
+    return { center: this.head.getWorldPosition(target), radius: this.headRadius };
+  }
+
+  /** Gesicht mit Manga-Ausdruck (beim ersten Mal gezeichnet, danach aus dem Zwischenspeicher) */
+  private moodFace(mood: Mood): THREE.Texture {
+    let t = this.moodFaces.get(mood);
+    if (!t) {
+      t = faceTexture(this.appearance, false, mood);
+      this.moodFaces.set(mood, t);
+    }
+    return t;
+  }
+
   /** Pose anwenden (Laufen, Sitzen, Atmen, Blinzeln) */
   pose(p: ChibiPose) {
     const fm = this.face.material as THREE.MeshToonMaterial;
-    const want = p.blink ? this.faceBlink : this.faceOpen;
+    const want = p.mood ? this.moodFace(p.mood) : p.blink ? this.faceBlink : this.faceOpen;
     if (fm.map !== want) fm.map = want;
 
     const bench = p.sitting && p.work === 'stemmen';

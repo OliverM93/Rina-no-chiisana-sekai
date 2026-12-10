@@ -1,6 +1,7 @@
 /**
  * Anzeige oben: Uhrzeit, Datum, Jahreszeit und Menü-Knopf.
  */
+import { MangaOverlay } from './MangaOverlay';
 import { useEffect, useState } from 'preact/hooks';
 import { formatDate, formatTime, getDayPhase, getSeason, type Season, SEASON_ICONS, SEASON_LABELS } from '../core/time';
 import { WEATHER_ICONS, WEATHER_LABELS } from '../core/weather';
@@ -58,6 +59,7 @@ export function Hud({ session }: { session: Session }) {
         </div>
       )}
       {isFireworkTime(now) && !inside && <FireworksOverlay />}
+      <MangaOverlay session={session} />
       <div class="hud-clock pop-in">
         <div class="hud-time">
           <span class="hud-phase">{PHASE_ICON[getDayPhase(now)]}</span>

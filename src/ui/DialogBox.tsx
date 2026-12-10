@@ -11,15 +11,22 @@ import type { DialogRequest } from '../game/session';
 
 const CHARS_PER_SECOND = 55;
 
+/** Ausruf wie im Manga: „!!“ oder ein großgeschriebenes Wort mit Ausrufe-/Fragezeichen („LINA!“, „NEIN!“) */
+export function isShout(line: string): boolean {
+  return /!!|[A-ZÄÖÜ]{3,}[!?]/.test(line);
+}
+
 interface Props {
   dialog: DialogRequest;
   onClose: () => void;
   onChoose: (index: number) => void;
   /** wird bei jedem neu erscheinenden Buchstaben aufgerufen (Brabbelsprache) */
   onChar?: (ch: string, index: number, line: string) => void;
+  /** kleines Porträt der sprechenden Figur (Bild-URL) */
+  portrait?: string | null;
 }
 
-export function DialogBox({ dialog, onClose, onChoose, onChar }: Props) {
+export function DialogBox({ dialog, onClose, onChoose, onChar, portrait }: Props) {
   const [index, setIndex] = useState(0);
   const [shown, setShown] = useState(0);
   const [selected, setSelected] = useState(0);
@@ -109,14 +116,21 @@ export function DialogBox({ dialog, onClose, onChoose, onChar }: Props) {
           ))}
         </div>
       )}
-      <div class="dialog-box pop-in" role="dialog" aria-live="polite">
+      <div class={`dialog-box pop-in${portrait ? ' with-portrait' : ''}`} role="dialog" aria-live="polite">
+        {portrait && (
+          <div class="dialog-portrait" aria-hidden="true">
+            <img src={portrait} alt="" draggable={false} />
+          </div>
+        )}
         {dialog.title && (
           <div class="dialog-title">
             {dialog.title}
             {dialog.hearts !== undefined && <Hearts value={dialog.hearts} />}
           </div>
         )}
-        <p class="dialog-text">{chars.slice(0, shown).join('')}</p>
+        <p key={index} class={isShout(line) ? 'dialog-text shout' : 'dialog-text'}>
+          {chars.slice(0, shown).join('')}
+        </p>
         <div class={`dialog-next ${done && !showChoices ? 'visible' : ''}`}>{last ? '✓' : '▼'}</div>
       </div>
     </div>

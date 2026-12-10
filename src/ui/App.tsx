@@ -6,7 +6,8 @@ import { BABBLE_EVERY, VOICES } from '../data/voices';
 import { syllableAt } from '../core/babble';
 import { useEffect } from 'preact/hooks';
 import { DEFAULT_LINA } from '../core/appearance';
-import type { Session } from '../game/session';
+import type { DialogRequest, Session } from '../game/session';
+import { dialogSpeaker } from '../game/manga';
 import { CharacterEditor } from './CharacterEditor';
 import { DialogBox } from './DialogBox';
 import { Hud } from './Hud';
@@ -211,6 +212,7 @@ export function App({ session }: { session: Session }) {
           dialog={state.dialog}
           onClose={closeDialog}
           onChoose={chooseInDialog}
+          portrait={dialogPortrait(session, state.dialog)}
           onChar={(ch, i, line) => {
             // Brabbelsprache: nur Bewohner sprechen, nur Buchstaben, nicht in *Handlungen*
             const speaker = state.dialog?.title;
@@ -224,6 +226,12 @@ export function App({ session }: { session: Session }) {
       {state.toast && <Toast key={`toast-${state.toast.id}`} text={state.toast.text} icon={state.toast.icon} />}
     </>
   );
+}
+
+/** Porträt der sprechenden Figur (die 3D-Welt rendert es einmal und merkt es sich) */
+function dialogPortrait(session: Session, d: DialogRequest): string | null {
+  const who = dialogSpeaker(d);
+  return who ? session.portrait(who, d.mood) : null;
 }
 
 function Loading() {

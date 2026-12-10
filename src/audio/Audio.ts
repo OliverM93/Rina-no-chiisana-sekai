@@ -32,6 +32,8 @@ export type Sfx =
   | 'graben'
   | 'herz'
   | 'post'
+  // Folgen-Titelkarte (kurzer Anime-„Eyecatch“)
+  | 'folge'
   // Ukulele-Akkorde (Strand-Jam auf der Insel)
   | 'uke-c'
   | 'uke-am'
@@ -839,6 +841,12 @@ export class GameAudio {
       case 'post':
         this.tone(t, 1046, 0.25, 0.08, 'triangle');
         this.tone(t + 0.15, 784, 0.35, 0.08, 'triangle');
+        break;
+      case 'folge':
+        // Eyecatch: kleiner, fröhlicher Lauf nach oben, dann ein Glöckchen
+        [659, 784, 988, 1319].forEach((f, i) => this.tone(t + i * 0.09, f, 0.22, 0.06, 'triangle'));
+        this.tone(t + 0.42, 1568, 0.6, 0.05, 'sine');
+        this.tone(t + 0.42, 2093, 0.5, 0.025, 'sine');
         break;
     }
   }
