@@ -95,7 +95,8 @@ Wetter und Feste laufen nach echter Zeit.
   **Winterruhe & Gewächshaus (Phase 5):** Von Dezember bis Februar ruht jedes Beet draußen – Pflanzen wachsen nicht weiter, Gießen geht nicht
   (`isWinter`, `isFrozen`, `growGarden(…, frozen)`; Raureif-Ring unter der Pflanze, `makeFrostPatch`), Ernten und Pflanzen schon. Ausgenommen
   sind **Frühbeet** (3 Plätze, 1800 ⭐) und **Gewächshaus** (6 Plätze, 4200 ⭐) aus dem Möbelkatalog (Stil Garten, `FurnitureDef.greenhouse`,
-  `soilHeight`): Dort wächst es ganzjährig (`greenhouseKeys`). Das Samenstand-Fenster weist im Winter darauf hin. Kein Zeitdruck: nichts
+  `soilHeight`): Dort wächst es ganzjährig (`greenhouseKeys`). Das Samenstand-Fenster weist im Winter darauf hin, und Oma
+  sagt es beim Überreichen der Samen gleich dazu (statt „Gießen nicht vergessen!“, `giselaToolLines(winter)` in `data/npcs/gisela.ts`). Kein Zeitdruck: nichts
   vertrocknet, im Frühling geht es draußen von selbst weiter. Damit ist das Thema Beet & Samen (Phasen 1–5) komplett.
 - **Zuhause:** Möbel in `data/furniture.ts` (Größe in Feldern, `surface`/`small`/`rug`/`sit`/`light`) werden
   automatisch Gegenstände (Varianten → `futon-rosa` …). Raumlogik in `core/room.ts`, Modelle in
@@ -157,6 +158,10 @@ Wetter und Feste laufen nach echter Zeit.
   Lina haben sollte (`missingKeepsakes`: Omas Werkzeuge, Thalias Schaufel, Olis Einzugsmöbel), kommt es zurück.
   Wichtige Übergaben laufen über `World3D.giveOrDrop` – bei voller Tasche landet es vor Linas Füßen. Jede Samensorte
   braucht eine Quelle außer der eigenen Blüte (Test in `data/keepsakes.test.ts`).
+- **„Schön, dass du da bist“ (Dez. 2026, D52):** War Lina 7 Tage oder länger nicht im Dorf (`lastPlayedAt` beim Laden,
+  `notePause`), begrüßt Oma sie beim nächsten Gespräch besonders herzlich statt mit der normalen Begrüßung (3 Varianten,
+  `GISELA_WELCOME_BACK`). Einmalig, ohne Vorwurf, ohne Belohnung, ohne Zähler; nach 3 Tagen ohne Treffen entfällt es.
+  Logik `game/willkommen.ts`, Merker `world.dates['willkommen-zurueck']` (kein neues Spielstand-Format).
 - **Winston wird gefunden:** Neue Spiele starten ohne Winston (`winstonNochNicht`). Etwa 2½ Minuten Spielzeit nach Omas Werkzeugen
   (`WINSTON_DELAY_SECONDS`, `game/pet.ts → winstonDue`) fiept es von der Wiese hinter Linas Haus; dort sitzt ein kleiner Dackel im
   Gestrüpp verfangen (`WINSTON_SPOT`, `Winston.strand`). Lina geht hin, wann sie mag, und befreit ihn („🤲 Vorsichtig befreien“);
@@ -370,7 +375,8 @@ Wetter und Feste laufen nach echter Zeit.
   ins Haus; Lina klopft an seine Tür (`visitBistro`).
 - **Feste:** `core/festivals.ts` (welches Fest an welchem Datum, Ostern berechnet), Inhalte in
   `data/festivals.ts` (Geschenke & Sprüche je Bewohner), Regeln in `game/festivals.ts` (`festTalk` beim ersten
-  Gespräch, Geschenk 1× pro Fest & Jahr über `world.dates`), Schmuck in `world3d/Festivals3D.ts`.
+  Gespräch, Geschenk 1× pro Fest & Jahr über `world.dates`), Schmuck in `world3d/Festivals3D.ts`. Die Begrüßungs-Meldung
+  (`festivalToast`) spricht an Weihnachten nur von Oma, solange sonst noch niemand eingezogen ist (Start an Heiligabend).
 - **Christin:** gießt abends (ab 18:30, nach dem Angeln mit Olaf; sonntags nach dem Essen bei Jens – Tagesablauf „Gießt Linas Garten“) einmal alles in Linas Beeten, was
   noch durstig ist – nicht bei Regen (`game/christin.ts`, `world.dates.christinGiesst`, Dialog-Tag `beet-gegossen`).
   Im Gespräch „💡 Ordnungstipp?“: jeden Tag ein echter kleiner Spieltipp in ihrer Art (`CHRISTIN_TIPS`) – bewusst
@@ -383,7 +389,7 @@ Wetter und Feste laufen nach echter Zeit.
   „winter“, `seasonal: true`) stehen nur im Winter im Katalog. **Punschstand** = Kartenobjekt `punschstand`
   (`kind: 'stall'`, `requires: 'adventszeit'` – virtuelles Flag aus `syncMapObjects`, 1.–26. Dezember, 15–22 Uhr; steht östlich vom Dorfplatz auf der Wiese südlich vom Weg zur Brücke, nicht mehr vor dem Samenstand).
   **Kleine Freuden:** Fußspuren im Schnee (`Footprints3D`, auch Winstons Pfoten), Atemwölkchen bei Kälte
-  (Fx `atem`), Leerlauf „Flocken fangen“, wenn es schneit.
+  (Fx `atem`, auf Mundhöhe der Figur; schaut sie zur Kamera, steigt der Hauch neben der Wange auf), Leerlauf „Flocken fangen“, wenn es schneit.
   **Winterkleidung:** Im Winter tragen die Bewohner draußen im Dorf Jacke und Mütze, passend zu ihrem Stil
   (`WINTER_LOOKS` in `data/npcs/looks.ts`, angezogen mit `winterDress` aus `core/appearance.ts`): Oma Gisela ihren
   königsblauen Mantel mit roter Bommelmütze, Olaf dunkelblauen Wollmantel, grauen Schal und Schiebermütze, Christin

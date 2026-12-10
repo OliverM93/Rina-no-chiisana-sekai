@@ -1,18 +1,13 @@
 /**
  * Spielmenü: Aussehen, Speichern, Export/Import, Vollbild, Hilfe, Neues Spiel.
  */
+import { formatPlayTime, importNotice } from '../core/saveCompare';
 import { noteExport } from './backupReminder';
 import { useEffect, useState } from 'preact/hooks';
 import type { Session } from '../game/session';
 import { downloadText, pickTextFile } from './files';
 import { showToast, ui } from './store';
 
-function formatPlayTime(sec: number): string {
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  if (h > 0) return `${h} Std. ${m} Min.`;
-  return `${Math.max(1, m)} Min.`;
-}
 
 export function Menu({ session }: { session: Session }) {
   const [help, setHelp] = useState(false);
@@ -46,11 +41,14 @@ export function Menu({ session }: { session: Session }) {
       showToast(result.error);
       return;
     }
+    const notice = importNotice(result.data, session.currentSummary());
     ui.set({
       confirm: {
         title: 'Spielstand laden?',
-        message: `Der Spielstand aus „${result.data.villageName}“ ersetzt dein aktuelles Spiel.`,
-        confirmLabel: 'Laden',
+        message: notice.message,
+        details: notice.details,
+        confirmLabel: notice.danger ? 'Trotzdem laden' : 'Laden',
+        danger: notice.danger,
         onConfirm: () => {
           session.importSave(result.data);
           ui.set({ menuOpen: false });
@@ -141,10 +139,17 @@ export function Menu({ session }: { session: Session }) {
               <b>Laufen:</b> WASD oder Pfeiltasten · <b>Rennen:</b> Umschalttaste gedrückt halten
             </p>
             <p>
-              <b>Maus &amp; Touch:</b> Irgendwohin tippen, um dorthin zu laufen. Auf Dinge tippen, um sie anzusehen.
+              <b>Maus:</b> Irgendwohin klicken, um dorthin zu laufen. Dinge anklicken, um sie anzusehen. <b>Mausrad:</b> näher ran oder weiter weg
             </p>
             <p>
-              <b>Anschauen/Reden/Aufheben:</b> Leertaste, E oder Enter · <b>Tasche:</b> I oder Tab · <b>Notizbuch:</b> N · <b>Menü:</b> Esc
+              <b>Anschauen/Reden/Aufheben:</b> Leertaste, E oder Enter · <b>Tasche:</b> I oder Tab · <b>Sammelbuch:</b> B · <b>Notizbuch:</b> N ·{' '}
+              <b>Karte:</b> M (sobald Thalia da ist) · <b>Foto:</b> F · <b>Menü:</b> Esc
+            </p>
+            <p>
+              <b>Werkzeuge:</b> 1 Angel · 2 Kescher · 3 Gießkanne · 4 Schaufel – Q steckt sie weg
+            </p>
+            <p>
+              <b>Einrichten &amp; Garten gestalten:</b> G startet und beendet · R drehen · V Farbe wechseln · C noch eins · T oder Entf einlagern · Strg+Z rückgängig
             </p>
             <p>
               <b>In Fenstern &amp; Menüs:</b> Pfeiltasten springen von Knopf zu Knopf, Enter oder Leertaste drückt, Esc schließt.

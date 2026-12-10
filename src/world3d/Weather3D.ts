@@ -11,6 +11,8 @@ const SNOW = 420;
 const AREA_X = 24;
 const AREA_Z = 18;
 const TOP = 9;
+/** Näher an der Kamera werden Flocken & Tropfen ausgeblendet – sonst füllen sie als große Kleckse das Bild */
+const NEAR_CAMERA = 2.6;
 
 export class Weather3D {
   private rain: THREE.InstancedMesh;
@@ -21,15 +23,17 @@ export class Weather3D {
   private flash = 0;
   private nextFlash = 6;
   private m = new THREE.Matrix4();
+  private hidden = new THREE.Matrix4().makeScale(0, 0, 0);
+  private p = new THREE.Vector3();
   private enabled = true;
 
   constructor(scene: THREE.Scene) {
     const drop = new THREE.CylinderGeometry(0.012, 0.012, 0.42, 3);
-    this.rain = new THREE.InstancedMesh(drop, new THREE.MeshBasicMaterial({ color: '#dceafa', transparent: true, opacity: 0.7, depthWrite: false }), RAIN);
+    this.rain = new THREE.InstancedMesh(drop, new THREE.MeshBasicMaterial({ color: '#dceafa', transparent: true, opacity: 0.7, depthWrite: false, fog: false }), RAIN);
     this.rain.frustumCulled = false;
     for (let i = 0; i < RAIN; i++) this.rainPos.push(new THREE.Vector3((Math.random() - 0.5) * AREA_X, Math.random() * TOP, (Math.random() - 0.5) * AREA_Z));
     const flake = new THREE.SphereGeometry(0.035, 5, 4);
-    this.snow = new THREE.InstancedMesh(flake, new THREE.MeshBasicMaterial({ color: '#ffffff' }), SNOW);
+    this.snow = new THREE.InstancedMesh(flake, new THREE.MeshBasicMaterial({ color: '#ffffff', fog: false }), SNOW);
     this.snow.frustumCulled = false;
     for (let i = 0; i < SNOW; i++) this.snowPos.push({ p: new THREE.Vector3((Math.random() - 0.5) * AREA_X, Math.random() * TOP, (Math.random() - 0.5) * AREA_Z), phase: Math.random() * 10 });
     this.rain.visible = this.snow.visible = false;
@@ -57,15 +61,23 @@ export class Weather3D {
     return this.flash;
   }
 
-  update(dt: number, center: THREE.Vector3) {
+  /** `camera` = Kameraposition: Flocken & Tropfen direkt davor werden ausgeblendet */
+  update(dt: number, center: THREE.Vector3, camera?: THREE.Vector3) {
+    const nearCam = (x: number, y: number, z: number) => !!camera && this.p.set(x, y, z).distanceToSquared(camera) < NEAR_CAMERA * NEAR_CAMERA;
     if (this.rain.visible) {
       const speed = this.state.kind === 'gewitter' ? 11 : 8;
       this.rainPos.forEach((p, i) => {
         p.y -= speed * dt;
         p.x -= speed * 0.12 * dt;
         if (p.y < 0) p.set((Math.random() - 0.5) * AREA_X, TOP, (Math.random() - 0.5) * AREA_Z);
+        const x = center.x + p.x;
+        const z = center.z + p.z;
+        if (nearCam(x, p.y, z)) {
+          this.rain.setMatrixAt(i, this.hidden);
+          return;
+        }
         this.m.makeRotationZ(-0.12);
-        this.m.setPosition(center.x + p.x, p.y, center.z + p.z);
+        this.m.setPosition(x, p.y, z);
         this.rain.setMatrixAt(i, this.m);
       });
       this.rain.instanceMatrix.needsUpdate = true;
@@ -76,8 +88,9 @@ export class Weather3D {
         s.p.y -= 0.7 * dt;
         s.p.x += Math.sin(t + s.phase) * 0.3 * dt;
         if (s.p.y < 0) s.p.set((Math.random() - 0.5) * AREA_X, TOP, (Math.random() - 0.5) * AREA_Z);
-        this.m.makeTranslation(center.x + s.p.x, s.p.y, center.z + s.p.z);
-        this.snow.setMatrixAt(i, this.m);
+        const x = center.x + s.p.x;
+        const z = center.z + s.p.z;
+        this.snow.setMatrixAt(i, nearCam(x, s.p.y, z) ? this.hidden : this.m.makeTranslation(x, s.p.y, z));
       });
       this.snow.instanceMatrix.needsUpdate = true;
     }

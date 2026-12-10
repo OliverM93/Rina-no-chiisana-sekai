@@ -14,6 +14,7 @@ src/
   core/        Reine Spiellogik – KEIN Three.js, KEIN DOM. Hier gehören Tests hin (*.test.ts).
     time.ts        Echtzeit-Uhr, Jahreszeiten, Tagesphasen, Tageslicht, URL-Zeit-Override
     save.ts        Spielstand-Format, Versionierung, Migrationen, Normalisierung, SaveManager
+    saveCompare.ts Laptop-Wechsel: Datei vs. Spiel hier vergleichen (Spielzeit), Text der Lade-Rückfrage
     appearance.ts  Aussehen von Figuren (Parameter für die Chibi-Zeichnung)
     floorplan.ts   Grundriss eines Stockwerks (Lage der Räume, Wandstreifen, Türen, Gesamtgitter, Öffnungen) – Konzept docs/haus-grundriss.md
     worldmap.ts    Kartenmodell aus ASCII + Objekten, Kollision, Interaktionspunkte
@@ -117,7 +118,10 @@ src/
 - **Koordinaten:** Spiellogik & Spielstand rechnen in Welteinheiten (1 Kachel = `TILE` = 64). Three.js
   rechnet in Kacheln (`UNIT = 1/64`): Logik-x → 3D-X, Logik-y → 3D-Z, Höhe = Y. Vorne/Kamera = +Z.
 - **Modelle:** Ursprung = Mitte der Grundfläche auf Bodenhöhe, Tür/Blick zeigt nach +Z.
-  Kollision nur über eine kleine Fuß-Box. Bäume/Häuser zwischen Kamera und Lina werden halbtransparent.
+  Kollision nur über eine kleine Fuß-Box. Bäume/Häuser zwischen Kamera und Lina werden halbtransparent – geprüft im Bild:
+  Liegt Lina auf dem Bildschirm im projizierten Umriss (Box3, einmal je Modell gemessen) eines Verdeckers, der vor ihr
+  steht (Häuser bis 7, Bäume bis 2,6 Kacheln), blendet er aus (`World3D.updateOccluders`). Regen/Schnee direkt vor der
+  Kamera wird ausgeblendet (`Weather3D`, `NEAR_CAMERA`), sonst würden einzelne Flocken bildfüllend.
 - **Gelände:** Höhenraster (Fluss/Meer abgesenkt) + Textur, die per „Dual-Grid“-Autotiling mit runden Kanten
   gemalt wird (`gfx/terrain.ts`, `world3d/terrain3d.ts`). Karte = ASCII in `data/maps/village.ts` (Dorf, Reihen 0–39; darunter die versteckte Insel aus `data/maps/insel.ts`).
 - **Objekte** (Häuser, Schilder, Laternen …) stehen in `VILLAGE_OBJECTS`; Größe, Kollision und
@@ -159,7 +163,10 @@ src/
   im Winter Hände reiben, im Regen Tropfen fühlen – je nach Lage gewichtet, `game/idle.ts`), Posen in
   `Chibi3D.poseAct`, abgespielt über `Character.playAct`, ausgelöst in `World3D.updateIdle`.
 - **Spielstand:** `SAVE_VERSION` + `MIGRATIONS` in `core/save.ts`. Nach jeder Migration wird normalisiert
-  (fehlende Felder → Standardwerte). Vor jedem Speichern bleibt der alte Stand als Backup erhalten.
+  (fehlende Felder → Standardwerte). Vor jedem Speichern bleibt der alte Stand als Backup erhalten. Beim Speichern wird
+  `lastPlayedAt` auch im laufenden Spiel gesetzt (ein Export trägt so die echte Zeit). **Laden aus Datei** fragt immer
+  nach, wenn hier schon ein Dorf ist (Titel wie Menü), und zeigt beide Stände (Dorf, Spielzeit, zuletzt gespielt);
+  ist die Datei älter – gemessen an der **Spielzeit**, nicht an der Uhr –, warnt sie (`core/saveCompare.ts`).
   **Spielstand-Schutz** (`ui/backupReminder.ts`): In der Desktop-App liegt der Spielstand ohnehin dauerhaft im App-Ordner. Im Browser wird dieser per `navigator.storage.persist()` gebeten, den Spielstand
   nicht von selbst zu löschen. Ab 14 Tagen Spielzeit erinnert höchstens alle 30 Tage ein sanfter Hinweis ans Exportieren – nicht, wenn
   gerade erst exportiert wurde (`localStorage`-Merker `rina-letzter-export`, `rina-export-hinweis`).

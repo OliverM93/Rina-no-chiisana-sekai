@@ -240,6 +240,17 @@ export const GISELA_WELCOME_2: readonly string[] = [
   '… Und zwar bald. Ich hab das letzte Wort.',
 ];
 
+/**
+ * Nach einer längeren Pause (`WELCOME_BACK_DAYS`) begrüßt Oma Lina beim nächsten Gespräch besonders herzlich –
+ * ohne Vorwurf, ohne Belohnung, ohne Zähler. Eine Variante je Tag.
+ */
+export const WELCOME_BACK_DAYS = 7;
+export const GISELA_WELCOME_BACK: readonly (readonly string[])[] = [
+  ['Lina! Schön, dass du da bist.', 'Ich hab mir schon gedacht: Die Kleine hat bestimmt viel um die Ohren. Das ist auch richtig so – das Dorf läuft ja nicht weg.', 'Komm, setz dich kurz zu mir. Was gibt’s Neues?'],
+  ['Na, wen haben wir denn da! Kindchen, schön, dich zu sehen.', 'Hier ist alles beim Alten: Die Bank steht, der Kaffee ist heiß, und ich hab recht. Wie immer.'],
+  ['Lina! Da freut sich aber jemand. Ich. Ich freu mich.', 'Ludwig hat immer gesagt: Pausen gehören zum Training dazu. Da hatte er ausnahmsweise recht.'],
+];
+
 /** Oma Gisela gibt Lina Werkzeuge (beim Einzug bzw. nach dem M4-Update beim nächsten Gespräch) */
 export const GISELA_TOOLS: readonly string[] = [
   'Ach, und warte mal. Ich hab hier noch was für dich.',
@@ -251,3 +262,17 @@ export const GISELA_TOOLS: readonly string[] = [
   'Mit den Tasten 1, 2 und 3 nimmst du die Sachen in die Hand. Q steckt sie wieder weg.',
   '… Woher ich das weiß? Ich weiß alles. Ende der Diskussion.',
 ];
+
+/** Im Winter (Dezember–Februar) ruht das Beet draußen – Oma sagt das gleich dazu, statt „Gießen nicht vergessen!“ */
+const GISELA_SEEDS_WINTER: readonly string[] = [
+  'Und ein paar Blumensamen für das Beet neben deinem Haus. Jetzt im Winter schläft es – einpflanzen darfst du trotzdem, im Frühling geht’s dann los.',
+  'Rote Tulpen, gelbe Tulpen. Pflanz sie nebeneinander, hat Ludwig immer gesagt. Da passiert mit etwas Glück was Hübsches. Was, verrat ich nicht.',
+  'Wenn du nicht bis März warten willst: Im Katalog gibt’s ein Frühbeet mit Glasdeckel. Da wächst auch im Schnee was. Ludwig hat darin im Januar Radieschen gezogen und war stolz wie nach einem Sportfest.',
+];
+
+/** Omas Werkzeug-Zeilen – im Winter mit dem Hinweis aufs ruhende Beet */
+export function giselaToolLines(winter: boolean): string[] {
+  if (!winter) return [...GISELA_TOOLS];
+  const seeds = GISELA_TOOLS.findIndex((l) => l.includes('Blumensamen'));
+  return [...GISELA_TOOLS.slice(0, seeds), ...GISELA_SEEDS_WINTER, ...GISELA_TOOLS.slice(seeds + 2)];
+}

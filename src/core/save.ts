@@ -495,8 +495,9 @@ export class SaveManager {
   save(data: SaveData): boolean {
     try {
       const previous = this.storage.getItem(SAVE_KEY);
-      const stamped: SaveData = { ...data, lastPlayedAt: this.now().toISOString() };
-      const json = serializeSave(stamped);
+      // Zeitstempel auch im laufenden Spiel merken – sonst trüge ein späterer Export noch die Ladezeit
+      data.lastPlayedAt = this.now().toISOString();
+      const json = serializeSave(data);
       if (previous !== null && previous !== json) this.storage.setItem(BACKUP_KEY, previous);
       this.storage.setItem(SAVE_KEY, json);
       return true;

@@ -35,17 +35,24 @@ import { handleArrowKey } from './navigation';
 import { type ConfirmRequest, showToast, ui, useUI } from './store';
 import { backupHint, requestPersistentStorage } from './backupReminder';
 
-/** Jeder neue Dialog bekommt ein frisches Dialogfenster (sonst blitzt kurz die Zeile des vorigen Dialogs auf) */
-const dialogKeys = new WeakMap<object, number>();
+/**
+ * Jeder neue Dialog bekommt ein frisches Dialogfenster (sonst blitzt kurz die Zeile des vorigen Dialogs auf).
+ * Der Schlüssel ist ein eigener Text („dialog-3“): Dialog und Hinweis stehen nebeneinander, gleiche Zahlen als
+ * Schlüssel würden Preact durcheinanderbringen.
+ */
+const dialogKeys = new WeakMap<object, string>();
 let nextDialogKey = 0;
-function dialogKey(d: object): number {
+function dialogKey(d: object): string {
   let k = dialogKeys.get(d);
   if (k === undefined) {
-    k = ++nextDialogKey;
+    k = `dialog-${++nextDialogKey}`;
     dialogKeys.set(d, k);
   }
   return k;
 }
+
+/** Fenster, die nur etwas zeigen (Tasche, Sammelbuch, Notizbuch, Karte) – ein Gespräch darf sie schließen */
+const VIEW_PANELS: readonly string[] = ['inventory', 'book', 'notizbuch', 'karte'];
 
 export function App({ session }: { session: Session }) {
   const state = useUI();
@@ -57,7 +64,8 @@ export function App({ session }: { session: Session }) {
     const offs = [
       session.bus.on('world:ready', onReady),
       // Dialoge & Fenster sind vom Menü getrennt: ein offenes Menü schließt sich, wenn sie aufgehen
-      session.bus.on('dialog:open', (dialog) => ui.set({ dialog, menuOpen: false })),
+      // Ein Gespräch, das von selbst beginnt (z. B. jemand kommt zu Lina), schließt reine Ansichtsfenster – sonst lägen beide übereinander
+      session.bus.on('dialog:open', (dialog) => ui.set({ dialog, menuOpen: false, ...(ui.state.panel && VIEW_PANELS.includes(ui.state.panel.kind) ? { panel: null } : {}) })),
       session.bus.on('toast', (t) => showToast(t.text, t.icon)),
       session.bus.on('ui:open', (panel) => ui.set({ panel, menuOpen: false })),
     ];
@@ -213,7 +221,7 @@ export function App({ session }: { session: Session }) {
         />
       )}
       {state.confirm && <Confirm request={state.confirm} />}
-      {state.toast && <Toast key={state.toast.id} text={state.toast.text} icon={state.toast.icon} />}
+      {state.toast && <Toast key={`toast-${state.toast.id}`} text={state.toast.text} icon={state.toast.icon} />}
     </>
   );
 }
@@ -238,6 +246,13 @@ function Confirm({ request }: { request: ConfirmRequest }) {
       <div class="card confirm pop-in" role="alertdialog">
         <h2 class="card-title">{request.title}</h2>
         <p>{request.message}</p>
+        {request.details && (
+          <ul class="confirm-details">
+            {request.details.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+        )}
         <div class="card-actions">
           <button class="btn ghost" onClick={close}>
             {request.cancelLabel ?? 'Lieber nicht'}

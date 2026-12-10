@@ -57,13 +57,15 @@ Laptop wechseln geht so:
 2. Auf dem anderen Laptop: Menü → **📥 Spielstand laden** → die Datei auswählen.
 
 Danach auf dem anderen Laptop weiterspielen (nicht abwechselnd auf beiden, sonst gehen Fortschritte auf einem verloren).
+Vor dem Laden zeigt das Spiel beide Stände nebeneinander (Dorf, Spielzeit, zuletzt gespielt) und **warnt, wenn die
+Datei älter ist** als das Spiel auf diesem Laptop.
 Das Spiel erinnert höchstens alle 30 Tage ganz sanft ans Exportieren (`src/ui/backupReminder.ts`).
 
 ## Technik
 
 | Datei | Zweck |
 |---|---|
-| `desktop/main.cjs` | Fenster, eigenes Protokoll `app://rina/…`, nur eine Instanz gleichzeitig |
+| `desktop/main.cjs` | Fenster, Menü, F11, eigenes Protokoll `app://rina/…`, nur eine Instanz gleichzeitig |
 | `desktop/prepare-app.cjs` | kopiert `dist/` nach `desktop/app/` |
 | `desktop/package.json` | Electron + electron-builder, Bau-Einstellungen (dmg, nsis, portable) |
 | `desktop/build/icon.png` | App-Symbol (aus `public/favicon.svg` gerendert) |
@@ -76,4 +78,11 @@ Das Spiel erinnert höchstens alle 30 Tage ganz sanft ans Exportieren (`src/ui/b
   das Datei-Feld beim Laden einen normalen Öffnen-Dialog.
 - **Nur eine Instanz:** Ein zweiter Start holt das offene Fenster nach vorn, damit nie zwei Spiele denselben
   Spielstand überschreiben.
+- **Fenster:** höchstens 1366 × 820, nie größer als der Bildschirm; ist der Bildschirm kleiner (z. B. 1366 × 768),
+  startet es maximiert. **F11** schaltet Vollbild um (das Spielmenü hat dafür auch „⛶ Vollbild“).
+- **Menü:** Unter Windows keine Menüleiste (das Spiel hat sein eigenes Menü; so erscheint mit Alt keine englische
+  Leiste und Strg+R lädt nicht aus Versehen neu). Auf dem Mac ein kurzes deutsches Menü (Über, Ausblenden, Beenden,
+  Bearbeiten für das Namensfeld, Fenster/Vollbild).
+- **Sonst:** Rechtschreibprüfung aus (sie unterkringelte den Dorfnamen), das Fenster zeigt nur das Spiel (keine
+  Navigation zu fremden Adressen; Links öffnen im normalen Browser).
 - Der Ordner `desktop/` hat eigene Abhängigkeiten; das Hauptprojekt, die Tests und die CI bleiben davon unberührt.

@@ -28,7 +28,10 @@ wird dort im Browser gespeichert.
 | Sammelbuch | B | 📖 unten rechts |
 | Notizbuch („Was steht an?“) | N | Menü → 📓 Notizbuch |
 | Foto machen (mit Rahmen) | F | 📷 unten rechts |
-| Werkzeug nehmen / wegstecken | 1 Angel · 2 Kescher · 3 Gießkanne · Q weg | Werkzeugleiste unten |
+| Dorfkarte (sobald Thalia da ist) | M | 🗺️ unten rechts |
+| Werkzeug nehmen / wegstecken | 1 Angel · 2 Kescher · 3 Gießkanne · 4 Schaufel · Q weg | Werkzeugleiste unten |
+| Einrichten / Garten gestalten | G (nochmal G = fertig) | Knopf unten links |
+| Vollbild | F11 (Desktop-App) | Menü → ⛶ Vollbild |
 | Menü | Esc | ☰ oben rechts |
 | In Fenstern & Menüs wählen | Pfeiltasten (springen von Knopf zu Knopf), Enter/Leertaste drückt, Esc schließt | klicken |
 

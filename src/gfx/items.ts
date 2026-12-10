@@ -610,6 +610,44 @@ const DRAW: Record<string, Draw> = {
     ellipse(ctx, 16, 16, 3.4, 3, '#ffe3cf');
     roundRect(ctx, 11, 19, 10, 3, 1.5, '#c8b6e8', null);
   },
+  mixtape: (ctx) => {
+    // Schwarze Kassette mit Herz-Etikett (Olis Geschenk)
+    roundRect(ctx, 3, 8, 26, 17, 2.5, '#2e2a33', '#15121a', 1.2);
+    roundRect(ctx, 6, 10, 20, 8, 1.5, '#fbe3ec', null);
+    ctx.strokeStyle = '#2e2a33';
+    ctx.lineWidth = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(8, 12.5);
+    ctx.lineTo(18, 12.5);
+    ctx.stroke();
+    for (const x of [11.5, 20.5]) ellipse(ctx, x, 15.5, 2.3, 2.3, '#ffffff', '#15121a', 0.9);
+    // Herz zwischen den Spulen
+    ctx.fillStyle = '#f2787f';
+    ctx.beginPath();
+    ctx.moveTo(16, 17.4);
+    ctx.bezierCurveTo(13.4, 15.6, 14.4, 13.2, 16, 14.6);
+    ctx.bezierCurveTo(17.6, 13.2, 18.6, 15.6, 16, 17.4);
+    ctx.fill();
+    roundRect(ctx, 9, 20, 14, 4, 1, '#4a4452', null);
+  },
+  'foto-lina-oli': (ctx) => {
+    // Gerahmtes Foto: Lina (braune Locken) & Oli (dunkelblond), Winston dazwischen
+    roundRect(ctx, 4, 4, 24, 24, 2.5, '#e8c9a0', '#a8825c', 1.3);
+    roundRect(ctx, 7, 7, 18, 18, 1, '#fde8ef', null);
+    ellipse(ctx, 16, 24, 9, 2.4, '#bfe3b0');
+    // Lina
+    blob(ctx, [{ x: 11.5, y: 13.5, r: 4.4 }, { x: 10, y: 17, r: 2.6 }, { x: 13, y: 17, r: 2.6 }], '#8a4a2e', null);
+    ellipse(ctx, 11.5, 14.6, 3, 3, '#ffe3cf');
+    roundRect(ctx, 8.5, 18.5, 6, 5, 2, '#2e2a33', null);
+    // Oli
+    ellipse(ctx, 20.5, 11.5, 3.2, 2.2, '#b8955a');
+    ellipse(ctx, 20.5, 14, 3, 3, '#ffe3cf');
+    roundRect(ctx, 17.5, 18, 6, 5.5, 2, '#2e2a33', null);
+    // Winston
+    ellipse(ctx, 16, 22, 2.6, 1.6, '#b5652e');
+    ellipse(ctx, 16, 20.2, 1.6, 1.4, '#b5652e');
+    ellipse(ctx, 16, 16, 1.6, 1.4, '#f2787f');
+  },
   rippchen: (ctx) => {
     // Rippchenstrang auf Butterpapier
     roundRect(ctx, 4, 9, 24, 17, 3, '#f7efe0', '#d9c4a0', 1.1);

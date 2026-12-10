@@ -2,6 +2,7 @@
  * Titelbildschirm über der schwebenden Dorfansicht.
  */
 import { useState } from 'preact/hooks';
+import { importNotice } from '../core/saveCompare';
 import type { Session } from '../game/session';
 import { pickTextFile } from './files';
 import { IntroScreen, introSeen } from './IntroScreen';
@@ -41,9 +42,28 @@ export function TitleScreen({ session }: { session: Session }) {
       showToast(result.error);
       return;
     }
-    session.importSave(result.data);
-    ui.set({ screen: 'playing' });
-    showToast(`Willkommen zurück in ${result.data.villageName}! 💕`);
+    const start = () => {
+      session.importSave(result.data);
+      ui.set({ screen: 'playing' });
+      showToast(`Willkommen zurück in ${result.data.villageName}! 💕`);
+    };
+    // Gibt es hier schon ein Dorf, erst vergleichen und fragen – sonst überschreibt die Datei es ungefragt
+    const current = hasSave ? session.currentSummary() : null;
+    if (!current) {
+      start();
+      return;
+    }
+    const notice = importNotice(result.data, current);
+    ui.set({
+      confirm: {
+        title: 'Spielstand laden?',
+        message: notice.message,
+        details: notice.details,
+        confirmLabel: notice.danger ? 'Trotzdem laden' : 'Laden',
+        danger: notice.danger,
+        onConfirm: start,
+      },
+    });
   };
 
   if (intro) return <IntroScreen onDone={() => setIntro(false)} />;

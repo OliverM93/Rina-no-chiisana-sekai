@@ -390,6 +390,18 @@ Kalender „Padre del Mese“ ein Spaß.
 **Designprüfung:** 1 Freundschaft statt Romantik-Ziel · 2 kein Zwang · 3 Thalia als fröhliche beste Freundin (Säule Persönlichkeit) · 4 keine Ökonomie-Wirkung ·
 5 kein FOMO · 6 – · 7 – · 8 ✅ in `CLAUDE.md` (Thalia) festgehalten.
 
+### D52 · „Schön, dass du da bist“ nach einer Pause (Dez. 2026)
+
+**Anlass:** Finalisierungs-Audit, offene Frage 2 – Lina spielt in echter Zeit und wird Pausen machen. Soll das Spiel darauf reagieren?
+**Entscheidung:** ✅ Ja. War Lina **7 Tage oder länger** nicht im Dorf (gemessen am letzten Speichern), begrüßt Oma sie beim nächsten
+Gespräch besonders herzlich (3 Varianten, eine je Tag). Nur einmal; trifft Lina Oma erst mehr als 3 Tage nach der Rückkehr, entfällt es
+(`game/willkommen.ts`, Merker `world.dates['willkommen-zurueck']`).
+**Bewusst nicht:** Vorwurf („endlich“, „wo warst du?“), Belohnung (Bonus-Punkte, Geschenk), Zähler, Streaks, verpasste Dinge aufzählen.
+Die Zeilen sagen das Gegenteil: Pausen sind in Ordnung („das Dorf läuft ja nicht weg“).
+**Designprüfung:** 1 sich willkommen fühlen · 2 passiert von selbst, nichts zu tun · 3 Oma als Herz des Dorfes (Säule Persönlichkeit) ·
+4 keine Rückkehr-Mechanik: nichts lockt zurück, es wird nur freundlich begrüßt · 5 keine Ökonomie-Wirkung (Test: gleiche Punkte wie sonst) ·
+6 Risiko „klingt doch nach Vorwurf“ → Test verbietet Tadel-Wörter · 7 kein FOMO · 8 ✅ Tests (Pause, kurze Pause, einmalig, verfällt).
+
 ### D53 · Winterkleidung für die Bewohner (Dez. 2026)
 
 **Anlass:** Wunsch: „Im Winter Winterklamotten für die Bewohner (Jacken, Mützen), passend zum Stil der Bewohner.“ Bisher trugen alle

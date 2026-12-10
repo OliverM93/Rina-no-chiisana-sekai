@@ -3,9 +3,10 @@
  */
 import { festKey, festivalsOn, type FestivalId } from '../core/festivals';
 import { dailySpawns, type DailySpawn } from '../core/daily';
-import { EASTER_EGGS_PER_DAY, FEST_GIFTS, FEST_LINES } from '../data/festivals';
+import { EASTER_EGGS_PER_DAY, FEST_GIFTS, FEST_LINES, FESTIVAL_INFO } from '../data/festivals';
+import { NPCS } from '../data/npcs';
 import { grassTiles } from './digging';
-import { giveItem } from './gameplay';
+import { giveItem, hasMovedIn } from './gameplay';
 import type { Session } from './session';
 
 export function todaysFestivals(session: Session): FestivalId[] {
@@ -14,6 +15,13 @@ export function todaysFestivals(session: Session): FestivalId[] {
 
 export function isFestival(session: Session, id: FestivalId): boolean {
   return todaysFestivals(session).includes(id);
+}
+
+/** Begrüßung zum Fest – solange nur Oma im Dorf wohnt, ohne „die Bewohner“ */
+export function festivalToast(session: Session, id: FestivalId): string {
+  const info = FESTIVAL_INFO[id];
+  const alone = !NPCS.some((n) => n.movesIn && hasMovedIn(session, n.id));
+  return alone && info.toastSolo ? info.toastSolo : info.toast;
 }
 
 /**

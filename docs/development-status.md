@@ -10,6 +10,14 @@
 - ✅ **Desktop-App (Dez. 2026):** Das Spiel läuft standalone als App auf Mac und Windows (Electron, `desktop/`), gebaut über
   GitHub Actions („Desktop-App“). Spielstand dauerhaft im App-Ordner, Laptop-Wechsel per Export/Import (kein automatischer
   Abgleich – bewusst). Details: [`desktop-app.md`](desktop-app.md).
+- ✅ **Finalisierungs-Audit (10. Dez. 2026):** [`finalisierung-audit.md`](finalisierung-audit.md) – Produktions-Build,
+  Heiligabend-Start, volles Dorf, alle Fenster bei 1366 × 768, Dauerlauf, Desktop-App, alle Texte/Bezüge per Skript.
+  Behoben: Laden vom Titel ohne Rückfrage + Vergleich „welcher Stand ist weiter“ (Spielzeit), Export-Zeitstempel,
+  Riesen-Schneeflocken vor der Kamera, Symbole für Olis Mixtape/Foto, Omas Winter-Zeilen (Frühbeet statt „Gießen“),
+  Häuser verdecken Lina, doppelte UI-Schlüssel, Klicken statt Tippen, vollständige Tastenhilfe, Weihnachts-Meldung
+  nur mit Oma, Gespräch schließt Ansichtsfenster, Atemwölkchen, Desktop-App (Fenstergröße, Menü, F11).
+  Danach: ✅ „Schön, dass du da bist“ – Oma begrüßt Lina nach 7+ Tagen Pause besonders herzlich (D52); Tageslicht bleibt
+  ganzjährig gleich (entschieden).
 - ✅ **Winterkleidung (Dez. 2026):** Im Winter tragen die Bewohner draußen Jacke & Mütze passend zu ihrem Stil (Mantel,
   Daunenjacke, Parka; Strick-, Bommel-, Schieber-, Baskenmütze, Ohrenschützer) – drinnen und auf der Insel ihre normalen
   Sachen (D53). Winston bekommt dazu einen himbeerroten Hundemantel mit Teddykragen.

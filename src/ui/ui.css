@@ -179,14 +179,15 @@ body {
 .card.seedstand > .card-actions::after {
   display: none;
 }
-/* deckt den Innenabstand unter der Leiste ab, damit beim Scrollen nichts darunter hervorschaut */
+/* deckt den Innenabstand unter der Leiste ab, damit beim Scrollen nichts darunter hervorschaut
+   (genau so hoch wie der untere Innenabstand der Karte: 20px, auf kleinen Bildschirmen 16px) */
 .card > .card-actions::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
   top: 100%;
-  height: 14px;
+  height: 20px;
   background: var(--ui-panel);
   pointer-events: none;
 }
@@ -223,6 +224,22 @@ body {
 
 .confirm .card-actions {
   justify-content: center;
+}
+
+.confirm-details {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  list-style: none;
+  border-radius: 14px;
+  background: var(--ui-bg);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--ui-text-soft);
+}
+
+.confirm-details li + li {
+  margin-top: 4px;
 }
 
 /* ---------------------------------------------------------------- Titel */
@@ -907,6 +924,10 @@ body {
   .card {
     padding: 16px 14px;
     border-radius: 24px;
+  }
+
+  .card > .card-actions::after {
+    height: 16px;
   }
 
   .hud-clock {
