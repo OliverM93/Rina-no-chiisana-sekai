@@ -28,7 +28,8 @@
   Tamagoyaki, Barsch-Karaage), **C Jahreszeiten-Momente** (Hanami, Tanabata, Tsukimi, Kotatsu-Abend; Sommerdreieck und
   Vollmond beim Sterne gucken), **D Kleinigkeiten** (Anime-Kanal, Purikura-Rahmen, Abendlied „Stadtlichter“).
   Nebenbei behoben: Krautsalat war nie lernbar (Kohleintopf überschrieb die Kohl-Idee), bevorzugte Gesprächszeilen
-  (Regen, Party …) kamen beim ersten Gespräch nie zuerst dran, Olis „Kürbiszeit!“ kam das ganze Jahr.
+  (Regen, Party …) kamen beim ersten Gespräch nie zuerst dran, Olis „Kürbiszeit!“ kam das ganze Jahr, der Name des
+  Sternbilds beim Sterne gucken blieb unsichtbar (Animation blendete nur bis Deckkraft 0 auf).
 - **Als Nächstes denkbar:** Fotomodus & Tagebuch, Oma Giselas Geburtstag (Datum offen), Blumen-Kreuzungen,
   siehe „Ideen-Parkplatz“ und „Offene Fragen“ unten.
 - **Game Design:** Wissensbasis in [`game-design/`](game-design/README.md) mit Analyse und priorisierter

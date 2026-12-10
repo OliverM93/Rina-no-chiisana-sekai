@@ -1624,6 +1624,14 @@ body:has(.dialog-layer) .decor-bar {
   }
 }
 
+/* Für Elemente, die mit `opacity: 0` warten und dann (mit `forwards`) sichtbar bleiben sollen –
+   `fade-in` blendet nur zur eigenen Deckkraft auf und bliebe dort bei 0 */
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}
+
 /* ---------------------------------------------------------------- M5: Einrichtung */
 
 .decor-start {
@@ -2166,7 +2174,7 @@ body:has(.dialog-layer) .decor-bar {
   letter-spacing: 0.06em;
   color: var(--night-star);
   opacity: 0;
-  animation: fade-in 1.6s ease-out 3s forwards;
+  animation: appear 1.6s ease-out 3s forwards;
 }
 
 /* Tsukimi: Vollmond mit zartem Mondhasen (links oben, das Sternbild steht rechts) */
@@ -2177,7 +2185,7 @@ body:has(.dialog-layer) .decor-bar {
   width: min(15vw, 150px);
   text-align: center;
   opacity: 0;
-  animation: fade-in 2s ease-out 0.4s forwards;
+  animation: appear 2s ease-out 0.4s forwards;
 }
 .tsukimi-moon svg {
   width: 100%;

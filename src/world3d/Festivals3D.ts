@@ -46,15 +46,17 @@ export class Festivals3D {
     this.lights = [];
     this.balloons = [];
     this.setBloom(fests.includes('hanami'));
-    // Tanabata-Bambus und Tsukimi-Tischchen stehen dort, wo im Dezember der Weihnachtsbaum steht
+    // Tanabata-Bambus und Tsukimi-Tischchen stehen auf der Westseite des Dorfplatzes neben dem Brunnen: Hinter dem
+    // Schwarzen Brett (wo der hohe Weihnachtsbaum steht) wären sie von der Kamera aus verdeckt, die Ostseite gehört Mo
     if (fests.includes('tanabata')) {
       const bamboo = makeTanabataBamboo();
-      bamboo.position.set(24.6, this.ground(24.6, 20.8), 20.8);
+      bamboo.position.set(23.7, this.ground(23.7, 19.5), 19.5);
       this.group.add(bamboo);
     }
     if (fests.includes('tsukimi')) {
       const stand = makeTsukimiStand();
-      stand.position.set(24.6, this.ground(24.6, 20.8), 20.8);
+      stand.position.set(23.7, this.ground(23.7, 19.5), 19.5);
+      stand.rotation.y = 0.35;
       this.group.add(stand);
     }
     if (fests.includes('advent') || fests.includes('weihnachten')) {
