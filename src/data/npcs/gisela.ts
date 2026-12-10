@@ -240,6 +240,17 @@ export const GISELA_WELCOME_2: readonly string[] = [
   '… Und zwar bald. Ich hab das letzte Wort.',
 ];
 
+/**
+ * Nach einer längeren Pause (`WELCOME_BACK_DAYS`) begrüßt Oma Lina beim nächsten Gespräch besonders herzlich –
+ * ohne Vorwurf, ohne Belohnung, ohne Zähler. Eine Variante je Tag.
+ */
+export const WELCOME_BACK_DAYS = 7;
+export const GISELA_WELCOME_BACK: readonly (readonly string[])[] = [
+  ['Lina! Schön, dass du da bist.', 'Ich hab mir schon gedacht: Die Kleine hat bestimmt viel um die Ohren. Das ist auch richtig so – das Dorf läuft ja nicht weg.', 'Komm, setz dich kurz zu mir. Was gibt’s Neues?'],
+  ['Na, wen haben wir denn da! Kindchen, schön, dich zu sehen.', 'Hier ist alles beim Alten: Die Bank steht, der Kaffee ist heiß, und ich hab recht. Wie immer.'],
+  ['Lina! Da freut sich aber jemand. Ich. Ich freu mich.', 'Ludwig hat immer gesagt: Pausen gehören zum Training dazu. Da hatte er ausnahmsweise recht.'],
+];
+
 /** Oma Gisela gibt Lina Werkzeuge (beim Einzug bzw. nach dem M4-Update beim nächsten Gespräch) */
 export const GISELA_TOOLS: readonly string[] = [
   'Ach, und warte mal. Ich hab hier noch was für dich.',

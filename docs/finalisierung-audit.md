@@ -37,7 +37,7 @@ wahrscheinlichsten Start auffallen (Heiligabend, Schnee, Abend) – und eine ech
 | 🟠 | **Start an Heiligabend: Oma sagt „Gießen nicht vergessen!“** – das Beet schläft aber bis März. | [N] Dialog-Mitschnitt | ✅ im Winter: „Jetzt im Winter schläft es – einpflanzen darfst du trotzdem“ + Hinweis aufs **Frühbeet** im Katalog (mit Ludwig-Anekdote) |
 | 🟠 | **Häuser verdecken Lina.** Hohe Dächer, die 4–5 Kacheln weiter vorn stehen (z. B. Thalias Haus vor Omas Bank), deckten die halbe Szene ab, wurden aber nicht durchsichtig (Prüfung nur bis 3,2 Kacheln Abstand). | [N] Screenshot Omas Bank | ✅ geprüft wird jetzt **im Bild**: Was Lina auf dem Bildschirm verdeckt, wird halbtransparent (Umriss einmal je Modell gemessen) |
 | 🟠 | **Doppelte Schlüssel in der Oberfläche** (Dialog und Meldung bekamen beide Schlüssel „1“) – Preact warnte; doppelte Schlüssel können beim Wechsel Inhalte falsch zuordnen [V]. | [N] Konsole Dev-Server | ✅ eigene Präfixe `dialog-…`/`toast-…` |
-| ❓ | **Tageslicht ist das ganze Jahr gleich:** Am 24.12. um 17:30 ist im Spiel heller Tag, draußen längst dunkel. Rein optisch, ändert keine Regel. | [N] `core/time.ts` | **Frage an Oli** (siehe unten) |
+| 🟢 | **Tageslicht ist das ganze Jahr gleich:** Am 24.12. um 17:30 ist im Spiel heller Tag, draußen längst dunkel. Rein optisch, ändert keine Regel. | [N] `core/time.ts` | entschieden: bleibt so |
 
 ### Mittel
 
@@ -75,15 +75,14 @@ wahrscheinlichsten Start auffallen (Heiligabend, Schnee, Abend) – und eine ech
 - **Desktop-App:** Export schreibt die Datei (6 KB), F11 schaltet Vollbild, keine Menüleiste unter Windows/Linux.
 - **Winter-Start:** Geschichte läuft weiter (6 Fische, 4–5 Insekten, Obst am Baum, Frühbeet/Gewächshaus im Katalog).
 
-## Offene Fragen an Oli
+## Offene Fragen
 
-1. ❓ **Jahreszeitliches Tageslicht?** Im Winter früher dunkel (z. B. Dämmerung ab ~16:30, Nacht ab ~18:00), im
+1. ✅ **Jahreszeitliches Tageslicht?** – entschieden: bleibt, wie es ist. (Vorschlag war: Im Winter früher dunkel (z. B. Dämmerung ab ~16:30, Nacht ab ~18:00), im
    Sommer länger hell (bis ~21:30). Wirkt an Heiligabend stimmiger (Lichterketten, leuchtende Fenster am frühen
-   Abend), ändert keine Spielregel. Nachteil: Wer im Winter nur abends spielt, sieht das Dorf seltener im Hellen.
-2. 💡 **Warmes „Schön, dass du da bist“ nach längerer Pause?** Z. B. nach 7+ Tagen Pause sagt Oma etwas Liebes beim
-   ersten Gespräch – **ohne** Vorwurf, ohne Belohnung, ohne Zähler (passt zu den Designsäulen: keine Strafe fürs
-   Pausieren). Nur auf Wunsch.
-3. ❓ **Omas Geburtstag** fehlt noch (Datum offen).
+   Abend), ändert keine Spielregel. Nachteil: Wer im Winter nur abends spielt, sieht das Dorf seltener im Hellen.)
+2. ✅ **Warmes „Schön, dass du da bist“ nach längerer Pause** – entschieden: ja. Nach 7+ Tagen Pause begrüßt Oma Lina beim
+   nächsten Gespräch besonders herzlich – **ohne** Vorwurf, ohne Belohnung, ohne Zähler (D52, `game/willkommen.ts`).
+3. ❓ **Omas Geburtstag** fehlt noch (Datum weiterhin offen).
 
 ## Nicht geprüft
 

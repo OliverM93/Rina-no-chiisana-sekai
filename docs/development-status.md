@@ -16,7 +16,8 @@
   Riesen-Schneeflocken vor der Kamera, Symbole für Olis Mixtape/Foto, Omas Winter-Zeilen (Frühbeet statt „Gießen“),
   Häuser verdecken Lina, doppelte UI-Schlüssel, Klicken statt Tippen, vollständige Tastenhilfe, Weihnachts-Meldung
   nur mit Oma, Gespräch schließt Ansichtsfenster, Atemwölkchen, Desktop-App (Fenstergröße, Menü, F11).
-  ❓ Offen: jahreszeitliches Tageslicht, warmes „Schön, dass du da bist“ nach Pausen.
+  Danach: ✅ „Schön, dass du da bist“ – Oma begrüßt Lina nach 7+ Tagen Pause besonders herzlich (D52); Tageslicht bleibt
+  ganzjährig gleich (entschieden).
 - **Als Nächstes denkbar:** Fotomodus & Tagebuch, Oma Giselas Geburtstag (Datum offen), Blumen-Kreuzungen,
   siehe „Ideen-Parkplatz“ und „Offene Fragen“ unten.
 - **Game Design:** Wissensbasis in [`game-design/`](game-design/README.md) mit Analyse und priorisierter

@@ -44,6 +44,7 @@ import { noteTaste } from './friends';
 import { EXTRA_CHANCE, GESCHENK_SPRUECHE } from '../data/geschenkSprueche';
 import { bouquetBonus, straussLustLines } from './straussLust';
 import { thaliaMapLines } from './verstecke';
+import { welcomeBackLines } from './willkommen';
 
 // ---------------------------------------------------------------------------
 // Tasche & Sternchen
@@ -281,7 +282,11 @@ export function talkToNpc(session: Session, npcId: string): TalkOutcome {
     const fest = festTalk(session, npcId);
     if (npc.birthday && npc.birthdayLines && isSameDayMonth(session.clock(), npc.birthday)) lines.push(...npc.birthdayLines.greeting);
     else if (fest.length > 0) lines.push(...fest);
-    else lines.push(...pickLine(npc.dialogue.greetings, ctx));
+    else {
+      // War Lina länger weg, begrüßt Oma sie besonders herzlich (ohne Vorwurf)
+      const back = welcomeBackLines(session, npcId);
+      lines.push(...(back.length > 0 ? back : pickLine(npc.dialogue.greetings, ctx)));
+    }
     lines.push(...gatheringLines(session, npcId));
     lines.push(...takeMemory(session, npcId));
     lines.push(...straussLustLines(session, npcId));

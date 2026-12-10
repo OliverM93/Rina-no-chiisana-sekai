@@ -24,6 +24,7 @@ import {
   serializeSave,
   type StorageLike,
 } from '../core/save';
+import { notePause } from './willkommen';
 import type { SaveSummary } from '../core/saveCompare';
 import { type Clock, formatIsoDay, getDayPhase, getSeason, type Season } from '../core/time';
 import { parseWeatherOverride, type WeatherKind } from '../core/weather';
@@ -315,6 +316,7 @@ export class Session {
 
   private begin(data: SaveData) {
     this.data = data;
+    notePause(this, data.lastPlayedAt);
     this.tool = null;
     this.playStart = performance.now();
     this.syncYardCollision();

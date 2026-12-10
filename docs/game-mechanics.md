@@ -158,6 +158,10 @@ Wetter und Feste laufen nach echter Zeit.
   Lina haben sollte (`missingKeepsakes`: Omas Werkzeuge, Thalias Schaufel, Olis Einzugsmöbel), kommt es zurück.
   Wichtige Übergaben laufen über `World3D.giveOrDrop` – bei voller Tasche landet es vor Linas Füßen. Jede Samensorte
   braucht eine Quelle außer der eigenen Blüte (Test in `data/keepsakes.test.ts`).
+- **„Schön, dass du da bist“ (Dez. 2026, D52):** War Lina 7 Tage oder länger nicht im Dorf (`lastPlayedAt` beim Laden,
+  `notePause`), begrüßt Oma sie beim nächsten Gespräch besonders herzlich statt mit der normalen Begrüßung (3 Varianten,
+  `GISELA_WELCOME_BACK`). Einmalig, ohne Vorwurf, ohne Belohnung, ohne Zähler; nach 3 Tagen ohne Treffen entfällt es.
+  Logik `game/willkommen.ts`, Merker `world.dates['willkommen-zurueck']` (kein neues Spielstand-Format).
 - **Winston wird gefunden:** Neue Spiele starten ohne Winston (`winstonNochNicht`). Etwa 2½ Minuten Spielzeit nach Omas Werkzeugen
   (`WINSTON_DELAY_SECONDS`, `game/pet.ts → winstonDue`) fiept es von der Wiese hinter Linas Haus; dort sitzt ein kleiner Dackel im
   Gestrüpp verfangen (`WINSTON_SPOT`, `Winston.strand`). Lina geht hin, wann sie mag, und befreit ihn („🤲 Vorsichtig befreien“);
