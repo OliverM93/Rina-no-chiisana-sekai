@@ -133,6 +133,9 @@ src/
   ersetzt. Ein Test prüft, dass jedes interaktive Objekt zu Fuß erreichbar ist.
 - **Figuren:** `world3d/models/chibi3d.ts` baut jede Figur aus `Appearance` (Frisur, Farben, Größe, Statur,
   Bart, Brille …): Kopf mit gezeichneter Gesichtstextur (Blinzeln = Texturwechsel), Arme/Beine mit Gelenken.
+  Wintermützen (`Appearance.hat`: Strick-, Bommel-, Schieber-, Baskenmütze, Ohrenschützer) sitzen in der Kopfgruppe
+  (`addHat`) und sind etwas größer als jede Frisur; Strickrippen sind eine Streifentextur, die wie alle Extra-Texturen
+  und -Materialien beim Umziehen (`setAppearance`) freigegeben wird. Daunenjacke & Parka sind Outfits nur für Bewohner.
 - **Tag & Nacht:** Sonne/Himmel/Nebel nach Uhrzeit, Fenster & Laternen leuchten (Emissive + Punktlichter
   an den nächstgelegenen Laternen).
 - **Klang:** `GameAudio` (`audio/Audio.ts`) startet nach der ersten Taste/Klick (Browser-Regel). **Musik:** draußen

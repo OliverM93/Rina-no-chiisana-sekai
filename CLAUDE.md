@@ -35,7 +35,8 @@ Meilensteine und Fortschritt: siehe [`docs/development-status.md`](docs/developm
 | **Winston** | Linas treuer kleiner Dackel – läuft ihr überallhin nach | rotbrauner Kurzhaardackel mit Schlappohren und rosa Halsband (`data/winston.ts`) |
 
 Die Bewohner sind **Chibi-Menschen** (keine Tiere; Winston ist Linas Hund) – erkennbar an Frisur, Bart, Brille, Größe, Statur, Kleidung.
-Das Aussehen aller Bewohner steht in `src/data/npcs/looks.ts` (nach Fotos nachempfunden).
+Das Aussehen aller Bewohner steht in `src/data/npcs/looks.ts` (nach Fotos nachempfunden); dort auch ihre Winterkleidung
+(`WINTER_LOOKS`: Jacke & Mütze passend zum Stil, nur draußen im Dorf).
 **Fotos der echten Personen gehören NIE ins Repository** – sie dienen nur als Vorlage.
 
 ## Tech-Stack (Entscheidung)

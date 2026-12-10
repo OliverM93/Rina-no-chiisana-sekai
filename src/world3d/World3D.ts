@@ -6,7 +6,7 @@
  *  - Titel: Die Kamera schwebt langsam über das Dorf.
  *  - Spiel: Lina ist da und lässt sich steuern.
  */
-import { dressFor } from '../core/appearance';
+import { dressFor, winterDress } from '../core/appearance';
 import * as THREE from 'three';
 import { DPR, TILE, UNIT } from '../config';
 import { CollisionGrid, findPath, nearestWalkable, type Tile } from '../core/grid';
@@ -27,6 +27,7 @@ import { FISH_BY_ID, type FishHabitat } from '../data/species';
 import { fillPlaceholders, INTERACTIONS } from '../data/interactions';
 import { NPCS } from '../data/npcs';
 import { giselaToolLines, GISELA_WELCOME, GISELA_WELCOME_2, GISELA_WELCOME_XMAS } from '../data/npcs/gisela';
+import { WINTER_LOOKS } from '../data/npcs/looks';
 import { INTRO_LINES } from '../data/story';
 import { itemIconUrl } from '../gfx/items';
 import {
@@ -3758,7 +3759,8 @@ export class World3D {
     }
     if (!this.mo) {
       const t = { x: 31, y: 20 };
-      this.mo = new Character(this.scene, MO_LOOK, (t.x + 0.5) * TILE, (t.y + 0.5) * TILE, 'left', this.view.terrain.heightAt, this.session.season, this.session.today());
+      const look = this.session.season === 'winter' ? winterDress(MO_LOOK, WINTER_LOOKS.mo) : MO_LOOK;
+      this.mo = new Character(this.scene, look, (t.x + 0.5) * TILE, (t.y + 0.5) * TILE, 'left', this.view.terrain.heightAt, this.session.season, this.session.today());
     }
     if (!this.mo.visible) this.mo.setVisible(true);
     this.mo.heightAt = this.view.terrain.heightAt;
@@ -3945,6 +3947,8 @@ export class World3D {
     }
 
     w.update(dtMs, { x: player.x, y: player.y, moving: player.moving }, night, solid);
+    // im Winter draußen im Dorf: Hundemantel (drinnen und auf der sonnigen Insel nicht)
+    w.dog.setCoat(this.session.season === 'winter' && !this.session.inside && w.tile.y < INSEL_Y0);
 
     // Draußen buddelt er einmal am Tag, wenn Lina kurz stehen bleibt
     if (!this.session.inside && !blocked && !night && this.linaIdle > 3 && w.resting && !w.stranded && winstonMayDig(this.session)) {

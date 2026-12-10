@@ -2,7 +2,7 @@
  * Ein Bewohner in der Welt: folgt seinem Tagesablauf (Bank, Spaziergang,
  * Zuhause), läuft per Wegfindung und bleibt stehen, wenn Lina mit ihm redet.
  */
-import { dressFor } from '../core/appearance';
+import { type Appearance, dressFor, winterDress } from '../core/appearance';
 import type * as THREE from 'three';
 import { TILE } from '../config';
 import { findPath, nearestWalkable, type Tile } from '../core/grid';
@@ -10,6 +10,8 @@ import { mulberry32 } from '../core/rng';
 import { type Activity, activityAt, type ScheduleEntry } from '../core/schedule';
 import { OBJECT_KINDS, objectById, tileOf, type WorldMap } from '../core/worldmap';
 import type { NpcDef } from '../data/npcs/types';
+import { WINTER_LOOKS } from '../data/npcs/looks';
+import { INSEL_Y0 } from '../data/maps/insel';
 import type { Session } from '../game/session';
 import { wardrobeFor } from '../game/wishes';
 import { isPartyTime, PARTY_ENTRY } from '../game/party';
@@ -31,6 +33,9 @@ export class Npc {
   private rnd = mulberry32(Date.now() & 0xffff);
   private afterTalk: Mode = 'idle';
   private seatFront: Tile | null = null;
+  /** Tagesoutfit und (im Winter) dasselbe mit Jacke & Mütze – draußen im Dorf trägt sie die Wintersachen */
+  private readonly outfits: { normal: Appearance; winter: Appearance };
+  private wearsWinter: boolean;
 
   constructor(
     parent: THREE.Object3D,
@@ -41,7 +46,10 @@ export class Npc {
     const door = this.doorTile();
     const start = door ? tileCenterFeet(door) : { x: 0, y: 0 };
     const day = session.today();
-    this.char = new Character(parent, dressFor(def.appearance, wardrobeFor(session, def), day, def.id), start.x, start.y, 'down', heightAt, session.season, day);
+    const normal = dressFor(def.appearance, wardrobeFor(session, def), day, def.id);
+    this.outfits = { normal, winter: session.season === 'winter' ? winterDress(normal, WINTER_LOOKS[def.id]) : normal };
+    this.wearsWinter = this.outfits.winter !== normal;
+    this.char = new Character(parent, this.wearsWinter ? this.outfits.winter : normal, start.x, start.y, 'down', heightAt, session.season, day);
     this.char.speedFactor = NPC_SPEED;
     // Gleich an die richtige Stelle setzen (ohne Laufen)
     this.applyEntry(this.wantedEntry(), true);
@@ -122,6 +130,7 @@ export class Npc {
       this.entry = null;
       return;
     }
+    this.dressForPlace();
     if (this.mode === 'talking' || this.mode === 'scripted') {
       this.char.update(dtMs, { dx: 0, dy: 0, run: false }, (x, y) => grid.isBlocked(x, y));
       return;
@@ -136,6 +145,15 @@ export class Npc {
     if (this.mode !== 'hidden') {
       this.char.update(dtMs, { dx: 0, dy: 0, run: false }, (x, y) => grid.isBlocked(x, y));
     }
+  }
+
+  /** Winter: im Dorf Jacke & Mütze, auf der sonnigen Insel die normalen Sachen (nur umziehen, wenn sich etwas ändert) */
+  private dressForPlace() {
+    if (this.outfits.winter === this.outfits.normal) return;
+    const want = this.char.tile.y < INSEL_Y0;
+    if (want === this.wearsWinter) return;
+    this.wearsWinter = want;
+    this.char.setAppearance(want ? this.outfits.winter : this.outfits.normal);
   }
 
   /** Lina spricht sie an: anhalten und hinschauen. */

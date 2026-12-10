@@ -401,3 +401,19 @@ Die Zeilen sagen das Gegenteil: Pausen sind in Ordnung („das Dorf läuft ja ni
 **Designprüfung:** 1 sich willkommen fühlen · 2 passiert von selbst, nichts zu tun · 3 Oma als Herz des Dorfes (Säule Persönlichkeit) ·
 4 keine Rückkehr-Mechanik: nichts lockt zurück, es wird nur freundlich begrüßt · 5 keine Ökonomie-Wirkung (Test: gleiche Punkte wie sonst) ·
 6 Risiko „klingt doch nach Vorwurf“ → Test verbietet Tadel-Wörter · 7 kein FOMO · 8 ✅ Tests (Pause, kurze Pause, einmalig, verfällt).
+
+### D53 · Winterkleidung für die Bewohner (Dez. 2026)
+
+**Anlass:** Wunsch: „Im Winter Winterklamotten für die Bewohner (Jacken, Mützen), passend zum Stil der Bewohner.“ Bisher trugen alle
+im Schnee ihre Sommer- und Herbstsachen (Mo im T-Shirt unter der Steppweste, Olaf im Hemd mit Weste).
+**Entscheidung:** ✅ Jeder Bewohner hat **einen** festen Winter-Look (Jacke/Mantel, Mütze, ggf. Schal), der zu seiner Figur passt
+(Oma Gisela rote Bommelmütze zum königsblauen Mantel, Olaf Schiebermütze, Christin Ohrenschützer, Jens Pufferjacke mit Schal und Baskenmütze, Lars Bommelmütze,
+Thalia cremeweiße Mütze zum grünen Halstuch, Oli & Mo schwarz). ✅ Nur **draußen im Dorf**; drinnen und auf der sonnigen Insel
+die normalen Sachen. ✅ Olis Kleiderschrank wirkt weiter (Hose & Schuhe wechseln), oben bleibt er schwarz.
+**Bewusst nicht:** Winterkleidung als Sammel- oder Kaufobjekt, Wetter-abhängiges An- und Ausziehen (würde ständig umziehen),
+Mützen im Editor für Lina (sie hat ihr eigenes Winter-Outfit – bei Bedarf später).
+**Designprüfung:** 1 „Schau mal, Oma hat eine Bommelmütze!“ – die Welt fühlt sich im Winter echt und gemütlich an · 2 rein atmosphärisch,
+Jahreszeiten-Loop (Wochen) · 3 keine neue Mechanik, nur Wiedererkennen der Figuren im neuen Look · 4 die Jahreszeit wird sichtbarer,
+Bewohner wirken lebendiger · 5 keine Wirkung auf Progression oder Sternchen · 6 Risiko: Figuren schwerer erkennbar → Frisur, Bart,
+Brille und Gesicht bleiben sichtbar, die Mützen sind je Person verschieden · 7 Säulen „Persönlichkeit“ & „Gemütlichkeit“ ✅ · 8 einfacher
+wäre nur ein Schal für alle – zu wenig „passend zum Stil“; ein fester Look pro Person ist die einfachste Lösung, die den Wunsch erfüllt.

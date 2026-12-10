@@ -18,6 +18,9 @@
   nur mit Oma, Gespräch schließt Ansichtsfenster, Atemwölkchen, Desktop-App (Fenstergröße, Menü, F11).
   Danach: ✅ „Schön, dass du da bist“ – Oma begrüßt Lina nach 7+ Tagen Pause besonders herzlich (D52); Tageslicht bleibt
   ganzjährig gleich (entschieden).
+- ✅ **Winterkleidung (Dez. 2026):** Im Winter tragen die Bewohner draußen Jacke & Mütze passend zu ihrem Stil (Mantel,
+  Daunenjacke, Parka; Strick-, Bommel-, Schieber-, Baskenmütze, Ohrenschützer) – drinnen und auf der Insel ihre normalen
+  Sachen (D53). Winston bekommt dazu einen himbeerroten Hundemantel mit Teddykragen.
 - **Als Nächstes denkbar:** Fotomodus & Tagebuch, Oma Giselas Geburtstag (Datum offen), Blumen-Kreuzungen,
   siehe „Ideen-Parkplatz“ und „Offene Fragen“ unten.
 - **Game Design:** Wissensbasis in [`game-design/`](game-design/README.md) mit Analyse und priorisierter

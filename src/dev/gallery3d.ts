@@ -4,9 +4,9 @@
  */
 import * as THREE from 'three';
 import type { Season } from '../core/time';
-import { DEFAULT_LINA, type Appearance } from '../core/appearance';
+import { DEFAULT_LINA, winterDress, type Appearance } from '../core/appearance';
 import { GISELA } from '../data/npcs/gisela';
-import { LOOKS, OLI_RARE_WARDROBE, OLI_WARDROBE } from '../data/npcs/looks';
+import { LOOKS, OLI_RARE_WARDROBE, OLI_WARDROBE, WINTER_LOOKS } from '../data/npcs/looks';
 import { palette } from '../style/palette';
 import { makeBench, makeBoard, makeBridge, makeFountain, makeHouse, makeLantern, makeMailbox, makePlotMarks, makeSellbox, makeSign, makeWorkbench } from '../world3d/models/buildings';
 import { Chibi3D } from '../world3d/models/chibi3d';
@@ -78,8 +78,10 @@ function build() {
     camera.position.set(Math.sin(angle) * 5 * zoom, 0.9 + 0.6 * zoom, Math.cos(angle) * 5 * zoom);
     camera.lookAt(0, 0.45, 0);
   } else if (view === 'figuren') {
-    people.forEach(([, a], i) => {
-      const c = new Chibi3D(a, (params.get('jahreszeit') as Season | null) ?? 'sommer');
+    const season = (params.get('jahreszeit') as Season | null) ?? 'sommer';
+    people.forEach(([name, a], i) => {
+      // im Winter tragen die Bewohner draußen ihre Wintersachen (Lina hat ihr eigenes Winter-Outfit)
+      const c = new Chibi3D(season === 'winter' ? winterDress(a, WINTER_LOOKS[name.toLowerCase()]) : a, season);
       c.root.position.set((i - (people.length - 1) / 2) * 0.8, 0, 0);
       content.add(c.root);
       chibis.push(c);
@@ -87,6 +89,7 @@ function build() {
     // Winston: läuft, steht, sitzt, liegt, buddelt
     ([[0, true], [0, false], [1, false], [2, false], [0, false, true]] as const).forEach(([rest, moving, digging], i) => {
       const dog = new Dog3D();
+      dog.setCoat(season === 'winter');
       dog.root.position.set(-1.6 + i * 0.8, 0, 1.1);
       dog.root.rotation.y = i === 0 ? Math.PI / 2 : 0.4;
       content.add(dog.root);
