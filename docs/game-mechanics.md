@@ -384,6 +384,17 @@ Wetter und Feste laufen nach echter Zeit.
   (`kind: 'stall'`, `requires: 'adventszeit'` – virtuelles Flag aus `syncMapObjects`, 1.–26. Dezember, 15–22 Uhr; steht östlich vom Dorfplatz auf der Wiese südlich vom Weg zur Brücke, nicht mehr vor dem Samenstand).
   **Kleine Freuden:** Fußspuren im Schnee (`Footprints3D`, auch Winstons Pfoten), Atemwölkchen bei Kälte
   (Fx `atem`), Leerlauf „Flocken fangen“, wenn es schneit.
+  **Winterkleidung:** Im Winter tragen die Bewohner draußen im Dorf Jacke und Mütze, passend zu ihrem Stil
+  (`WINTER_LOOKS` in `data/npcs/looks.ts`, angezogen mit `winterDress` aus `core/appearance.ts`): Oma Gisela ihren
+  königsblauen Mantel mit roter Bommelmütze, Olaf dunkelblauen Wollmantel, grauen Schal und Schiebermütze, Christin
+  korallrote Daunenjacke und flauschige Ohrenschützer, Lars dunkelblaue Daunenjacke und graue Bommelmütze, Jens
+  schwarze Pufferjacke, senfgelben Schal und schwarze Baskenmütze, Thalia kurze schwarze Daunenjacke zu ihrem grünen
+  Halstuch und cremeweiße Strickmütze, Oli schwarze Daunenjacke und schwarze Mütze (oben immer Schwarz; Hose und Schuhe
+  bleiben aus seinem Kleiderschrank), Mo auf der Party schwarzen Parka mit Fellkapuze und anthrazitfarbene Mütze.
+  **Drinnen** (Besuch bei Lina, Gäste, Oli zu Hause) und auf der **sonnigen Insel** tragen alle ihre normalen Sachen –
+  `Npc.dressForPlace` zieht sie beim Wechsel um. Lina hat ihr eigenes Winter-Outfit (bei „Streetwear je nach
+  Jahreszeit“ die Fleece-Jacke). Daunenjacke, Parka und Mützen gibt es nur für Bewohner, nicht im Editor; kein neues
+  Speicherformat.
 - **Tiere:** Ställe sind Gartenmöbel mit `coop: 'huhn' | 'wachtel'`, die Tiere kommen mit (`data/animals.ts`).
   Abholtage in `world.coopDay`; Logik in `core/coop.ts` & `game/animals.ts`. **Eier sammeln sich bis zu 3 Tage im Nest an**
   (`EGG_DAYS_MAX`, `eggsWaiting`): Wer einen Tag auslässt, verpasst nichts; ein neuer Stall hat nur die Eier von heute.

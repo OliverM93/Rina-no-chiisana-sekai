@@ -9,12 +9,17 @@ import { palette } from '../style/palette';
 import type { Season } from './time';
 
 export type HairStyle = 'locken' | 'schulterlang' | 'bob' | 'zopf' | 'dutt' | 'kurz' | 'wuschel' | 'zerzaust' | 'kurzgeschoren' | 'glatt' | 'fade' | 'kurzhaar';
-export type Outfit = 'kleid' | 'pulli' | 'latzhose' | 'hemd' | 'strickjacke' | 'mantel' | 'weste' | 'streifenhemd' | 'hoodie' | 'troyer' | 'sweatshirt' | 'shorts' | 'sommer' | 'fleece' | 'hawaii' | 'sport' | 'radierkopf' | 'bandshirt' | 'polo' | 'jacke' | 'steppweste' | 'saison';
+export type Outfit = 'kleid' | 'pulli' | 'latzhose' | 'hemd' | 'strickjacke' | 'mantel' | 'weste' | 'streifenhemd' | 'hoodie' | 'troyer' | 'sweatshirt' | 'shorts' | 'sommer' | 'fleece' | 'hawaii' | 'sport' | 'radierkopf' | 'bandshirt' | 'polo' | 'jacke' | 'steppweste' | 'daune' | 'parka' | 'saison';
 export type Beard = 'keiner' | 'kurz' | 'voll' | 'schnurrbart' | 'stoppel';
 export type Smile = 'laecheln' | 'grinsen' | 'zahnluecke';
 export type GlassesShape = 'rund' | 'eckig';
 /** „saison“ = Schnürstiefel im Herbst/Winter, weiße Sneaker im Frühling/Sommer */
 export type Shoes = 'standard' | 'stiefel' | 'sneaker' | 'chunky' | 'chunky-schwarz' | 'saison';
+/**
+ * Wintermützen der Bewohner (nur draußen im Winter, siehe `WINTER_LOOKS`):
+ * Strickmütze mit Umschlag, Bommelmütze, Schiebermütze, Baskenmütze, Ohrenschützer.
+ */
+export type Hat = 'muetze' | 'bommel' | 'schiebermuetze' | 'baske' | 'ohrenschuetzer';
 /** „oval“ = schmaleres Kinn, „rund“ = klassisch kugelrund */
 export type FaceShape = 'rund' | 'oval';
 
@@ -50,6 +55,12 @@ export interface Appearance {
   chain?: boolean;
   /** Hawaii-Blumenkette (Lina, nach dem Urlaub mit Jens) */
   lei?: boolean;
+  /** Wintermütze (nur Bewohner draußen im Winter) */
+  hat?: Hat;
+  /** Farbe der Mütze */
+  hatColor?: string;
+  /** Zweitfarbe der Mütze: Bommel, Umschlag-Streifen bzw. Fell der Ohrenschützer */
+  hatAccent?: string;
 }
 
 export interface Option<T> {
@@ -125,6 +136,17 @@ export type WardrobeItem = Pick<Appearance, 'outfit' | 'outfitColor' | 'accentCo
 export function dressFor(a: Appearance, wardrobe: readonly WardrobeItem[] | undefined, day: string, salt: string): Appearance {
   if (!wardrobe?.length || !day) return a;
   return { ...a, ...wardrobe[dayPick(day, salt, wardrobe.length)] };
+}
+
+/**
+ * Winterkleidung eines Bewohners: Jacke/Mantel, Schal, Mütze – was nicht angegeben ist, bleibt vom Tagesoutfit
+ * (z. B. Olis Hose und Schuhe aus dem Kleiderschrank; bei Jacke & Parka ist `accentColor` die Hose).
+ */
+export type WinterLook = Partial<Pick<Appearance, 'outfit' | 'outfitColor' | 'accentColor' | 'scarf' | 'shoes' | 'hat' | 'hatColor' | 'hatAccent'>>;
+
+/** Zieht einem Bewohner (über sein Tagesoutfit) die Wintersachen an – ohne Wintersachen bleibt alles, wie es ist */
+export function winterDress(a: Appearance, look: WinterLook | undefined): Appearance {
+  return look ? { ...a, ...look } : a;
 }
 
 export const SMILES: Option<Smile>[] = [
@@ -286,5 +308,6 @@ export function appearanceKey(a: Appearance): string {
     a.lei ? 1 : 0,
     a.shoes,
     a.faceShape,
+    a.hat ? `${a.hat}:${a.hatColor ?? ''}:${a.hatAccent ?? ''}` : 0,
   ].join('|');
 }
