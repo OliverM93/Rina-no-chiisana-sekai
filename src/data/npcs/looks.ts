@@ -202,8 +202,8 @@ export const WINTER_LOOKS: Readonly<Record<string, WinterLook>> = {
   christin: { outfit: 'daune', outfitColor: '#e0654e', accentColor: '#3a3a48', hat: 'ohrenschuetzer', hatColor: '#e0654e', hatAccent: '#f6efe4' },
   /** Lars: dicke dunkelblaue Daunenjacke (groß & knuddelig), Jeans, graue Strickmütze mit Bommel */
   lars: { outfit: 'daune', outfitColor: '#2b3550', accentColor: '#4f6690', hat: 'bommel', hatColor: '#8d9099', hatAccent: '#e9e6e0' },
-  /** Jens: der Dandy – auberginefarbener Wollmantel, senfgelber Schal und eine schwarze Baskenmütze (très chic) */
-  jens: { outfit: 'mantel', outfitColor: '#5b3a5e', scarf: '#d4a23c', hat: 'baske', hatColor: '#1f1e24' },
+  /** Jens: der Dandy – schwarze Pufferjacke mit senfgelbem Schal und eine schwarze Baskenmütze (très chic) */
+  jens: { outfit: 'daune', outfitColor: '#1f1f25', scarf: '#d4a23c', hat: 'baske', hatColor: '#1f1e24' },
   /** Thalia: kurze schwarze Daunenjacke, ihr grünes Halstuch als Schal, weite Jeans, cremeweiße Strickmütze */
   thalia: { outfit: 'daune', outfitColor: '#26252b', hat: 'muetze', hatColor: '#efe6d6', hatAccent: '#e2d7c4' },
   /** Oli: schwarze Daunenjacke und schwarze Mütze – oben immer Schwarz; Hose & Schuhe bleiben aus seinem Kleiderschrank */

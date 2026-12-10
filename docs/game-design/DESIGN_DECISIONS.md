@@ -395,7 +395,7 @@ Kalender „Padre del Mese“ ein Spaß.
 **Anlass:** Wunsch: „Im Winter Winterklamotten für die Bewohner (Jacken, Mützen), passend zum Stil der Bewohner.“ Bisher trugen alle
 im Schnee ihre Sommer- und Herbstsachen (Mo im T-Shirt unter der Steppweste, Olaf im Hemd mit Weste).
 **Entscheidung:** ✅ Jeder Bewohner hat **einen** festen Winter-Look (Jacke/Mantel, Mütze, ggf. Schal), der zu seiner Figur passt
-(Oma Gisela rote Bommelmütze zum königsblauen Mantel, Olaf Schiebermütze, Christin Ohrenschützer, Jens Baskenmütze, Lars Bommelmütze,
+(Oma Gisela rote Bommelmütze zum königsblauen Mantel, Olaf Schiebermütze, Christin Ohrenschützer, Jens Pufferjacke mit Schal und Baskenmütze, Lars Bommelmütze,
 Thalia cremeweiße Mütze zum grünen Halstuch, Oli & Mo schwarz). ✅ Nur **draußen im Dorf**; drinnen und auf der sonnigen Insel
 die normalen Sachen. ✅ Olis Kleiderschrank wirkt weiter (Hose & Schuhe wechseln), oben bleibt er schwarz.
 **Bewusst nicht:** Winterkleidung als Sammel- oder Kaufobjekt, Wetter-abhängiges An- und Ausziehen (würde ständig umziehen),

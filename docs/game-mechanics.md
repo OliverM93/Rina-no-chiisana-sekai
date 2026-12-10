@@ -388,7 +388,7 @@ Wetter und Feste laufen nach echter Zeit.
   (`WINTER_LOOKS` in `data/npcs/looks.ts`, angezogen mit `winterDress` aus `core/appearance.ts`): Oma Gisela ihren
   königsblauen Mantel mit roter Bommelmütze, Olaf dunkelblauen Wollmantel, grauen Schal und Schiebermütze, Christin
   korallrote Daunenjacke und flauschige Ohrenschützer, Lars dunkelblaue Daunenjacke und graue Bommelmütze, Jens
-  auberginefarbenen Mantel, senfgelben Schal und schwarze Baskenmütze, Thalia kurze schwarze Daunenjacke zu ihrem grünen
+  schwarze Pufferjacke, senfgelben Schal und schwarze Baskenmütze, Thalia kurze schwarze Daunenjacke zu ihrem grünen
   Halstuch und cremeweiße Strickmütze, Oli schwarze Daunenjacke und schwarze Mütze (oben immer Schwarz; Hose und Schuhe
   bleiben aus seinem Kleiderschrank), Mo auf der Party schwarzen Parka mit Fellkapuze und anthrazitfarbene Mütze.
   **Drinnen** (Besuch bei Lina, Gäste, Oli zu Hause) und auf der **sonnigen Insel** tragen alle ihre normalen Sachen –
