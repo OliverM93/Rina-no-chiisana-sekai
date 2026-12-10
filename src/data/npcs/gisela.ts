@@ -251,3 +251,17 @@ export const GISELA_TOOLS: readonly string[] = [
   'Mit den Tasten 1, 2 und 3 nimmst du die Sachen in die Hand. Q steckt sie wieder weg.',
   '… Woher ich das weiß? Ich weiß alles. Ende der Diskussion.',
 ];
+
+/** Im Winter (Dezember–Februar) ruht das Beet draußen – Oma sagt das gleich dazu, statt „Gießen nicht vergessen!“ */
+const GISELA_SEEDS_WINTER: readonly string[] = [
+  'Und ein paar Blumensamen für das Beet neben deinem Haus. Jetzt im Winter schläft es – einpflanzen darfst du trotzdem, im Frühling geht’s dann los.',
+  'Rote Tulpen, gelbe Tulpen. Pflanz sie nebeneinander, hat Ludwig immer gesagt. Da passiert mit etwas Glück was Hübsches. Was, verrat ich nicht.',
+  'Wenn du nicht bis März warten willst: Im Katalog gibt’s ein Frühbeet mit Glasdeckel. Da wächst auch im Schnee was. Ludwig hat darin im Januar Radieschen gezogen und war stolz wie nach einem Sportfest.',
+];
+
+/** Omas Werkzeug-Zeilen – im Winter mit dem Hinweis aufs ruhende Beet */
+export function giselaToolLines(winter: boolean): string[] {
+  if (!winter) return [...GISELA_TOOLS];
+  const seeds = GISELA_TOOLS.findIndex((l) => l.includes('Blumensamen'));
+  return [...GISELA_TOOLS.slice(0, seeds), ...GISELA_SEEDS_WINTER, ...GISELA_TOOLS.slice(seeds + 2)];
+}

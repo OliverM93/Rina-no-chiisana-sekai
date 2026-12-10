@@ -26,7 +26,7 @@ import { itemCountLabel, itemDef, type ToolId, TOOLS } from '../data/items';
 import { FISH_BY_ID, type FishHabitat } from '../data/species';
 import { fillPlaceholders, INTERACTIONS } from '../data/interactions';
 import { NPCS } from '../data/npcs';
-import { GISELA_TOOLS, GISELA_WELCOME, GISELA_WELCOME_2, GISELA_WELCOME_XMAS } from '../data/npcs/gisela';
+import { giselaToolLines, GISELA_WELCOME, GISELA_WELCOME_2, GISELA_WELCOME_XMAS } from '../data/npcs/gisela';
 import { INTRO_LINES } from '../data/story';
 import { itemIconUrl } from '../gfx/items';
 import {
@@ -100,6 +100,7 @@ import {
   seedsInBag,
   toggleTool,
   isFrozen,
+  isWinter,
   updateGarden,
   waterAt,
   missingKeepsakes,
@@ -118,8 +119,7 @@ import { DigSpots3D } from './DigSpots3D';
 import { Festivals3D } from './Festivals3D';
 import { Fireflies3D } from './Fireflies3D';
 import { fireflyStrength } from '../core/fireflies';
-import { todaysFestivals } from '../game/festivals';
-import { FESTIVAL_INFO } from '../data/festivals';
+import { festivalToast, todaysFestivals } from '../game/festivals';
 import { digSpot } from '../game/digging';
 import { THALIA_WELCOME, PARTY_LINES } from '../data/npcs/thalia';
 import { FIND_BY_ID } from '../data/fossils';
@@ -945,7 +945,7 @@ export class World3D {
     const bday = host && host.id !== 'lina' ? host : null;
     if ((fests.length > 0 || bday) && this.festToastDay !== day) {
       this.festToastDay = day;
-      const text = fests.length > 0 ? FESTIVAL_INFO[fests[0]].toast : `🎂 Heute hat ${bday?.name} Geburtstag! Abends ab 18 Uhr feiern alle vor dem Haus. 🎈`;
+      const text = fests.length > 0 ? festivalToast(this.session, fests[0]) : `🎂 Heute hat ${bday?.name} Geburtstag! Abends ab 18 Uhr feiern alle vor dem Haus. 🎈`;
       window.setTimeout(() => this.session.bus.emit('toast', { text }), 3500);
     }
   }
@@ -1053,7 +1053,7 @@ export class World3D {
           this.giveOrDrop('keks');
           this.session.bus.emit('dialog:open', {
             title,
-            lines: [...GISELA_WELCOME_2, ...GISELA_TOOLS].map((l) => fillPlaceholders(l, this.session.interactionContext())),
+            lines: [...GISELA_WELCOME_2, ...giselaToolLines(isWinter(this.session))].map((l) => fillPlaceholders(l, this.session.interactionContext())),
             onClose: () => {
               giveStarterTools(this.session);
               this.session.setFlag('giselaWelcomed');
@@ -1916,7 +1916,7 @@ export class World3D {
     if (npc.def.id === 'gisela' && data?.flags.giselaWelcomed && !data.flags.toolsGiven) {
       this.session.bus.emit('dialog:open', {
         title: npc.def.name,
-        lines: ['Lina! Gut, dass du kommst.', ...GISELA_TOOLS.slice(1)].map((l) => fillPlaceholders(l, this.session.interactionContext())),
+        lines: ['Lina! Gut, dass du kommst.', ...giselaToolLines(isWinter(this.session)).slice(1)].map((l) => fillPlaceholders(l, this.session.interactionContext())),
         onClose: () => {
           giveStarterTools(this.session);
           this.session.save();

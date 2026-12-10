@@ -4,9 +4,9 @@
  */
 import type { FestivalId } from '../core/festivals';
 
-export const FESTIVAL_INFO: Record<FestivalId, { name: string; toast: string }> = {
+export const FESTIVAL_INFO: Record<FestivalId, { name: string; toast: string; /** solange außer Oma noch niemand eingezogen ist */ toastSolo?: string }> = {
   advent: { name: 'Adventszeit', toast: '🕯️ Adventszeit! Auf dem Dorfplatz steht ein Weihnachtsbaum.' },
-  weihnachten: { name: 'Weihnachten', toast: '🎄 Frohe Weihnachten! Die Bewohner haben Geschenke für dich.' },
+  weihnachten: { name: 'Weihnachten', toast: '🎄 Frohe Weihnachten! Die Bewohner haben Geschenke für dich.', toastSolo: '🎄 Frohe Weihnachten! Oma Gisela hat ein Geschenk für dich.' },
   silvester: { name: 'Silvester', toast: '🎆 Silvester! Ab 20 Uhr gibt\'s Feuerwerk über dem Dorf.' },
   neujahr: { name: 'Neujahr', toast: '🍀 Frohes neues Jahr!' },
   ostern: { name: 'Ostern', toast: '🐣 Frohe Ostern! Irgendwo im Dorf sind bunte Eier versteckt …' },
