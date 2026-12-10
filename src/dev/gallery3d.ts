@@ -89,6 +89,7 @@ function build() {
     // Winston: läuft, steht, sitzt, liegt, buddelt
     ([[0, true], [0, false], [1, false], [2, false], [0, false, true]] as const).forEach(([rest, moving, digging], i) => {
       const dog = new Dog3D();
+      dog.setCoat(season === 'winter');
       dog.root.position.set(-1.6 + i * 0.8, 0, 1.1);
       dog.root.rotation.y = i === 0 ? Math.PI / 2 : 0.4;
       content.add(dog.root);
