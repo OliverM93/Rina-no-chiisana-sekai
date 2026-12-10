@@ -393,7 +393,7 @@ Wetter und Feste laufen nach echter Zeit.
   bleiben aus seinem Kleiderschrank), Mo auf der Party schwarzen Parka mit Fellkapuze und anthrazitfarbene Mütze.
   **Drinnen** (Besuch bei Lina, Gäste, Oli zu Hause) und auf der **sonnigen Insel** tragen alle ihre normalen Sachen –
   `Npc.dressForPlace` zieht sie beim Wechsel um. Lina hat ihr eigenes Winter-Outfit (bei „Streetwear je nach
-  Jahreszeit“ die Fleece-Jacke). **Winston** trägt dann einen himbeerroten Steppmantel mit cremeweißem Teddykragen
+  Jahreszeit“ die Fleece-Jacke). **Winston** trägt dann einen himbeerroten Steppmantel (eng um den ganzen Rumpf) mit cremeweißem Teddykragen
   und kleinen Herzen (`WINSTON_COAT` in `data/winston.ts`, `Dog3D.setCoat`) – ebenfalls nur draußen im Dorf. Daunenjacke, Parka und Mützen gibt es nur für Bewohner, nicht im Editor; kein neues
   Speicherformat.
 - **Tiere:** Ställe sind Gartenmöbel mit `coop: 'huhn' | 'wachtel'`, die Tiere kommen mit (`data/animals.ts`).

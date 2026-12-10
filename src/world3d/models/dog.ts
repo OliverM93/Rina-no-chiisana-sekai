@@ -234,37 +234,42 @@ export class Dog3D {
 }
 
 /**
- * Hundemantel: gesteppter Überwurf über Rücken und Flanken (Bauch & Beinchen bleiben frei), vorne ein flauschiger
- * Teddykragen hinter dem Halsband, hinten ein Saum vor dem Schwanz, an den Seiten je ein kleines Herz.
+ * Hundemantel: liegt wie ein Schlauch eng um den ganzen Rumpf (auch unter dem Bauch – die Beinchen schauen unten
+ * heraus) und folgt der runden Körperform bis zu den Enden. Vorne ein flauschiger Teddykragen hinter dem Halsband,
+ * hinten ein Saum vor dem Schwanz, Steppnähte rundherum, an den Seiten je ein kleines Herz.
  */
 function makeCoat(): THREE.Group {
   const { cloth, trim, heart } = WINSTON_COAT;
   const g = new THREE.Group();
-  const span = 3.9; // etwa 220° rund um den Rücken
-  const len = 0.36;
-  const shell = mesh(new THREE.CylinderGeometry(0.114, 0.114, len, 20, 1, true, Math.PI - span / 2, span), toon(cloth, { side: THREE.DoubleSide }));
-  shell.rotation.x = Math.PI / 2;
-  shell.position.z = 0.02;
+  // Rumpf = Kapsel (Radius 0,1, gerades Stück ±0,135 entlang z) → Mantelradius an jeder Stelle knapp darüber
+  const fit = (z: number) => Math.sqrt(Math.max(0, 0.01 - Math.max(0, Math.abs(z) - 0.135) ** 2)) + 0.009;
+  const back = -0.17;
+  const front = 0.17;
+  const profile: THREE.Vector2[] = [];
+  for (let i = 0; i <= 12; i++) {
+    const z = back + ((front - back) * i) / 12;
+    profile.push(new THREE.Vector2(fit(z), z));
+  }
+  const shell = mesh(new THREE.LatheGeometry(profile, 24), toon(cloth, { side: THREE.DoubleSide }));
+  shell.rotation.x = Math.PI / 2; // Drehachse (y) → Körperachse (z)
   g.add(shell);
-  // Steppnähte quer über den Rücken
+  // Steppnähte rundherum
   const seam = toon(darken(cloth, 0.14));
-  for (const z of [-0.1, -0.02, 0.06, 0.14]) {
-    const ring = mesh(new THREE.TorusGeometry(0.116, 0.004, 4, 20, span), seam);
-    ring.rotation.z = Math.PI / 2 - span / 2;
+  for (const z of [-0.1, -0.03, 0.04, 0.11]) {
+    const ring = mesh(new THREE.TorusGeometry(fit(z) + 0.001, 0.004, 4, 24), seam);
     ring.position.z = z;
     g.add(ring);
   }
-  // flauschiger Kragen vorne und Saum hinten
-  for (const [z, r, tube] of [[0.2, 0.112, 0.024], [-0.16, 0.114, 0.014]] as const) {
-    const rim = mesh(new THREE.TorusGeometry(r, tube, 6, 20, span), toon(z > 0 ? trim : darken(cloth, 0.08)));
-    rim.rotation.z = Math.PI / 2 - span / 2;
+  // flauschiger Kragen vorne, Saum hinten
+  for (const [z, tube, color] of [[front, 0.022, trim], [back, 0.012, darken(cloth, 0.08)]] as const) {
+    const rim = mesh(new THREE.TorusGeometry(fit(z) + 0.004, tube, 6, 24), toon(color));
     rim.position.z = z;
     g.add(rim);
   }
   // kleine Herzen an den Flanken (zwei Kugeln + Spitze)
   for (const s of [-1, 1]) {
     const h = new THREE.Group();
-    h.position.set(s * 0.117, 0.01, 0.03);
+    h.position.set(s * (fit(0) + 0.002), 0.01, 0.03);
     h.rotation.y = s * Math.PI / 2;
     for (const dx of [-0.011, 0.011]) h.add(part(sphere, heart, 0.013, 0.013, 0.004, dx, 0.006, 0));
     const tip = part(sphere, heart, 0.014, 0.016, 0.004, 0, -0.008, 0);
@@ -273,7 +278,11 @@ function makeCoat(): THREE.Group {
     g.add(h);
   }
   g.traverse((o) => {
-    if ((o as THREE.Mesh).isMesh) o.castShadow = true;
+    // wirft Schatten, empfängt aber keinen eigenen (sonst Streifen auf dem eng anliegenden Stoff)
+    if ((o as THREE.Mesh).isMesh) {
+      o.castShadow = true;
+      o.receiveShadow = false;
+    }
   });
   return g;
 }
