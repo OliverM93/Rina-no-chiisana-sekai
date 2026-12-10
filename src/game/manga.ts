@@ -5,7 +5,7 @@
  * Gelernte Wörter stehen im Spielstand unter `world.dates['jp:<id>']` (Tag des ersten Mals) –
  * so braucht es kein neues Spielstand-Format.
  */
-import { JAPAN_QUESTIONS, JAPANISCH, JAPANISCH_IDS, type JapanQuestion, WOERTER } from '../data/japanisch';
+import { JAPAN_QUESTIONS, JAPANISCH, JAPANISCH_IDS, type JapanQuestion } from '../data/japanisch';
 import { hashString } from '../core/rng';
 import type { MangaCue } from '../data/manga';
 import { NPCS } from '../data/npcs';
@@ -26,13 +26,19 @@ export function learnWord(session: Session, id: string): boolean {
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** Erkennungsmuster je Alltagswort (Umschrift und weitere Schreibweisen, nicht mitten in anderen Wörtern) */
-const WORD_PATTERNS: ReadonlyArray<readonly [string, RegExp]> = Object.entries(WOERTER).map(([id, w]) => {
-  const forms = [w.romaji, ...('also' in w ? (w.also ?? []) : [])].map(escape).join('|');
-  return [id, new RegExp(`(?<![\\p{L}])(?:${forms})(?![\\p{L}])`, 'iu')] as const;
-});
+/**
+ * Erkennungsmuster: alle Alltagswörter und die Laute aus mehreren Silben („poka poka“) – an Umschrift und weiteren
+ * Schreibweisen, nicht mitten in anderen Wörtern. Leerzeichen und Bindestrich dürfen fehlen oder wechseln.
+ * Kurze Einzellaute („wan“, „chu“) bleiben außen vor, die stecken zu leicht in deutschen Wörtern.
+ */
+const WORD_PATTERNS: ReadonlyArray<readonly [string, RegExp]> = Object.entries(JAPANISCH)
+  .filter(([, w]) => w.kind === 'wort' || w.romaji.includes(' '))
+  .map(([id, w]) => {
+    const forms = [w.romaji, ...(w.also ?? [])].map((f) => escape(f).replace(/[ -]/g, '[ -]?')).join('|');
+    return [id, new RegExp(`(?<![\\p{L}])(?:${forms})(?![\\p{L}])`, 'iu')] as const;
+  });
 
-/** Welche japanischen Alltagswörter kommen in diesem Text vor? */
+/** Welche japanischen Wörter (und mehrsilbigen Laute) kommen in diesem Text vor? */
 export function wordsInText(text: string): string[] {
   return WORD_PATTERNS.filter(([, re]) => re.test(text)).map(([id]) => id);
 }

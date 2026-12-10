@@ -1,12 +1,15 @@
 /**
  * Festschmuck im Dorf: Weihnachtsbaum auf dem Dorfplatz (Advent & Weihnachten),
  * Kürbisse vor den Häusern (Halloween), Luftballons am Haus des Geburtstagskinds (Lina oder ein Bewohner).
+ * Japanische Momente: Zum Hanami blühen die Laubbäume im Dorf rosa, zu Tanabata steht ein Bambus mit
+ * Wunschzetteln auf dem Dorfplatz, zu Tsukimi ein Tischchen mit Dango und Herbstgräsern.
  * Feuerwerk und Sternenhimmel laufen als Oberfläche (die Kamera zeigt keinen Himmel).
  */
 import * as THREE from 'three';
 import type { FestivalId } from '../core/festivals';
 import { isActive, type WorldMap } from '../core/worldmap';
-import { makeBalloons, makeChristmasTree, makePumpkin } from './models/buildings';
+import { makeBalloons, makeChristmasTree, makePumpkin, makeTanabataBamboo, makeTsukimiStand } from './models/buildings';
+import { toon } from './materials';
 
 export class Festivals3D {
   private group = new THREE.Group();
@@ -15,11 +18,15 @@ export class Festivals3D {
   private lights: THREE.PointLight[] = [];
   private time = 0;
   private balloons: THREE.Group[] = [];
+  /** rosa Blütenkugeln, die zum Hanami in den Baumkronen sitzen */
+  private blooms: THREE.Object3D[] = [];
 
   constructor(
     scene: THREE.Scene,
     private readonly map: WorldMap,
     private readonly heightAt: (x: number, z: number) => number,
+    /** Kronen der Laubbäume im Dorf (für die Kirschblüte zum Hanami) */
+    private readonly treeCrowns: () => THREE.Object3D[] = () => [],
   ) {
     scene.add(this.group);
   }
@@ -38,6 +45,18 @@ export class Festivals3D {
     this.glows = [];
     this.lights = [];
     this.balloons = [];
+    this.setBloom(fests.includes('hanami'));
+    // Tanabata-Bambus und Tsukimi-Tischchen stehen dort, wo im Dezember der Weihnachtsbaum steht
+    if (fests.includes('tanabata')) {
+      const bamboo = makeTanabataBamboo();
+      bamboo.position.set(24.6, this.ground(24.6, 20.8), 20.8);
+      this.group.add(bamboo);
+    }
+    if (fests.includes('tsukimi')) {
+      const stand = makeTsukimiStand();
+      stand.position.set(24.6, this.ground(24.6, 20.8), 20.8);
+      this.group.add(stand);
+    }
     if (fests.includes('advent') || fests.includes('weihnachten')) {
       const tree = makeChristmasTree();
       tree.group.position.set(24.6, this.ground(24.6, 20.8), 20.8);
@@ -76,6 +95,27 @@ export class Festivals3D {
           this.group.add(b);
           this.balloons.push(b);
         }
+      }
+    }
+  }
+
+  /** Hanami: Jede große Kugel der Baumkronen bekommt eine rosa Blütenkugel darüber (die kleinen Blütenpunkte bleiben) */
+  private setBloom(on: boolean) {
+    for (const o of this.blooms) o.removeFromParent();
+    this.blooms = [];
+    if (!on) return;
+    const pinks = [toon('#ffc4d8'), toon('#ffb0c9'), toon('#fff0f5')];
+    for (const crown of this.treeCrowns()) {
+      let i = 0;
+      for (const child of [...crown.children]) {
+        if (!(child instanceof THREE.Mesh) || child.scale.x < 0.3) continue;
+        const bloom = new THREE.Mesh(child.geometry, pinks[i++ % pinks.length]);
+        bloom.position.copy(child.position);
+        bloom.scale.copy(child.scale).multiplyScalar(1.04);
+        bloom.castShadow = child.castShadow;
+        bloom.receiveShadow = child.receiveShadow;
+        crown.add(bloom);
+        this.blooms.push(bloom);
       }
     }
   }

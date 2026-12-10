@@ -49,6 +49,8 @@ export function memoryTags(session: Session): string[] {
   // Blumendeko: eine gebundene Vase oder ein Kranz im Haus
   if (data.house.rooms.some((r) => r.items.some((i) => i.itemId.startsWith('vase-strauss-') || i.itemId.startsWith('kranz-')))) tags.push('blumendeko');
   if (data.house.rooms.some((r) => r.items.some((i) => i.itemId === 'waermflasche'))) tags.push('waermflasche');
+  // Kotatsu im Haus (Möbel-ID `kotatsu`, auch in Farbvarianten): Winterabende darunter mit Oli
+  if (data.house.rooms.some((r) => r.items.some((i) => FURNITURE_BY_ITEM[i.itemId]?.def.id === 'kotatsu'))) tags.push('kotatsu');
   // Einrichtung: Stile (ab vier Stücken im Haus), Boden & Wand, Garten
   const houseItems = data.house.rooms.flatMap((r) => r.items);
   // ein Stück zählt für seine Linie und für jeden seiner Stile (z. B. Eichenstuhl: Skandinavisch und Japandi)

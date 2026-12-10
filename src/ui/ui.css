@@ -2169,6 +2169,29 @@ body:has(.dialog-layer) .decor-bar {
   animation: fade-in 1.6s ease-out 3s forwards;
 }
 
+/* Tsukimi: Vollmond mit zartem Mondhasen (links oben, das Sternbild steht rechts) */
+.stars-overlay .tsukimi-moon {
+  position: absolute;
+  top: 6%;
+  left: 10%;
+  width: min(15vw, 150px);
+  text-align: center;
+  opacity: 0;
+  animation: fade-in 2s ease-out 0.4s forwards;
+}
+.tsukimi-moon svg {
+  width: 100%;
+  overflow: visible;
+}
+.tsukimi-moon .moon-disc {
+  fill: var(--night-moon);
+  filter: drop-shadow(0 0 14px var(--night-moon));
+}
+.tsukimi-moon .moon-hare {
+  fill: var(--night-moon-shade);
+  opacity: 0.75;
+}
+
 @keyframes constellation-line {
   to {
     opacity: 0.7;

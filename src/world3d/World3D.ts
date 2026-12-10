@@ -421,7 +421,7 @@ export class World3D {
     this.yardDorf = new Yard3D(this.scene, this.view.terrain.heightAt, YARD_AREA);
     this.yardInsel = new Yard3D(this.scene, this.view.terrain.heightAt, INSEL_YARD_AREA);
     this.digSpots = new DigSpots3D(this.scene, session, this.view);
-    this.festivals = new Festivals3D(this.scene, session.map, this.view.terrain.heightAt);
+    this.festivals = new Festivals3D(this.scene, session.map, this.view.terrain.heightAt, () => [...this.view.trees.values()].map((t) => t.crown));
     session.livePositions = () => {
       const out: Record<string, { x: number; y: number }> = {};
       const p = this.player;

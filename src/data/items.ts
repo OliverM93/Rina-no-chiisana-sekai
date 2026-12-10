@@ -131,6 +131,7 @@ const list: ItemDef[] = [
   { id: 'bento', name: 'Bento-Box', plural: 'Bento-Boxen', category: 'essen', price: 120, description: 'Ein Fach mit Omelett, eins mit Möhrchen, eins mit Apfelhäschen. Lina packt sie mit viel Liebe – jedes Fach genau passend.' },
   { id: 'okonomiyaki', name: 'Okonomiyaki', plural: 'Okonomiyaki', category: 'essen', price: 150, description: 'Herzhafter japanischer Pfannkuchen mit ganz viel Kohl – „gebraten, wie man es mag“. Linas Kohl-Liebe auf Japanisch.' },
   { id: 'tamagoyaki', name: 'Tamagoyaki', plural: 'Portionen Tamagoyaki', category: 'essen', price: 100, description: 'Süßlich gerolltes Omelett in Scheiben, Lage für Lage. Gehört in jede Bento-Box.' },
+  { id: 'dango', name: 'Dango', plural: 'Dango-Spieße', category: 'essen', price: 90, description: 'Drei Klößchen am Spieß – rosa, weiß, grün. Gibt es zum Hanami unter Blüten und zum Mondschauen im Herbst.' },
   { id: 'blumensalat', name: 'Blumensalat', plural: 'Schüsseln Blumensalat', category: 'essen', price: 140, description: 'Ein bunter Salat mit essbaren Blüten. Zu schön zum Essen – Christin hat trotzdem zweimal genommen.' },
   // Feste
   { id: 'plaetzchen', name: 'Omas Plätzchen', plural: 'Omas Plätzchen', category: 'essen', price: 15, description: 'Zimtsterne, Vanillekipferl, Butterplätzchen. Weihnachten in Keksform.' },

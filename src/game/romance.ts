@@ -4,8 +4,9 @@
  */
 import { heartsFor } from '../core/friendship';
 import { hashString } from '../core/rng';
-import { CONSTELLATION_BY_SEASON } from '../data/sternbilder';
-import { KISS_LINES, PICNIC_LINES, STARS_LINES } from '../data/npcs/oli';
+import { skyOn } from '../data/sternbilder';
+import { isHanami } from '../core/festivals';
+import { HANAMI_PICNIC_LINES, KISS_LINES, PICNIC_LINES, STARS_LINES } from '../data/npcs/oli';
 import { daysBetween } from '../core/daily';
 import { getDayPhase, getSeason } from '../core/time';
 import { BENCH_LINES, OLI_ANNIVERSARIES, STAGE_SCENES, type StageScene } from '../data/oliStufen';
@@ -51,9 +52,12 @@ export function haveDate(session: Session, kind: DateKind): string[] {
     return lines;
   }
   const pool = kind === 'picknick' ? PICNIC_LINES : STARS_LINES;
-  // Beim Sterne gucken zeigt Oli zuerst das Sternbild der Jahreszeit (es leuchtet im Himmels-Overlay)
-  const lines = kind === 'sterne' ? [...CONSTELLATION_BY_SEASON[getSeason(session.clock())].lines_] : [];
-  lines.push(...pool[hashString(`${session.today()}:${kind}`) % pool.length]);
+  // Beim Sterne gucken zeigt Oli zuerst das Sternbild der Jahreszeit (es leuchtet im Himmels-Overlay) –
+  // zu Tanabata das Sommerdreieck, zu Tsukimi den Vollmond
+  const lines = kind === 'sterne' ? [...skyOn(session.clock()).lines] : [];
+  // In der Hanami-Woche ist das Picknick eins unter Blüten
+  if (kind === 'picknick' && isHanami(session.clock())) lines.push(...HANAMI_PICNIC_LINES);
+  else lines.push(...pool[hashString(`${session.today()}:${kind}`) % pool.length]);
   lines.push(...addFriendship(session, 'oli', DATE_POINTS));
   session.save();
   return lines;

@@ -2,7 +2,8 @@
  * Sternbilder zum Sterne gucken (Date mit Oli): pro Jahreszeit eins, am Himmel mit Linien gezeichnet,
  * dazu zwei Zeilen von Oli. Koordinaten in einem Feld 100 × 60 (nur grob nachempfunden, kein Sternatlas).
  */
-import type { Season } from '../core/time';
+import { festivalsOn } from '../core/festivals';
+import { getSeason, type Season } from '../core/time';
 
 export interface Constellation {
   id: string;
@@ -52,3 +53,37 @@ export const CONSTELLATIONS: readonly Constellation[] = [
 ];
 
 export const CONSTELLATION_BY_SEASON: Readonly<Record<Season, Constellation>> = Object.fromEntries(CONSTELLATIONS.map((c) => [c.season, c])) as Record<Season, Constellation>;
+
+/**
+ * Tanabata (7. Juli): das Sommerdreieck – Wega ist Orihime, die Weberin, Altair ist Hikoboshi, der Kuhhirte.
+ * Die Milchstraße trennt sie; nur an diesem einen Abend im Jahr dürfen sie sich treffen.
+ */
+export const SOMMERDREIECK: Constellation = {
+  id: 'sommerdreieck',
+  name: 'Sommerdreieck · Orihime & Hikoboshi',
+  season: 'sommer',
+  // Wega, Deneb, Altair – dazu ein paar Sterne von Leier und Adler
+  stars: [[72, 10, 3], [30, 8, 2], [56, 50, 3], [78, 17, 1], [74, 19, 1], [51, 45, 1], [61, 55, 1]],
+  lines: [[0, 1], [1, 2], [2, 0], [0, 3], [3, 4], [5, 2], [2, 6]],
+  lines_: [
+    'Du hast mir die Geschichte erzählt, Lini: Die helle da oben ist Wega – Orihime, die Weberin. Und da unten Altair – Hikoboshi.',
+    'Die Milchstraße liegt zwischen den beiden. Nur heute, an Tanabata, dürfen sie sich treffen.',
+    '… Gut, dass zwischen uns keine Milchstraße liegt. Nur Winston. Und der rückt zur Seite.',
+  ],
+};
+
+/** Tsukimi (Herbstvollmond): Oli sucht den Hasen im Mond */
+export const TSUKIMI_LINES: readonly string[] = [
+  'Schau mal, Lini – der Vollmond. Heute ist Tsukimi.',
+  'Du hast gesagt, in Japan sieht man im Mond keinen Mann, sondern einen Hasen, der Reiskuchen stampft.',
+  '… Ich seh ihn! Glaub ich. Da sind die Ohren. Oder ein Krater. Ich entscheide mich für den Hasen.',
+];
+
+/** Der Himmel beim Sterne gucken: Sternbild (zu Tanabata das Sommerdreieck), Vollmond zu Tsukimi und Olis Worte dazu */
+export function skyOn(date: Date): { sign: Constellation; moon: boolean; lines: readonly string[] } {
+  const fests = festivalsOn(date);
+  if (fests.includes('tanabata')) return { sign: SOMMERDREIECK, moon: false, lines: SOMMERDREIECK.lines_ };
+  const sign = CONSTELLATION_BY_SEASON[getSeason(date)];
+  if (fests.includes('tsukimi')) return { sign, moon: true, lines: TSUKIMI_LINES };
+  return { sign, moon: false, lines: sign.lines_ };
+}

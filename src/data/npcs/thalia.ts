@@ -36,7 +36,7 @@ export const THALIA: NpcDef = {
   ],
   preferences: {
     loves: ['crepes', 'obstsalat', 'kraeutermischung', 'glitzerstein', 'strauss-sonne', 'strauss-mischfarben', 'strauss-bunt', 'sonnenblume'],
-    likes: ['tamagoyaki', 'barsch-karaage', 'airfryer-rippchen', 'stein', 'ammonit', 'seestern', 'schneckenhaus', 'trilobit', 'bernstein', 'amethyst', 'bergkristall', 'pfirsich', 'apfelkuchen', 'prachtlibelle', 'pfefferminztee', 'tomatensalat', 'ratatouille', 'kuerbissuppe', 'strauss-schwarz', 'strauss-lavendel'],
+    likes: ['dango', 'tamagoyaki', 'barsch-karaage', 'airfryer-rippchen', 'stein', 'ammonit', 'seestern', 'schneckenhaus', 'trilobit', 'bernstein', 'amethyst', 'bergkristall', 'pfirsich', 'apfelkuchen', 'prachtlibelle', 'pfefferminztee', 'tomatensalat', 'ratatouille', 'kuerbissuppe', 'strauss-schwarz', 'strauss-lavendel'],
     dislikes: ['ohrenqualle', 'weinbergschnecke'],
   },
   dialogue: {

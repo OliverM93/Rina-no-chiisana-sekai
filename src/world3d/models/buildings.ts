@@ -908,6 +908,71 @@ export function makeBalloons(): THREE.Group {
   return g;
 }
 
+/** Tanabata: Bambus im Holzkübel mit bunten Wunschzetteln (Tanzaku) – steht am 7. Juli auf dem Dorfplatz */
+export function makeTanabataBamboo(): THREE.Group {
+  const g = new THREE.Group();
+  g.add(c(0.28, 0.32, palette.wood.base, 0, 0.16, 0));
+  g.add(c(0.3, 0.05, darken(palette.wood.base, 0.18), 0, 0.33, 0));
+  // drei Halme mit Knoten, oben je ein Blätterbüschel
+  const stalks: ReadonlyArray<readonly [number, number, number, number]> = [
+    [0, 0, 0.04, 2.7],
+    [0.12, 0.06, -0.16, 2.25],
+    [-0.12, -0.05, 0.2, 2.4],
+  ];
+  for (const [x, z, lean, h] of stalks) {
+    const stalk = new THREE.Group();
+    stalk.position.set(x, 0.32, z);
+    stalk.rotation.z = lean;
+    stalk.add(c(0.035, h, '#86bd5c', 0, h / 2, 0));
+    for (let y = 0.45; y < h; y += 0.48) stalk.add(c(0.043, 0.035, '#5f9a42', 0, y, 0));
+    for (let i = 0; i < 9; i++) {
+      const a = (i / 9) * Math.PI * 2 + lean * 3;
+      const leaf = s(0.26, 0.022, 0.065, i % 2 ? '#8fcc6a' : '#6fb24f', Math.cos(a) * 0.2, h - 0.25 + (i % 3) * 0.12, Math.sin(a) * 0.2);
+      leaf.rotation.set(0, -a, -0.45);
+      stalk.add(leaf);
+    }
+    g.add(stalk);
+  }
+  // Wunschzettel in Pastell an dünnen Fäden, ringsum verteilt
+  const papers = ['#f6a9c0', '#f7d26a', '#8ac8ff', '#b8f0a0', '#c3a8e8', '#ffffff', '#f2a35e'];
+  for (let i = 0; i < 18; i++) {
+    const a = i * 2.4;
+    const y = 1.05 + (i % 6) * 0.26;
+    const r = 0.24 + (i % 3) * 0.11;
+    const paper = b(0.075, 0.22, 0.01, papers[i % papers.length], Math.cos(a) * r, y, Math.sin(a) * r);
+    paper.rotation.y = -a + Math.PI / 2;
+    paper.rotation.z = ((i % 5) - 2) * 0.06;
+    g.add(paper);
+  }
+  return g;
+}
+
+/** Tsukimi: niedriges Holztischchen mit einer Pyramide aus weißen Dango und einer Vase mit Herbstgräsern (Susuki) */
+export function makeTsukimiStand(): THREE.Group {
+  const g = new THREE.Group();
+  const wood = palette.wood.base;
+  g.add(b(0.8, 0.06, 0.5, palette.wood.light, 0, 0.46, 0));
+  for (const x of [-0.34, 0.34]) for (const z of [-0.19, 0.19]) g.add(b(0.06, 0.44, 0.06, wood, x, 0.22, z));
+  // Dango-Pyramide auf einem Tablett: 3 × 3, darauf 2 × 2, oben eins
+  g.add(c(0.2, 0.035, darken(palette.wood.light, 0.1), -0.13, 0.51, 0));
+  const r = 0.042;
+  for (const [n, y] of [[3, 0.57], [2, 0.635], [1, 0.7]] as const) {
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) g.add(s(r, r, r, '#fbf6ee', -0.13 + (i - (n - 1) / 2) * r * 2, y, (j - (n - 1) / 2) * r * 2));
+  }
+  // Vase mit Gräsern und flauschigen Rispen
+  g.add(c(0.075, 0.24, '#6f7fa8', 0.2, 0.61, 0));
+  for (let i = 0; i < 7; i++) {
+    const tilt = (i - 3) * 0.12;
+    const stalk = new THREE.Group();
+    stalk.position.set(0.2, 0.7, 0);
+    stalk.rotation.set((i % 2 ? 0.08 : -0.08), 0, tilt);
+    stalk.add(c(0.006, 0.62, '#b9a06a', 0, 0.31, 0));
+    stalk.add(s(0.028, 0.11, 0.028, '#efe3c8', 0, 0.62, 0));
+    g.add(stalk);
+  }
+  return g;
+}
+
 /** Christins Samenstand: Holztheke, grün-weiß gestreiftes Dach, Kisten mit Samentütchen und Töpfchen, Schild mit Keimling */
 export function makeSamenstand(): THREE.Group {
   const g = new THREE.Group();

@@ -885,6 +885,20 @@ DRAW.tamagoyaki = (ctx) => {
     ctx.stroke();
   }
 };
+// Dango (Hanami & Tsukimi): drei Klößchen am Spieß – rosa, weiß, grün
+DRAW.dango = (ctx) => {
+  ctx.strokeStyle = '#b98a52';
+  ctx.lineWidth = 1.6;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(7, 27);
+  ctx.lineTo(25, 5);
+  ctx.stroke();
+  for (const [x, y, c] of [[20.5, 10.5, '#8fc97a'], [16, 16, '#fbf6ee'], [11.5, 21.5, '#f6a9c0']] as const) {
+    ellipse(ctx, x, y, 4.6, 4.4, c, darken(c, 0.28), 1.1);
+    ellipse(ctx, x - 1.4, y - 1.6, 1.4, 0.9, 'rgba(255,255,255,0.7)');
+  }
+};
 DRAW['barsch-karaage'] = (ctx) => {
   ellipse(ctx, 16, 22, 13, 5, '#ffffff', '#c9c4cf', 1.2);
   for (const [x, y] of [[11, 17], [17, 15.5], [21, 18.5], [14, 20], [19.5, 20.8]] as const) ellipse(ctx, x, y, 3.6, 2.8, '#d99a4a', darken('#d99a4a', 0.32), 1);

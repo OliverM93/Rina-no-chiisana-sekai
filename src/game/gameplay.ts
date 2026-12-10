@@ -187,6 +187,8 @@ function dialogueContext(session: Session, npcId: string, firstToday: boolean): 
   if (session.data?.flags.jensEingezogen) tags.push('jens-da');
   if (session.data?.flags.larsEingezogen) tags.push('lars-da');
   if (session.data?.flags.thaliaEingezogen) tags.push('thalia-da');
+  // Lina ist bei sich zu Hause (nicht draußen, nicht zu Besuch)
+  if (session.inside && !session.visiting) tags.push('zuhause');
   if (isPartyTime(session)) tags.push('party');
   if (isBirthdayEvening(session)) tags.push('geburtstagsrunde');
   for (const f of festivalsOn(now, session.data?.player.birthday)) tags.push(`fest-${f}`);
@@ -208,7 +210,9 @@ function dialogueContext(session: Session, npcId: string, firstToday: boolean): 
     firstToday,
     tags,
     day: formatIsoDay(now),
-    turn: st.talksToday,
+    // Reihum ab der ersten Zeile: Die Begrüßung ist das erste Gespräch des Tages (talksToday = 1), danach zählt das
+    // Plaudern von 2 an. So kommt die bevorzugte Zeile (Regen, Party, Kotatsu …) jeweils zuerst dran.
+    turn: firstToday ? 0 : Math.max(0, st.talksToday - 2),
   };
 }
 

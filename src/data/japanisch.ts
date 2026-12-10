@@ -65,6 +65,7 @@ export const WOERTER = {
   okaeri: { kana: 'おかえり', romaji: 'okaeri', meaning: 'Willkommen zu Hause! (Die Antwort auf „Tadaima“.)', kind: 'wort' },
   natsukashii: { kana: 'なつかしい', romaji: 'natsukashii', meaning: 'Wehmütig-schön: Das erinnert an früher.', kind: 'wort' },
   hanami: { kana: '花見', romaji: 'hanami', meaning: 'Blüten schauen – Picknick unter blühenden Bäumen im Frühling.', kind: 'wort' },
+  hanafubuki: { kana: '花吹雪', romaji: 'hanafubuki', meaning: 'Blütenschnee – wenn der Wind die Kirschblüten wie Schneeflocken wirbeln lässt.', kind: 'wort' },
   tanabata: { kana: '七夕', romaji: 'tanabata', meaning: 'Sternenfest am 7. Juli: Wünsche auf Papierstreifen an den Bambus hängen.', kind: 'wort' },
   tsukimi: { kana: '月見', romaji: 'tsukimi', meaning: 'Mond schauen – im Herbst den Vollmond bewundern, mit Dango.', kind: 'wort' },
   kotatsu: { kana: 'こたつ', romaji: 'kotatsu', meaning: 'Niedriger Tisch mit Heizung und Decke – im Winter kriecht man darunter.', kind: 'wort' },
