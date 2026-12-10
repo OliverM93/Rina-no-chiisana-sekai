@@ -38,7 +38,7 @@ src/
     movement.ts    Bewegung mit Kollision (Fuß-Box), Um-Ecken-Gleiten
     events.ts      typisierter Event-Emitter
     rng.ts         reproduzierbarer Zufall
-    festivals.ts   welches Fest an welchem Datum (Ostern berechnet)
+    festivals.ts   welches Fest an welchem Datum (Ostern berechnet; Hanami, Tanabata, Tsukimi – Herbstvollmond über `moonAge`)
     progress.ts    Zähler (verkauft, gekauft, gebaut, gekocht), Meilenstein-Bedingungen, Wartezeit in Spielzeit
     music.ts       Musik-Themen (Tempo, Tonart, Akkordfolgen, Instrumente, 4/4 oder Walzer) + Lieder komponieren + Stimmungs-Dämpfer (`gateMood`)
     tipsy.ts       Schummrig werden (Bier & Wein): Schwips-Wert, Nachlassen, Wirkung auf Bild und Steuerung (rein, ohne DOM)
@@ -53,10 +53,14 @@ src/
                `HOUSE_ANNEX` = Kacheln, die Anbauten außen belegen),
                npcs/ (je Bewohner eine Datei)
                wardrobe.ts (Aufdruck-Kleidung, Bandnamen), recipes.ts (Rezepte), coffee.ts (Siebträgermaschinen & Getränke), flowers.ts (Blumenfarben & Mischregeln), posters.ts (Poster & Bildbände), tassen.ts (Sammeltassen), furnitureHeights.ts (Möbelhöhen für die Wand-Deko-Prüfung, gemessen mit scripts/measure-heights.cjs), festivals.ts, meetups.ts,
-               tv.ts, animals.ts, fossils.ts, winston.ts, winter.ts, art.ts, progress.ts (Meilensteine), seedstand.ts (Samenstand-Angebot), crops.ts (Gemüse & Kräuter fürs Beet), straeusse.ts (Sträuße, Vasen & Kränze)
+               tv.ts, animals.ts, fossils.ts, winston.ts, winter.ts, art.ts, progress.ts (Meilensteine), seedstand.ts (Samenstand-Angebot), crops.ts (Gemüse & Kräuter fürs Beet), straeusse.ts (Sträuße, Vasen & Kränze),
+               japanisch.ts (Japan-Faktor: Wörter & Manga-Lautmalerei mit Kana/Umschrift/Bedeutung, „Was heißt …?“-Fragen der Bewohner),
+               manga.ts (Gesichtsausdrücke `Mood`, Manga-Zeichen, Reaktionen auf Geschenke/Spiele/Herzen, Folgen-Karten der Einzüge),
+               sternbilder.ts (Sternbilder je Jahreszeit, Sommerdreieck zu Tanabata, Vollmond zu Tsukimi: `skyOn`)
   style/       palette.ts – EINZIGE Quelle für Farben (auch CSS-Variablen der UI)
   gfx/         2D-Zeichnungen für Texturen & Symbole: terrain.ts (Gelände-Textur), items.ts (Symbole), prints.ts (Kleidungs-Aufdrucke),
-               canvas.ts (Hilfen)
+               canvas.ts (Hilfen), face.ts (Gesichter der Figuren inkl. Manga-Ausdrücke: ^^-Augen, Glitzeraugen, ><, Spiralen, Rotschimmer-Striche),
+               manga.ts (Manga-Zeichen 💢💧❗❓ und schräge Kana-Lautmalerei als Canvas, `KANA_FONT`), photoFrame.ts (Fotorahmen inkl. Purikura)
   game/        Sitzung & Spielregeln (ohne Darstellung)
     session.ts     laufende Sitzung: Spielstand, Uhr, Karte, Event-Bus Welt ↔ UI
     gameplay.ts    Spielregeln: Sammeln, Verkaufen, Plaudern, Schenken, Post
@@ -74,6 +78,8 @@ src/
     christin.ts    Christins Gießrunde & Ordnungstipp · winter.ts Adventskalender, Schneebälle, Punschstand
     digging.ts     Grabstellen (Thalia) · festivals.ts Fest-Sprüche & -Geschenke · gallery.ts Jens' Galerie
     dinner.ts      Sonntagsessen · meetups.ts Treffen der Bewohner · party.ts Thalias Party · tv.ts Fernsehabend
+    manga.ts       Japan-Faktor: Manga-Reaktion auslösen (`mangaCue`), Japanisch-Notizbuch (`learnWord`, Wörter aus Gesprächen/Briefen/Fernsehen: `learnFromLines`),
+                   „Was heißt …?“ (`japanQuestion`, höchstens eine Frage am Tag), Sprecher eines Dialogs fürs Porträt (`dialogSpeaker`)
     animals.ts     Hühner & Wachteln (Eier abholen)
     input.ts       eigene Tastatursteuerung (blockiert keine Textfelder)
   world3d/     Three.js-Schicht
@@ -86,14 +92,16 @@ src/
     Yard3D.ts      Linas Garten (Zäune verbinden sich, Lichter abends, Vorschau beim Gestalten)
     Winston.ts     Winston (folgt Linas Spur, sitzt, schläft, buddelt, Körbchen); Modell in models/dog.ts
     Interior3D.ts  Linas Zimmer (liegt bei Kachel 200/200 in derselben Szene, der Nebel versteckt das Dorf)
-    DigSpots3D.ts  Grabstellen · Festivals3D.ts Festschmuck · Footprints3D.ts Fußspuren im Schnee · tweens.ts kleine Animationen
+    DigSpots3D.ts  Grabstellen · Festivals3D.ts Festschmuck (auch Hanami-Blüte in den Baumkronen, Tanabata-Bambus, Tsukimi-Tischchen) · Footprints3D.ts Fußspuren im Schnee · tweens.ts kleine Animationen
+    Manga3D.ts     Manga-Zeichen, Kana-Schriftzüge und Blütenblätter über den Köpfen (Sprites ohne Tiefentest, Echtzeit-Tweens)
+    Portrait3D.ts  kleine Porträts für die Dialogbox: eigener Mini-Renderer, rendert die Figur mit Gesichtsausdruck als Bild (Cache)
     models/        chibi3d.ts (Figuren), nature.ts, buildings.ts, critters.ts (Werkzeuge, Insekten, Pflanzen),
                    furniture.ts (Möbel + 3D-Vorschaubilder);
                    materials.ts (Toon-Materialien)
   ui/          Preact-Overlay: App, TitleScreen, IntroScreen (Olis Gruß), CharacterEditor, Hud, DialogBox (mit Auswahl & Herzen),
                InventoryPanel (Tasche/Verkaufen/Schenken), MailPanel, Menu, store.ts,
                CatalogPanel (Möbelkatalog, Tastatur `catalogNav.ts`; Ordnung `data/catalog.ts`, Filter `game/catalog.ts`), CraftPanel (Werkbank/Küche/Apotheke), CollectionBook (Sammelbuch),
-               DecorBar (Einrichten), BankPanel, SeedStandPanel (Samenstand), MapPanel (Dorfkarte), GalleryPanel, TvPanel, NotebookPanel (Notizbuch, Logik `game/notebook.ts`), MiniGamePanel (Dackel-Snake, Logik `core/snake.ts`), ZusammenPanel (gemeinsame Unternehmungen: Memory, Puzzle, Takt, Pfeil-Duell, Quiz, Malen – Logik `core/unternehmungen.ts`, Regeln `game/unternehmungen.ts`, Inhalte `data/unternehmungen.ts`), Preview3D
+               DecorBar (Einrichten), BankPanel, SeedStandPanel (Samenstand), MapPanel (Dorfkarte), GalleryPanel, TvPanel, NotebookPanel (Notizbuch mit Reiter „日本語 Japanisch“, Logik `game/notebook.ts`), MangaOverlay (Manga-Panel bei neuem Herz, Folgen-Karte beim Einzug), MiniGamePanel (Dackel-Snake, Logik `core/snake.ts`), ZusammenPanel (gemeinsame Unternehmungen: Memory, Puzzle, Takt, Pfeil-Duell, Quiz, Malen – Logik `core/unternehmungen.ts`, Regeln `game/unternehmungen.ts`, Inhalte `data/unternehmungen.ts`), Preview3D
   dev/         Entwickler-Galerie (wird nicht ins Spiel gebaut)
 ```
 
@@ -162,6 +170,15 @@ src/
   still, macht sie ab und zu etwas Niedliches (`data/idle.ts`: Strecken, Gähnen, Summen, Wippen, Winston kraulen,
   im Winter Hände reiben, im Regen Tropfen fühlen – je nach Lage gewichtet, `game/idle.ts`), Posen in
   `Chibi3D.poseAct`, abgespielt über `Character.playAct`, ausgelöst in `World3D.updateIdle`.
+- **Manga-Bildsprache & Japanisch (Japan-Faktor):** Reaktionen laufen als Bus-Event `manga` (`MangaCue`: wer, Gesichtsausdruck,
+  Zeichen, Lautmalerei). `World3D.playManga` setzt den Ausdruck (`Character3D.showMood` → eigene Gesichtstextur je `Mood`,
+  erst bei Bedarf gezeichnet) und zeigt Zeichen & Kana über dem Kopf (`Manga3D`). `manga:panel` (neues Herz) und `manga:folge`
+  (Einzug = „Folge N“) zeigt `ui/MangaOverlay.tsx` als Deko-Ebene (`aria-hidden`). Dialoge tragen `speaker`/`mood`; das Porträt
+  holt die UI über `session.portrait(who, mood)` (gesetzt von World3D, gerendert von `Portrait3D`). **Japanisch-Notizbuch:**
+  Gelernte Wörter stehen als `world.dates['jp:<id>']` im Spielstand (kein neues Format). Die Session hört auf `dialog:open`
+  und schreibt Wörter aus jedem Gespräch mit (`learnFromLines`, Umschrift + `also`-Schreibweisen, nicht mitten in Wörtern);
+  ebenso Briefe beim Lesen und Fernsehfolgen. Der Hinweis dazu ist ein **`soft`-Toast** (`ui/store.ts`): Er verdrängt keinen
+  anderen Hinweis, sondern wartet, bis der gerade gezeigte weg ist.
 - **Spielstand:** `SAVE_VERSION` + `MIGRATIONS` in `core/save.ts`. Nach jeder Migration wird normalisiert
   (fehlende Felder → Standardwerte). Vor jedem Speichern bleibt der alte Stand als Backup erhalten. Beim Speichern wird
   `lastPlayedAt` auch im laufenden Spiel gesetzt (ein Export trägt so die echte Zeit). **Laden aus Datei** fragt immer

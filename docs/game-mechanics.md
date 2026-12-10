@@ -373,10 +373,42 @@ Wetter und Feste laufen nach echter Zeit.
   `gfx/art.ts`), Regeln in `game/gallery.ts`, gestiftete Bilder in `SaveData.gallery`.
 - **Sonntagsessen:** `game/dinner.ts` – Gäste gehen per `{ kind: 'zuhause', at: 'bistro-jens' }` zu Jens
   ins Haus; Lina klopft an seine Tür (`visitBistro`).
-- **Feste:** `core/festivals.ts` (welches Fest an welchem Datum, Ostern berechnet), Inhalte in
+- **Feste:** `core/festivals.ts` (welches Fest an welchem Datum, Ostern berechnet, Tsukimi über das Mondalter), Inhalte in
   `data/festivals.ts` (Geschenke & Sprüche je Bewohner), Regeln in `game/festivals.ts` (`festTalk` beim ersten
   Gespräch, Geschenk 1× pro Fest & Jahr über `world.dates`), Schmuck in `world3d/Festivals3D.ts`. Die Begrüßungs-Meldung
   (`festivalToast`) spricht an Weihnachten nur von Oma, solange sonst noch niemand eingezogen ist (Start an Heiligabend).
+- **Japan-Faktor „Linas Welt durch Linas Brille“ (Dez. 2026):** Lina liebt Anime & Manga und hat Japanisch gelernt – das
+  färbt ihre kleine Welt, ohne dass das Dorf „japanisch“ wird. Leitplanken: keine Klischees (keine Ninja/Samurai/Geisha,
+  keine Gong-Musik, keine falschen Akzente), korrektes, sparsames Japanisch mit deutscher Bedeutung, die Bewohner bleiben in
+  ihrer Stimme (Japanisch kommt immer **über Lina**, nur einzelne Wörter, nie ganze Sätze), nichts Religiöses, keine echten
+  Anime-Titel, Effekte nur bei Höhepunkten, alles optional.
+  - **Manga-Bildsprache** (`data/manga.ts`, `game/manga.ts`, `world3d/Manga3D.ts`): neun Gesichtsausdrücke (Freude ^^,
+    Glitzeraugen, Rotwerden mit Strichen, verlegen ><, Schweißtropfen, Schmollen, Staunen, beschwipst, Spiralaugen), Zeichen
+    über dem Kopf (💢-Ader, 💧, ❗ bei der ersten Begegnung am Tag, ❓, Herz, Funkeln, Gedankenwolke, Kirschblütenblätter)
+    und Lautmalerei in Kana (ドキドキ, キラキラ, ぷんぷん …). Ausgelöst bei Geschenken (je nach Reaktion), neuen Herzen (Oli
+    wird rot, Blüten schweben), Küsschen (チュッ), Sumo-Spiel mit Lars, Streicheln (ニャー, ワン), Schwips (ヒック).
+  - **Dialog-Porträts & Ausrufe:** Neben dem Dialog ein kleines 3D-Porträt der sprechenden Figur mit passendem Ausdruck;
+    Zeilen mit „!!“ oder GROSSBUCHSTABEN wackeln kurz.
+  - **Manga-Panel & Folgen:** Ein neues Herz zeigt kurz ein Manga-Panel (Porträt, Rasterton, Speedlines, Kana); jeder
+    Einzug ist eine „Folge“ mit Titelkarte (Folge 1 „Ein neues Zuhause“ … Folge 7 „Eine Insel hinterm Horizont“).
+  - **Japanisch-Notizbuch** (Notizbuch, Reiter „日本語 Japanisch“): Wörter und Laute, die im Spiel vorkamen, mit Kana,
+    Umschrift und Bedeutung – ohne Zähler, ohne Lücken. Wörter fallen in Gesprächen, Briefen, im Fernsehen, beim
+    Purikura-Foto; ein sanfter Hinweis oben („📓 Neu im Japanisch-Notizbuch“) wartet, bis andere Meldungen weg sind.
+  - **„Was heißt …?“** (`JAPAN_QUESTIONS` in `data/japanisch.ts`): Beim Plaudern fragt manchmal jemand nach einem Wort
+    (höchstens eine Frage am Tag im ganzen Dorf, jede nur einmal). „📓 Erklären“ → die Person reagiert in ihrer Stimme
+    (Oma: *mottainai* „Na endlich sagt das mal einer!“, Oli: *daisuki* – wird rot); „Ein andermal“ → die Frage kommt an
+    einem anderen Tag wieder. Kein Quiz, keine falschen Antworten.
+  - **Japanisch kochen:** Okonomiyaki (Kohl-Idee – wie Krautsalat und Kohleintopf, ein Fund kann jetzt mehrere Rezepte
+    freischalten; auch aus dem Anime-Kanal), Tamagoyaki (Start-Rezept), Barsch-Karaage (AirFryer).
+  - **Jahreszeiten-Momente** (Fest-System, kommen jedes Jahr wieder, nichts Exklusives): **Hanami** (8.–14. April: die
+    Laubbäume blühen rosa, Jens schenkt Dango, das Picknick mit Oli ist eins unter Blüten), **Tanabata** (7. Juli: Bambus mit
+    Wunschzetteln auf dem Dorfplatz, alle erzählen, was auf ihrem Tanzaku steht; Sterne gucken zeigt das Sommerdreieck mit
+    Orihime & Hikoboshi), **Tsukimi** (Herbstvollmond zwischen 8. September und 7. Oktober, berechnet: Tischchen mit Dango &
+    Gräsern, Oli schenkt Dango, Sterne gucken zeigt den Vollmond mit dem Mondhasen), **Kotatsu-Abend** (Winter, abends, zu
+    Hause, wenn eine Kotatsu im Haus steht: Oli unter der Kotatsu – „poka poka“, Mikan).
+  - **Kleinigkeiten:** Anime-Kanal im Fernsehen (ausgedachte Serien: Wohlfühl-Anime, düstere Fantasy, leiser Horror,
+    Bento-Kochserie), Purikura-Fotorahmen (Glitzer, Stempel かわいい / ずっといっしょ♡), Abendlied „Stadtlichter“
+    (E-Piano, Septakkorde, City-Pop-Gefühl ohne Fernost-Klischee) in der Abend-Familie.
 - **Christin:** gießt abends (ab 18:30, nach dem Angeln mit Olaf; sonntags nach dem Essen bei Jens – Tagesablauf „Gießt Linas Garten“) einmal alles in Linas Beeten, was
   noch durstig ist – nicht bei Regen (`game/christin.ts`, `world.dates.christinGiesst`, Dialog-Tag `beet-gegossen`).
   Im Gespräch „💡 Ordnungstipp?“: jeden Tag ein echter kleiner Spieltipp in ihrer Art (`CHRISTIN_TIPS`) – bewusst

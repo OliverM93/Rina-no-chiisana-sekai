@@ -161,6 +161,15 @@ Kräutertöpfchen …), **Retro-Oma-Chic** (Ohrensessel, Nierentisch, Fransenlam
 **Modern** (Loungesofa, Marmortisch, Bogenlampe, Terrazzo, Betonboden …) und **Mid-Century & Bauhaus**
 (Leder-Loungesessel, Freischwinger, Teak-Sideboard, Formen-Teppich, Sonnenspiegel, Schachbrett-Fliesen …).
 
+**Japan-Faktor („Rina no Chiisana Sekai“):** In Gesprächen zeigen die Bewohner Manga-Mimik – rote Wangen,
+Glitzeraugen, Schweißtropfen, Schmollmund – dazu kleine Symbole und Lautmalerei in Kana (ドキッ, キラキラ),
+ein kleines Porträt im Dialog und beim neuen Herz ein Manga-Panel mit Speedlines. Jeder Einzug beginnt mit
+einer **Folgen-Karte** wie im Anime („Folge 3 · 第3話“). Lina bringt Japanisch mit ins Dorf: Neue Wörter landen im **Notizbuch**
+(Reiter „日本語“), und ab und zu fragt ein Bewohner „Was heißt eigentlich …?“. Dazu japanische Rezepte
+(Okonomiyaki, Tamagoyaki, Karaage, Dango), **Hanami** im April (rosa Blüten an den Bäumen), **Tanabata** am 7.7.
+(Wunschbambus mit Zettelchen), **Tsukimi** zum Herbstvollmond, abends unterm Kotatsu mit Oli, der
+**Anime-Kanal** im Fernseher, ein **Purikura**-Fotorahmen und eine Abendmelodie „Stadtlichter“.
+
 Im Menü: Aussehen ändern, Lautstärke, speichern, **Spielstand exportieren/laden** (als Datei – praktisch zum Sichern
 oder für ein anderes Gerät), Vollbild, Hilfe.
 
