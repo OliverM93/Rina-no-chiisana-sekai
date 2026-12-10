@@ -488,7 +488,7 @@ export class World3D {
     this.collectibles.update(dt);
     this.view.terrain.update(now / 1000);
     this.updateLeaves(dt);
-    this.weather.update(dt, this.camTarget);
+    this.weather.update(dt, this.camTarget, this.camera.position);
     this.particles.update(dt, this.camera, this.camTarget, this.fireflyLevel());
     this.footprints.update(dt, !this.session.inside);
     this.updateBreath();
@@ -1079,14 +1079,42 @@ export class World3D {
   // -------------------------------------------------------------------------
 
   /** Bäume & Häuser zwischen Kamera und Lina werden durchsichtig. */
+  /** Umriss eines Verdeckers auf dem Bildschirm (Häuser & Bäume stehen still → einmal messen, je Modell) */
+  private occBoxes = new WeakMap<THREE.Object3D, THREE.Box3>();
+  private occP = new THREE.Vector3();
+
+  /** Liegt der Bildschirmpunkt (NDC) im projizierten Umriss des Modells? */
+  private coversOnScreen(node: THREE.Object3D, sx: number, sy: number, margin: number): boolean {
+    let box = this.occBoxes.get(node);
+    if (!box) {
+      node.updateWorldMatrix(true, true);
+      box = new THREE.Box3().setFromObject(node);
+      this.occBoxes.set(node, box);
+    }
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (let i = 0; i < 8; i++) {
+      this.occP.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(this.camera);
+      x0 = Math.min(x0, this.occP.x);
+      x1 = Math.max(x1, this.occP.x);
+      y0 = Math.min(y0, this.occP.y);
+      y1 = Math.max(y1, this.occP.y);
+    }
+    return sx > x0 - margin && sx < x1 + margin && sy > y0 - margin && sy < y1 + margin;
+  }
+
   private updateOccluders(player: Character) {
     const px = player.x * UNIT;
     const pz = player.y * UNIT;
+    // Lina auf dem Bildschirm (Bauchhöhe): Was davor steht und sie im Bild verdeckt, wird durchsichtig –
+    // auch ein hohes Dach, das ein paar Kacheln weiter vorn steht
+    this.occP.set(px, 0.45, pz).project(this.camera);
+    const sx = this.occP.x;
+    const sy = this.occP.y;
     for (const o of this.view.occluders) {
       const dz = o.z - pz;
-      const inFront = dz > 0.2 && dz < (o.id.startsWith('haus') ? 3.2 : 1.9);
-      const near = Math.abs(o.x - px) < o.w / 2 + 0.3;
-      const target = inFront && near ? 0.35 : 1;
+      const house = o.w > 1.7; // Bäume sind schmal (1,4–1,6), Häuser breit
+      const inFront = dz > 0.2 && dz < (house ? 7 : 2.6) && o.node.visible;
+      const target = inFront && this.coversOnScreen(o.node, sx, sy, 0.04) ? 0.35 : 1;
       const current = this.faded.get(o.id) ?? 1;
       if (Math.abs(current - target) < 0.01) continue;
       const next = current + (target - current) * 0.2;
@@ -5236,15 +5264,19 @@ export class World3D {
       if (now < at) return;
       this.breathAt.set(key, now + 2.6 + Math.random() * 1.8);
       const [fx, fy] = DIRS[facing];
-      const px = x * UNIT + fx * 0.22;
-      const pz = y * UNIT + fy * 0.22 + 0.06;
+      // Schaut die Figur zur Kamera, steigt der Hauch neben der Wange auf – direkt vor dem Gesicht sähe er aus wie ein Fleck
+      const side = facing === 'down' ? (Math.random() < 0.5 ? -0.13 : 0.13) : 0;
+      const px = x * UNIT + fx * 0.24 + side;
+      const pz = y * UNIT + fy * 0.24 + 0.06;
       const ground = Math.max(0, this.view.terrain.heightAt(px, pz));
       this.particles.burst('atem', new THREE.Vector3(px, ground + height, pz), new THREE.Vector3(fx * 0.3, 0, fy * 0.3));
     };
-    if (player.visible) puff('lina', player.x, player.y, player.facing, player.sitting ? 0.62 : 0.82);
+    // Mundhöhe der Chibi-Figur (Kopfmitte ≈ 0,26 + 0,46 · Größe, Mund etwas darunter); im Sitzen 0,2 tiefer
+    const mouth = (height: number, sitting: boolean) => 0.15 + 0.45 * height - (sitting ? 0.2 : 0);
+    if (player.visible) puff('lina', player.x, player.y, player.facing, mouth(this.session.data?.player.appearance.height ?? 1, player.sitting));
     for (const npc of this.npcs.values()) {
       if (!npc.char.visible || Math.hypot(npc.x - player.x, npc.y - player.y) > TILE * 9) continue;
-      puff(npc.def.id, npc.x, npc.y, npc.char.facing, npc.char.sitting ? 0.62 : 0.82 * npc.def.appearance.height);
+      puff(npc.def.id, npc.x, npc.y, npc.char.facing, mouth(npc.def.appearance.height, npc.char.sitting));
     }
   }
 
