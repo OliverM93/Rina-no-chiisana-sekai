@@ -1,6 +1,7 @@
 /**
- * Linas Fernseher: sechs Sender mit ausgedachten Sendungen im Stil ihrer
+ * Linas Fernseher: sieben Sender mit ausgedachten Sendungen im Stil ihrer
  * Lieblingsformate (keine echten Sendungsnamen, keine echten Fälle oder Personen).
+ * Der Anime-Kanal zeigt ausgedachte Serien (Wohlfühl-Anime, düstere Fantasy, leiser Horror, Kochen) – keine echten Titel.
  * Jeden Tag läuft pro Sender eine andere Folge (reproduzierbar). Ist Oli zu Hause,
  * schaut er mit.
  *
@@ -125,6 +126,66 @@ export const TV_CHANNELS: readonly TvChannel[] = [
       { title: 'Blumige Salatschüssel', recipe: 'blumensalat', lines: ['Essbare Blüten auf einem Salat: Sonnenblumenblätter, Vergissmeinnicht. Gedreht in einer Gemeinschaftsküche, wo dreimal die Woche umsonst gekocht wird.', 'Die Schlange draußen ist länger als im letzten Jahr, sagt der Koch. Viele davon arbeiten Vollzeit.', '„Wir essen mit den Augen zuerst“, sagt er. „Manche hier zum ersten Mal seit Tagen überhaupt.“ Dann klatscht die ganze Schlange. Du schreibst mit. 📝'] },
     ],
     oli: ['Oli: „Lini, das kochen wir am Wochenende. Und wir laden Oma ein.“', 'Oli schaut eine Weile still auf den Bildschirm. „Ich geb nächste Woche was bei der Tafel ab.“', 'Oli: „Der Pfannkuchen sah echt gut aus. Der Rest … puh.“'],
+  },
+  {
+    id: 'anime',
+    name: 'Anime-Kanal',
+    show: 'Anime am Abend',
+    colors: ['#2a2350', '#c96a8e'],
+    icon: '🌸',
+    episodes: [
+      {
+        title: 'Teestube am Hang – Regen auf dem Blechdach',
+        lines: [
+          'Eine junge Frau hat die Teestube ihrer Großmutter in einem Bergdorf übernommen. Heute regnet es, und niemand kommt.',
+          'Sie hört dem Regen auf dem Blechdach zu, faltet Servietten und probiert ein neues Rezept für Dango. Das erste Blech misslingt. Das zweite auch.',
+          'Am Abend klopft der alte Postbote, völlig durchnässt. Sie gibt ihm Tee und das dritte Blech. Er sagt nur: „Natsukashii.“ Dann regnet es weiter.',
+        ],
+        lina: ['Lina seufzt ganz tief. „In dieser Serie passiert nichts. Und genau deshalb ist sie perfekt.“'],
+      },
+      {
+        title: 'Die Aschenritterin – Die Stadt ohne Namen',
+        lines: [
+          'Eine Ritterin ohne Namen sucht in einem Land, in dem es nie ganz hell wird, die Stadt, aus der sie stammt.',
+          'Am Stadttor erkennt sie niemand. Nur ein Hund folgt ihr – mit einem Ohr, das immer umklappt.',
+          'Sie teilt ihr letztes Brot mit ihm. Im Abspann regnet es Asche. Die Musik ist so traurig, dass man sie zweimal hören muss.',
+        ],
+        oli: ['Oli, ganz leise: „Das ist fast so düster wie „Berserk“, Lini. Fast. Aber der Hund muss überleben. Er MUSS.“'],
+      },
+      {
+        title: 'Kleine Bento-Heldin – Tamagoyaki für Papa',
+        lines: [
+          'Eine Grundschülerin packt jeden Morgen ein Bento für ihren Vater, der zu viel arbeitet.',
+          'Heute: Tamagoyaki, Lage für Lage gerollt. Die erste Lage reißt. Sie flüstert „Ganbatte!“ – und rollt weiter.',
+          'Mittags im Büro öffnet der Vater die Box. Auf dem Zettel steht: „Itadakimasu, Papa!“ Er muss kurz raus. Zum Weinen.',
+        ],
+        lina: ['Lina: „Ich mach morgen auch Bento. Für alle. Ich weine jetzt schon.“'],
+      },
+      {
+        title: 'Kleine Bento-Heldin – Okonomiyaki-Sonntag',
+        recipe: 'okonomiyaki',
+        lines: [
+          'Sonntag! Vater und Tochter machen Okonomiyaki: Kohl schneiden, zwei Eier, eine Karotte, alles in die Pfanne.',
+          '„Okonomi“ heißt „wie man es mag“, erklärt die Tochter. Der Vater mag es leicht verbrannt. Sie lässt ihn.',
+          'Am Ende malen sie mit Soße ein Herz darauf. Es sieht aus wie eine Kartoffel. Beide finden es perfekt.',
+        ],
+        lina: ['Lina schreibt das Rezept mit. „Kohl! Natürlich Kohl. Ich wusste, dass dieser Anime mich versteht.“'],
+      },
+      {
+        title: 'Die Stimme im Funkturm',
+        lines: [
+          'Eine Schülerin hört nachts im alten Radio ihres Großvaters eine Stimme, die die Uhrzeit ansagt. Immer drei Minuten zu früh.',
+          'Sie stellt ihren Wecker danach. Am Morgen fällt in ihrer Straße genau zu dieser Zeit der Strom aus.',
+          'In der letzten Szene sagt die Stimme nicht die Uhrzeit an. Sie sagt ihren Namen. Abspann. Kein Ton.',
+        ],
+        oli: ['Oli hat das Kissen schon vor dem Gesicht: „Warum ist japanischer Horror immer so … LEISE? Das ist viel schlimmer!“'],
+      },
+    ],
+    oli: [
+      'Oli: „Noch eine Folge? … Okay. Noch eine. Dann wirklich Schluss.“',
+      'Oli liest die Untertitel halblaut mit. Bei den traurigen Stellen wird er immer leiser.',
+      'Oli: „Lini, du hast bei der Szene mitgesprochen. Auf Japanisch. Das war das Coolste, was ich heute gesehen hab.“',
+    ],
   },
 ];
 

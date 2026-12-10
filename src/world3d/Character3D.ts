@@ -12,6 +12,7 @@ import { facingFromVector, type FootBox, moveWithCollision, type SolidFn } from 
 import type { Facing } from '../core/save';
 import { actClosesEyes, Chibi3D } from './models/chibi3d';
 import type { IdleAct } from '../data/idle';
+import { MOOD_SECONDS, type Mood } from '../data/manga';
 
 const FOOT: FootBox = { hw: 13, hh: 7 };
 const STEP_LENGTH = 24;
@@ -49,6 +50,10 @@ export class Character {
   squat: number | undefined = undefined;
   /** Für Kompatibilität (Tiefe wird in 3D automatisch richtig) */
   depthBias = 0;
+  /** Dauerhafter Gesichtsausdruck (z. B. beschwipst) – `showMood` überdeckt ihn kurz */
+  baseMood: Mood | null = null;
+  private mood: Mood | null = null;
+  private moodLeft = 0;
 
   private angle = 0;
   private targetAngle = 0;
@@ -85,6 +90,12 @@ export class Character {
 
   get root(): THREE.Group {
     return this.chibi.root;
+  }
+
+  /** Manga-Gesichtsausdruck für ein paar Sekunden (siehe `data/manga.ts`) */
+  showMood(mood: Mood, seconds = MOOD_SECONDS) {
+    this.mood = mood;
+    this.moodLeft = seconds;
   }
 
   setAppearance(appearance: Appearance) {
@@ -291,6 +302,7 @@ export class Character {
     if (this.cheerLeft > 0) this.cheerLeft = Math.max(0, this.cheerLeft - dt);
     if (this.waveLeft > 0) this.waveLeft = Math.max(0, this.waveLeft - dt);
     if (this.kissLeft > 0) this.kissLeft = Math.max(0, this.kissLeft - dt);
+    if (this.moodLeft > 0) this.moodLeft = Math.max(0, this.moodLeft - dt);
     this.idleTime = this.moving || this.sitting ? 0 : this.idleTime + dt;
     if (this.act) {
       this.act.left -= dt;
@@ -318,7 +330,9 @@ export class Character {
       this.idleTime = 0;
     }
     const actK = this.act ? { id: this.act.id, k: 1 - this.act.left / this.act.dur } : undefined;
-    this.chibi.pose({ step: this.stepPhase, moving: this.moving, running: this.running, sitting: this.sitting, blink: this.blinkLeft > 0 || (this.kissLeft > 0.25 && this.kissLeft < KISS - 0.25) || (!!actK && actClosesEyes(actK.id, actK.k)), t: this.time, armForward: this.armForward, work: this.sitting ? this.work : undefined, cheer: this.cheerLeft > 0 ? 1 - this.cheerLeft / CHEER : undefined, wave: this.waveLeft > 0 ? 1 - this.waveLeft / WAVE : undefined, idle: this.idleTime, kiss: this.kissLeft > 0 ? 1 - this.kissLeft / KISS : undefined, tiptoe: this.kissTiptoe, act: actK, squat: this.squat });
+    // beim Küsschen sind die Augen zu – dann kein Ausdruck
+    const mood = this.kissLeft > 0 ? undefined : ((this.moodLeft > 0 ? this.mood : this.baseMood) ?? undefined);
+    this.chibi.pose({ step: this.stepPhase, moving: this.moving, running: this.running, sitting: this.sitting, blink: this.blinkLeft > 0 || (this.kissLeft > 0.25 && this.kissLeft < KISS - 0.25) || (!!actK && actClosesEyes(actK.id, actK.k)), t: this.time, armForward: this.armForward, work: this.sitting ? this.work : undefined, cheer: this.cheerLeft > 0 ? 1 - this.cheerLeft / CHEER : undefined, wave: this.waveLeft > 0 ? 1 - this.waveLeft / WAVE : undefined, idle: this.idleTime, kiss: this.kissLeft > 0 ? 1 - this.kissLeft / KISS : undefined, tiptoe: this.kissTiptoe, act: actK, squat: this.squat, mood });
   }
 
   destroy() {

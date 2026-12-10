@@ -417,3 +417,26 @@ Jahreszeiten-Loop (Wochen) · 3 keine neue Mechanik, nur Wiedererkennen der Figu
 Bewohner wirken lebendiger · 5 keine Wirkung auf Progression oder Sternchen · 6 Risiko: Figuren schwerer erkennbar → Frisur, Bart,
 Brille und Gesicht bleiben sichtbar, die Mützen sind je Person verschieden · 7 Säulen „Persönlichkeit“ & „Gemütlichkeit“ ✅ · 8 einfacher
 wäre nur ein Schal für alle – zu wenig „passend zum Stil“; ein fester Look pro Person ist die einfachste Lösung, die den Wunsch erfüllt.
+
+### D54 · Japan-Faktor: „Linas Welt durch Linas Brille“ (Dez. 2026)
+
+**Anlass:** Wunsch: den japanischen Faktor angemessen stärker einbinden – Anime/Manga-Stilmittel in sozialen Interaktionen,
+damit das Spiel seinem Namen („Rina no Chiisana Sekai“) gerecht wird.
+**Entscheidung:** ✅ Vier Pakete, alle umgesetzt (Rückfragen beantwortet: alle vier Pakete, Lautmalerei in **Kana**,
+Japanisch in Dialogen **über Lina**):
+**A Manga-Bildsprache** – Gesichtsausdrücke, Zeichen und Kana-Lautmalerei bei Höhepunkten (Geschenk, Herz, Küsschen, Spiele),
+Dialog-Porträts, Manga-Panel beim neuen Herz, Einzüge als „Folgen“. **B Japanisch über Lina** – Notizbuch füllt sich von selbst,
+Bewohner fragen „Was heißt …?“ und reagieren in ihrer Stimme, japanische Rezepte. **C Jahreszeiten-Momente** – Hanami,
+Tanabata, Tsukimi, Kotatsu-Abend über das bestehende Fest-System. **D Kleinigkeiten** – Anime-Kanal, Purikura-Rahmen,
+Abendlied „Stadtlichter“.
+**Bewusst nicht:** Klischees (Ninja, Samurai, Geisha, Gong-Musik, Pentatonik als „Fernost“-Abkürzung, falsche Akzente);
+ganze japanische Sätze in Bewohner-Mund; Religiöses (Schreine, Omikuji); echte Anime-Titel oder -Figuren; Vokabel-Quiz
+mit falschen Antworten; Zähler/Prozente im Notizbuch; exklusive Fest-Belohnungen (alles kommt jedes Jahr wieder).
+**Designprüfung:** 1 „Das ist *meine* Welt“ – Lina erkennt ihre Liebe zu Anime & Japanisch wieder, Momente fühlen sich wie
+Manga-Panels an · 2 läuft im Moment-zu-Moment-Loop (Reaktionen) und im Jahres-Loop (Feste); nichts muss getan werden · 3 Säulen
+„Persönlichkeit“ (Bewohner bleiben sie selbst, reagieren auf Linas Welt) und „Gemütlichkeit“ ✅ · 4 soziale Interaktionen werden
+ausdrucksstärker, das Notizbuch erzählt nebenbei, was Lina erlebt hat · 5 Ökonomie fast unberührt: drei Rezepte und Dango im
+üblichen Preisrahmen, keine neuen Währungen · 6 Risiken: zu viel Effekt (→ nur bei Höhepunkten, kurz), Klischee (→ Leitplanken,
+Texte mit deutscher Bedeutung), Meldungsflut (→ Notizbuch-Hinweis wartet, statt andere zu verdrängen) · 7 kein FOMO: Feste kommen
+jedes Jahr wieder, Fragen kommen nach „Ein andermal“ wieder · 8 einfacher wäre nur Kana-Sprechblasen – die eigentliche Wirkung
+(„Linas Brille“) entsteht aber erst durch Reaktionen der Bewohner und den Jahreslauf.

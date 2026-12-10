@@ -859,6 +859,53 @@ DRAW.bento = (ctx) => {
   for (const x of [20, 22, 24]) ellipse(ctx, x, 13.5, 0.9, 2, '#fbb06a');
 };
 
+// Japanisch kochen: Okonomiyaki (mit Soßen-Gitter), Tamagoyaki (gerollte Scheiben), Barsch-Karaage
+DRAW.okonomiyaki = (ctx) => {
+  ellipse(ctx, 16, 22, 13, 5, '#ffffff', '#c9c4cf', 1.2);
+  ellipse(ctx, 16, 18.5, 11.5, 6, '#d9a25a', darken('#d9a25a', 0.3), 1.2);
+  ellipse(ctx, 16, 17.5, 10, 4.8, '#8a4a2a');
+  ctx.strokeStyle = '#fff6d8';
+  ctx.lineWidth = 0.9;
+  for (const x of [10, 14, 18, 22]) {
+    ctx.beginPath();
+    ctx.moveTo(x - 2, 14);
+    ctx.lineTo(x + 2, 21);
+    ctx.stroke();
+  }
+  for (const [x, y] of [[12, 16], [19, 18], [15, 19.5]] as const) ellipse(ctx, x, y, 1.2, 0.7, '#7cbf5a');
+};
+DRAW.tamagoyaki = (ctx) => {
+  ellipse(ctx, 16, 22, 13, 5, '#ffffff', '#c9c4cf', 1.2);
+  for (const x of [9, 16, 23]) {
+    roundRect(ctx, x - 3.5, 12, 7, 10, 2, '#f7d35a', darken('#f7d35a', 0.3), 1);
+    ctx.strokeStyle = darken('#f7d35a', 0.18);
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.arc(x, 17, 2.2, 0, Math.PI * 1.6);
+    ctx.stroke();
+  }
+};
+// Dango (Hanami & Tsukimi): drei Klößchen am Spieß – rosa, weiß, grün
+DRAW.dango = (ctx) => {
+  ctx.strokeStyle = '#b98a52';
+  ctx.lineWidth = 1.6;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(7, 27);
+  ctx.lineTo(25, 5);
+  ctx.stroke();
+  for (const [x, y, c] of [[20.5, 10.5, '#8fc97a'], [16, 16, '#fbf6ee'], [11.5, 21.5, '#f6a9c0']] as const) {
+    ellipse(ctx, x, y, 4.6, 4.4, c, darken(c, 0.28), 1.1);
+    ellipse(ctx, x - 1.4, y - 1.6, 1.4, 0.9, 'rgba(255,255,255,0.7)');
+  }
+};
+DRAW['barsch-karaage'] = (ctx) => {
+  ellipse(ctx, 16, 22, 13, 5, '#ffffff', '#c9c4cf', 1.2);
+  for (const [x, y] of [[11, 17], [17, 15.5], [21, 18.5], [14, 20], [19.5, 20.8]] as const) ellipse(ctx, x, y, 3.6, 2.8, '#d99a4a', darken('#d99a4a', 0.32), 1);
+  for (const [x, y] of [[10, 16.2], [16.4, 14.6], [20.4, 17.6]] as const) ellipse(ctx, x, y, 1.2, 0.7, '#f2c27a');
+  ellipse(ctx, 25, 15, 2.6, 1.6, '#f7e36a', darken('#f7e36a', 0.3), 0.8);
+};
+
 // Gerichte aus der Kochshow: Fischsuppe, Apfelpfannkuchen, Blumensalat
 DRAW.fischsuppe = (ctx) => {
   ellipse(ctx, 16, 17, 12, 6.5, '#e9a24a', darken('#e9a24a', 0.3), 1.2);

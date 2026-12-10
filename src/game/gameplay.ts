@@ -45,6 +45,8 @@ import { EXTRA_CHANCE, GESCHENK_SPRUECHE } from '../data/geschenkSprueche';
 import { bouquetBonus, straussLustLines } from './straussLust';
 import { thaliaMapLines } from './verstecke';
 import { welcomeBackLines } from './willkommen';
+import { GIFT_CUES, heartUpCue, panelCaption } from '../data/manga';
+import { learnFromLines, mangaCue } from './manga';
 
 // ---------------------------------------------------------------------------
 // Tasche & Sternchen
@@ -185,6 +187,8 @@ function dialogueContext(session: Session, npcId: string, firstToday: boolean): 
   if (session.data?.flags.jensEingezogen) tags.push('jens-da');
   if (session.data?.flags.larsEingezogen) tags.push('lars-da');
   if (session.data?.flags.thaliaEingezogen) tags.push('thalia-da');
+  // Lina ist bei sich zu Hause (nicht draußen, nicht zu Besuch)
+  if (session.inside && !session.visiting) tags.push('zuhause');
   if (isPartyTime(session)) tags.push('party');
   if (isBirthdayEvening(session)) tags.push('geburtstagsrunde');
   for (const f of festivalsOn(now, session.data?.player.birthday)) tags.push(`fest-${f}`);
@@ -206,7 +210,9 @@ function dialogueContext(session: Session, npcId: string, firstToday: boolean): 
     firstToday,
     tags,
     day: formatIsoDay(now),
-    turn: st.talksToday,
+    // Reihum ab der ersten Zeile: Die Begrüßung ist das erste Gespräch des Tages (talksToday = 1), danach zählt das
+    // Plaudern von 2 an. So kommt die bevorzugte Zeile (Regen, Party, Kotatsu …) jeweils zuerst dran.
+    turn: firstToday ? 0 : Math.max(0, st.talksToday - 2),
   };
 }
 
@@ -223,6 +229,10 @@ export function pickByDay<T>(session: Session, key: string, list: readonly T[]):
 function handleHeartUp(session: Session, npc: NpcDef, st: NpcState, out: string[]) {
   session.bus.emit('sfx', 'herz');
   session.bus.emit('fx', { kind: 'herzen', npc: npc.id });
+  // wie im Anime: Herzklopfen bzw. ein warmes Gefühl – mit kurzem Manga-Panel
+  const cue = heartUpCue(npc.id);
+  mangaCue(session, { who: npc.id, ...cue });
+  if (cue.mood && cue.laut) session.bus.emit('manga:panel', { who: npc.id, mood: cue.mood, laut: cue.laut, caption: panelCaption(npc.name, heartsFor(st.points)) });
   out.push(...pickByDay(session, `${npc.id}:herz:${st.points}`, npc.dialogue.heartUp));
   const due = claimHeartRewards(st, Object.keys(npc.heartLetters).map(Number));
   for (const h of due) sendLetter(session, npc, npc.heartLetters[h], `${npc.id}-${npc.heartLetters[h].id}`);
@@ -272,6 +282,8 @@ export function talkToNpc(session: Session, npcId: string): TalkOutcome {
   const st = npcState(session, npcId);
   const result = talk(st, session.today());
   const ctx = dialogueContext(session, npcId, result.firstToday);
+  // erste Begegnung am Tag: „!“ wie im Manga – die Person freut sich, Lina zu sehen
+  if (result.firstToday) mangaCue(session, { who: npcId, mark: 'ausruf', mood: 'freude', seconds: 1.8 });
   const lines: string[] = [...tipsyComment(session, npcId)];
   // Oli zu Hause: Hat Lina ein neues Herz erreicht, beginnt die nächste „Zeit zu zweit“-Szene von selbst (eine je Gespräch, ohne Menüpunkt)
   if (npcId === 'oli' && session.inside && !session.visiting) {
@@ -357,6 +369,7 @@ export function giftToNpc(session: Session, npcId: string, itemId: string): Gift
   // Werkzeuge & Erinnerungsstücke behält Lina (sonst wären sie für immer weg)
   if (!npc || isKeepsake(itemId) || !takeItem(session, itemId, 1)) return null;
   const st = npcState(session, npcId);
+  const heartsBefore = heartsFor(st.points);
   const isBirthday = !!npc.birthday && isSameDayMonth(session.clock(), npc.birthday);
   // Linas Geburtstagskuchen: am Geburtstag geliebt, sonst gemocht
   const prefs = itemId === BIRTHDAY_CAKE ? { loves: isBirthday ? [itemId] : [], likes: isBirthday ? [] : [itemId], dislikes: [] } : giftPreferences(npc.preferences, itemId);
@@ -389,6 +402,8 @@ export function giftToNpc(session: Session, npcId: string, itemId: string): Gift
   }
   if (r.heartUp) handleHeartUp(session, npc, st, lines);
   else if (!r.repeatToday && r.reaction === 'liebt') session.bus.emit('fx', { kind: 'herzen', npc: npcId });
+  // Manga-Ausdruck zum Geschenk (beim Herz-Aufstieg gibt es schon einen eigenen)
+  if (!r.repeatToday && heartsFor(st.points) === heartsBefore) mangaCue(session, { who: npcId, ...GIFT_CUES[r.reaction] });
   session.changed();
   session.save();
   return { lines: fill(session, lines), hearts: heartsFor(st.points), reaction: r.reaction };
@@ -489,6 +504,7 @@ export function markLetterRead(session: Session, letterId: string) {
   const letter = session.data?.mail.letters.find((l) => l.id === letterId);
   if (letter && !letter.read) {
     letter.read = true;
+    learnFromLines(session, [letter.body]);
     session.changed();
   }
 }

@@ -2,6 +2,7 @@
  * Entwickler-Galerie in 3D: Figuren und Modelle nebeneinander.
  * Aufruf: http://localhost:5173/gallery.html  (?ansicht=figuren|natur|gebaeude|kleidung, ?winkel=0..360, ?nur=oli,mo)
  */
+import { MOODS, type Mood } from '../data/manga';
 import * as THREE from 'three';
 import type { Season } from '../core/time';
 import { DEFAULT_LINA, winterDress, type Appearance } from '../core/appearance';
@@ -52,6 +53,9 @@ const allPeople: Array<[string, Appearance]> = [
   ['Mo', LOOKS.mo],
 ];
 const onlyNames = params.get('nur')?.toLowerCase().split(',');
+/** Manga-Ausdruck für alle Figuren (`&ausdruck=freude|glitzer|rot|…`), `alle` = je Figur ein anderer */
+const moodParam = params.get('ausdruck');
+const moodFor = (i: number): Mood | undefined => (moodParam === 'alle' ? MOODS[i % MOODS.length] : moodParam && (MOODS as readonly string[]).includes(moodParam) ? (moodParam as Mood) : undefined);
 const people = onlyNames ? allPeople.filter(([name]) => onlyNames.includes(name.toLowerCase())) : allPeople;
 const chibis: Chibi3D[] = [];
 const dogs: Array<{ dog: Dog3D; rest: 0 | 1 | 2; moving: boolean; digging?: boolean }> = [];
@@ -178,6 +182,6 @@ let t = 0;
 renderer.setAnimationLoop(() => {
   t += 1 / 60;
   dogs.forEach((d) => d.dog.pose({ step: t * 2.5, moving: d.moving, rest: d.rest, wag: d.rest === 2 ? 0 : 0.6, digging: !!d.digging, tilt: d.rest === 1 ? 0.6 : 0, eyesClosed: d.rest === 2, t }));
-  chibis.forEach((c, i) => c.pose({ step: t * 3, moving: i % 2 === 1, running: false, sitting: false, blink: Math.sin(t * 2 + i) > 0.97, t }));
+  chibis.forEach((c, i) => c.pose({ step: t * 3, moving: !moodParam && i % 2 === 1, running: false, sitting: false, blink: Math.sin(t * 2 + i) > 0.97, t, mood: moodFor(i) }));
   renderer.render(scene, camera);
 });

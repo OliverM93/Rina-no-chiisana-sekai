@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CROP_BY_ID, CROPS, harvestCount } from './crops';
 import { FLOWER_BY_SEED, GARDEN_FLOWER, itemDef } from './items';
-import { RECIPE_BY_FIND, RECIPES } from './recipes';
+import { RECIPES, RECIPES_BY_FIND } from './recipes';
 import { cropsAt } from './seedstand';
 
 describe('Gemüse & Kräuter', () => {
@@ -42,9 +42,9 @@ describe('Gemüse & Kräuter', () => {
   });
 
   it('die meisten Rezepte lernt Lina bei der ersten Ernte', () => {
-    expect(RECIPE_BY_FIND['tomate']).toBe('tomatensalat');
-    expect(RECIPE_BY_FIND['karotte']).toBe('karottensuppe');
-    expect(RECIPE_BY_FIND['thymian']).toBe('ratatouille');
+    expect(RECIPES_BY_FIND['tomate']).toEqual(['tomatensalat']);
+    expect(RECIPES_BY_FIND['karotte']).toEqual(['karottensuppe']);
+    expect(RECIPES_BY_FIND['thymian']).toEqual(['ratatouille']);
   });
 
   it('am Stand gibt es zu jeder Jahreszeit Gemüse, im Winter aber weniger', () => {

@@ -6,9 +6,10 @@ import { catalogMeta } from '../data/catalog';
 import { CROP_BY_ID } from '../data/crops';
 import { FURNITURE_BY_ITEM } from '../data/furniture';
 import { itemDef } from '../data/items';
-import { RECIPE_BY_FIND, RECIPES } from '../data/recipes';
+import { RECIPES, RECIPES_BY_FIND } from '../data/recipes';
 import { cropsAt } from '../data/seedstand';
 import { recipeWhere } from './crafting';
+import { giveItem } from './gameplay';
 import { DINNER_RIPPCHEN, dinnerTakeaway } from './dinner';
 import { Session } from './session';
 
@@ -27,7 +28,16 @@ describe('Linas Küche: Kohl, AirFryer, Rippchen', () => {
     expect(CROP_BY_ID.kohl?.kind).toBe('gemuese');
     expect(itemDef('samen-kohl')?.category).toBe('samen');
     expect(cropsAt('herbst').here.map((c) => c.id)).toContain('kohl');
-    expect(RECIPE_BY_FIND['kohl']).toBeTruthy();
+    expect(RECIPES_BY_FIND['kohl']).toEqual(expect.arrayContaining(['krautsalat', 'kohleintopf', 'okonomiyaki']));
+  });
+
+  it('der erste Kohl bringt alle Kohl-Ideen auf einmal: Krautsalat, Kohleintopf und Okonomiyaki', () => {
+    const s = newTestSession();
+    for (const id of ['krautsalat', 'kohleintopf', 'okonomiyaki']) expect(s.data?.recipes, id).not.toContain(id);
+    giveItem(s, 'kohl', 1);
+    for (const id of ['krautsalat', 'kohleintopf', 'okonomiyaki']) expect(s.data?.recipes, id).toContain(id);
+    // Tamagoyaki und Karaage (AirFryer) kennt Lina von Anfang an
+    expect(s.data?.recipes).toEqual(expect.arrayContaining(['tamagoyaki', 'barsch-karaage']));
   });
 
   it('der AirFryer ist ein kleines Küchengerät im Katalog und hat eigene Rezepte', () => {

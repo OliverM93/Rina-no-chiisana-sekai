@@ -12,6 +12,10 @@ export const FESTIVAL_INFO: Record<FestivalId, { name: string; toast: string; /*
   ostern: { name: 'Ostern', toast: '🐣 Frohe Ostern! Irgendwo im Dorf sind bunte Eier versteckt …' },
   halloween: { name: 'Halloween', toast: '🎃 Halloween! Vor den Häusern leuchten Kürbisse.' },
   geburtstag: { name: 'Linas Geburtstag', toast: '🎂 Alles Liebe zum Geburtstag, Lina! Schau mal, wer dir gratulieren will …' },
+  // Japanische Jahreszeiten-Momente, die Lina ins Dorf gebracht hat (kommen jedes Jahr wieder)
+  hanami: { name: 'Hanami', toast: '🌸 Hanami! Die Bäume im Dorf blühen rosa – Zeit für ein Picknick unter Blüten.' },
+  tanabata: { name: 'Tanabata', toast: '🎋 Tanabata! Auf dem Dorfplatz steht ein Bambus voller Wunschzettel.' },
+  tsukimi: { name: 'Tsukimi', toast: '🌕 Tsukimi! Heute ist Herbstvollmond – Zeit zum Mondschauen.' },
 };
 
 export interface FestGift {
@@ -43,6 +47,12 @@ export const FEST_GIFTS: Partial<Record<FestivalId, Record<string, FestGift>>> =
   silvester: {
     gisela: { itemId: 'gluecksklee', count: 1, lines: ['Guten Rutsch, Kindchen!', 'Hier, ein Glücksklee. Und rutsch nicht wirklich aus – das hab ich letztes Jahr gemacht.'] },
   },
+  hanami: {
+    jens: { itemId: 'dango', count: 2, lines: ['Hanami, ma chérie! 🌸', 'Ich hab Dango gemacht – rosa, weiß, grün, wie in Kyoto.', 'Sehen fast aus wie Macarons am Spieß. Fast. Nu, probier mal!'] },
+  },
+  tsukimi: {
+    oli: { itemId: 'dango', count: 3, lines: ['Lini, heute ist Tsukimi! 🌕', 'Jens hat mir gezeigt, wie man Dango macht. Sie sind ein bisschen eckig geworden.', 'Heute Abend gucken wir den Mond an, ja? Du hast gesagt, man sieht da einen Hasen drin. Ich will den Hasen sehen.'] },
+  },
   ostern: {
     gisela: { itemId: 'osterei', count: 3, lines: ['Frohe Ostern, Kindchen! 🐣', 'Ich hab Eier gefärbt. Die blauen sind die schönsten. Die anderen auch, aber die blauen mehr.'] },
   },
@@ -68,6 +78,31 @@ export const FEST_LINES: Partial<Record<FestivalId, Record<string, readonly stri
   ostern: {
     thalia: ['Frohe Ostern!', 'Wusstest du, dass der Ostertermin vom Mond abhängt? Erster Sonntag nach dem ersten Frühlingsvollmond. Den Termin hab ich in meinen Kalender eingetragen. Mit Party-Emoji.'],
     christin: ['Frohe Ostern!', 'Ich hab die Ostereier nach Farben sortiert versteckt. Damit es ordentlich bleibt.'],
+  },
+  hanami: {
+    gisela: ['Kindchen, du und dein „Hanami“.', 'Unter Bäumen sitzen und Blüten angucken – das hieß bei uns früher „Sonntag“.', '… Aber schön ist es. Das geb ich zu. Ausnahmsweise.'],
+    olaf: ['Hanami, sagt Lina. Blüten gucken.', 'Ich wollte die Blüten an einem Baum zählen. Bei 112 hab ich aufgehört und einfach nur geguckt.', 'Das war die beste Rechnung des Jahres.'],
+    christin: ['Die Blüten fallen wirklich überall hin.', '… Heute fege ich nicht. Lina sagt, beim Hanami gehört das dazu. Ich halte das aus. Glaub ich.'],
+    oli: ['Lini, die Bäume sind ganz rosa! Wie in deinen Animes.', 'Machen wir ein Hanami-Picknick? Ich trag den Korb. Du suchst den schönsten Baum aus.'],
+    lars: ['Hanami! Picknick unter Kirschblüten.', 'Als Arzt sag ich: Pollenflug. Als Bruder sag ich: Wo ist die Picknickdecke?'],
+    thalia: ['HANAMI! Party unter Blüten!', 'In Japan sitzen da Hunderte Leute mit Decken im Park. Wir sind zu acht – plus Winston.', 'Und trotzdem die beste Hanami-Party der Welt. Ich hab beschlossen.'],
+  },
+  tanabata: {
+    gisela: ['Tanabata, sagst du? Wünsche auf Zettel schreiben und an einen Bambus hängen?', 'Ich hab geschrieben: „Dass alle gesund bleiben.“ Und klein drunter: „Und dass Lars öfter anruft.“', 'Er wohnt zwar im Dorf. Trotzdem.'],
+    olaf: ['Auf meinem Tanzaku steht: „Gute Zinsen für alle.“', 'Christin sagt, das ist kein Wunsch, das ist ein Haushaltsplan. Ich sag: beides.'],
+    christin: ['Ich hab die Wunschzettel am Bambus nach Farben sortiert.', 'Auf meinem steht: „Ordnung im Dorf.“ Und darunter, ganz klein: „Dass es allen gut geht.“', 'Das ist eigentlich das Wichtigere. Aber das andere passte besser in die Zeile.'],
+    oli: ['Ich hab auch einen Wunschzettel aufgehängt, Lini.', 'Was draufsteht, verrat ich nicht. … Okay, nur so viel: Du kommst drin vor. Zweimal.'],
+    jens: ['Tanabata, ma chérie! Ich hab drei Wunschzettel geschrieben.', 'Einen für Paris, einen für Kyoto und einen für eine Business-Class-Lounge mit Glitzer.', 'Man soll ja groß träumen. Nu freilich.'],
+    lars: ['Tanabata! Mein Wunschzettel ist ganz vernünftig:', '„Ein Wolfram-Stein. Als Wertanlage.“ In Druckbuchstaben, damit es auch ankommt.'],
+    thalia: ['Weißt du, was ich auf meinen Tanzaku geschrieben hab?', '„Lina soll aufhören, mich zu verkuppeln.“ … Kleiner Scherz!', 'Da steht: „Noch ganz viele Partys mit Lina.“'],
+  },
+  tsukimi: {
+    gisela: ['Mondschauen? Tsukimi? Kindchen, den Mond guck ich mir seit Jahrzehnten an.', '… Aber noch nie mit Klößchen am Spieß. Das probier ich heute. Wer nicht wagt, der nicht gewinnt.'],
+    olaf: ['Heute ist der Mond ganz rund. Ich hab im Kalender nachgeschaut.', 'Lina sagt „Tsukimi“ dazu. Ich sag: ein ordentlicher Mond.'],
+    christin: ['Ich hab für heute Abend Decken rausgelegt. Gefaltet. Fürs Mondschauen.', 'Lina sagt, zum Tsukimi stellt man Gräser in eine Vase. Ich hab sie gerade gerückt.'],
+    jens: ['Tsukimi, ma chérie. In Kyoto hab ich den Herbstmond über einem Teich gesehen.', 'Nu, und heute sehen wir ihn über unserem Dorf. Genauso schön. Fast schöner – du bist ja dabei.'],
+    lars: ['Vollmond heute. In der Praxis heißt das: Alle schlafen schlecht und kommen morgen zu mir.', 'Aber „Tsukimi“ klingt netter. Ich guck heute Abend mit.'],
+    thalia: ['Tsukimi! Mond gucken mit Snacks. Das ist quasi eine Party, nur leiser.', 'Ich bring Musik mit. Leise Musik. … Mittelleise.'],
   },
   halloween: {
     jens: ['Buh! 👻', 'Ich bin ein sehr eleganter Vampir. Mit Umhang aus Samt. Die Zähne sind aus dem Bastelladen.'],

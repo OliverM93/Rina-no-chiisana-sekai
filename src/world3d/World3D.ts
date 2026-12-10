@@ -25,7 +25,10 @@ import { CROP_BY_ID } from '../data/crops';
 import { itemCountLabel, itemDef, type ToolId, TOOLS } from '../data/items';
 import { FISH_BY_ID, type FishHabitat } from '../data/species';
 import { fillPlaceholders, INTERACTIONS } from '../data/interactions';
-import { NPCS } from '../data/npcs';
+import { NPC_BY_ID, NPCS } from '../data/npcs';
+import { activityCues, EPISODES, GIFT_CUES, type MangaCue, type Mood } from '../data/manga';
+import { answerJapanQuestion, japanQuestion, mangaCue, postponeJapanQuestion } from '../game/manga';
+import { JAPAN_QUESTION_LATER, type JapanQuestion } from '../data/japanisch';
 import { giselaToolLines, GISELA_WELCOME, GISELA_WELCOME_2, GISELA_WELCOME_XMAS } from '../data/npcs/gisela';
 import { WINTER_LOOKS } from '../data/npcs/looks';
 import { INTRO_LINES } from '../data/story';
@@ -86,6 +89,8 @@ import { activeWish, askWish, canFolkDance, checkWishLetter, folkDance, fulfillW
 import { OLAF_CALENDAR_JOKES } from '../data/npcs/olaf';
 import type { DecorCommand, FxKind } from '../game/session';
 import { Particles3D } from './Particles3D';
+import { Manga3D } from './Manga3D';
+import { Portraits } from './Portrait3D';
 import {
   activeBait,
   biteFish,
@@ -227,6 +232,10 @@ export class World3D {
   private unsubscribers: Array<() => void> = [];
   private weather: Weather3D;
   private particles: Particles3D;
+  /** Manga-Zeichen & Lautmalerei über den Köpfen */
+  private manga!: Manga3D;
+  /** Porträts fürs Dialogfenster */
+  private readonly portraits = new Portraits();
   private fishing: Fishing3D;
   private insects: Insects3D;
   private garden: Garden3D;
@@ -263,6 +272,8 @@ export class World3D {
   /** erst nach dem Verlassen eines Ausgangs-Feldes darf er wieder auslösen */
   private exitArmed = true;
   private winston: Winston | null = null;
+  /** Wie oft Lina den Kater gestreichelt hat (wechselt die Lautmalerei ab, nicht gespeichert) */
+  private katerPets = 0;
   /** Kater, der schwarze Kater (erst, wenn Olaf und Christin da sind) */
   private kater: Kater | null = null;
   /** Kater zu Hause auf dem Katzenkissen (eigene Figur, liegt nur da) */
@@ -395,6 +406,8 @@ export class World3D {
     this.leaves = this.makeLeaves();
     this.weather = new Weather3D(this.scene);
     this.particles = new Particles3D(this.scene);
+    this.manga = new Manga3D(this.scene, this.tweens);
+    session.portrait = (who, mood) => this.portrait(who, mood);
     this.footprints = new Footprints3D(this.scene);
     this.fishing = new Fishing3D(this.scene);
     this.fishing.onBite = () => this.session.bus.emit('sfx', 'biss');
@@ -408,7 +421,7 @@ export class World3D {
     this.yardDorf = new Yard3D(this.scene, this.view.terrain.heightAt, YARD_AREA);
     this.yardInsel = new Yard3D(this.scene, this.view.terrain.heightAt, INSEL_YARD_AREA);
     this.digSpots = new DigSpots3D(this.scene, session, this.view);
-    this.festivals = new Festivals3D(this.scene, session.map, this.view.terrain.heightAt);
+    this.festivals = new Festivals3D(this.scene, session.map, this.view.terrain.heightAt, () => [...this.view.trees.values()].map((t) => t.crown));
     session.livePositions = () => {
       const out: Record<string, { x: number; y: number }> = {};
       const p = this.player;
@@ -438,6 +451,7 @@ export class World3D {
       session.bus.on('game:started', () => this.startPlay()),
       session.bus.on('appearance:changed', (a) => this.player?.setAppearance(a)),
       session.bus.on('fx', (f) => this.playFx(f.kind, f.npc, f.x, f.y)),
+      session.bus.on('manga', (cue) => this.playManga(cue)),
       session.bus.on('state:changed', () => {
         this.syncMapObjects();
         this.updateMailbox();
@@ -985,6 +999,7 @@ export class World3D {
       return;
     }
     this.cutscene = true;
+    this.episode('olaf');
     player.cancelPath();
     const grid = this.session.map.grid;
     const lt = player.tile;
@@ -1033,6 +1048,7 @@ export class World3D {
     const data = this.session.data;
     if (!player || !gisela || !data || data.flags.giselaWelcomed) return;
     this.cutscene = true;
+    this.episode('gisela');
     player.cancelPath();
     const grid = this.session.map.grid;
     const lt = player.tile;
@@ -1968,7 +1984,8 @@ export class World3D {
             endScene();
             const lines = finishActivity(this.session, def.id, r);
             this.session.bus.emit('fx', { kind: 'herzen', npc: id });
-            this.npcDialog(npc, lines, npcHearts(this.session, id));
+            for (const cue of activityCues(def.id, id, r.rank)) mangaCue(this.session, cue);
+            this.npcDialog(npc, lines, npcHearts(this.session, id), activityCues(def.id, id, r.rank).find((c) => c.who === id)?.mood);
           },
           onCancel: () => {
             endScene();
@@ -2022,17 +2039,52 @@ export class World3D {
     };
   }
 
-  private npcDialog(npc: Npc, lines: string[], hearts: number) {
+  /** „Was heißt …?“ – Lina erklärt ein Wort (oder später), die Person reagiert in ihrer eigenen Stimme */
+  private japanQuestionDialog(npc: Npc, q: JapanQuestion) {
+    const id = npc.def.id;
+    mangaCue(this.session, { who: id, mark: 'frage', mood: 'staunen', seconds: 2 });
+    this.session.bus.emit('dialog:open', {
+      title: npc.def.name,
+      speaker: id,
+      mood: 'staunen',
+      hearts: npcHearts(this.session, id),
+      lines: [...q.ask],
+      choices: [
+        {
+          label: '📓 Erklären',
+          onSelect: () => {
+            const reply = answerJapanQuestion(this.session, q);
+            mangaCue(this.session, { who: id, mood: q.mood ?? 'freude', mark: q.mood === 'rot' ? 'blueten' : 'funkeln' });
+            this.npcDialog(npc, [...reply], npcHearts(this.session, id), q.mood ?? 'freude');
+          },
+        },
+        {
+          label: 'Ein andermal',
+          onSelect: () => {
+            postponeJapanQuestion(this.session);
+            this.npcDialog(npc, [JAPAN_QUESTION_LATER[id] ?? 'Okay, ein andermal!'], npcHearts(this.session, id));
+          },
+        },
+      ],
+    });
+  }
+
+  private npcDialog(npc: Npc, lines: string[], hearts: number, mood?: Mood) {
     const id = npc.def.id;
     const title = npc.def.name;
     this.session.bus.emit('dialog:open', {
       title,
+      speaker: id,
+      mood,
       hearts,
       lines,
       choices: [
         {
           label: '💬 Plaudern',
           onSelect: () => {
+            // ab und zu fragt jemand, was ein japanisches Wort heißt (höchstens einmal am Tag)
+            const q = japanQuestion(this.session, id);
+            if (q) return this.japanQuestionDialog(npc, q);
             const o = chatWithNpc(this.session, id);
             this.npcDialog(npc, o.lines, o.hearts);
           },
@@ -2045,7 +2097,7 @@ export class World3D {
               npcId: id,
               onPick: (itemId) => {
                 const o = giftToNpc(this.session, id, itemId);
-                if (o) this.npcDialog(npc, o.lines, o.hearts);
+                if (o) this.npcDialog(npc, o.lines, o.hearts, GIFT_CUES[o.reaction].mood);
                 else npc.endTalk();
               },
               onCancel: () => this.npcDialog(npc, [id === 'gisela' ? 'Na? Doch nichts? Macht nix, Kindchen.' : 'Doch nichts? Kein Problem!'], npcHearts(this.session, id)),
@@ -2739,9 +2791,14 @@ export class World3D {
           const mx = (player.x + oli.x) / 2;
           const my = (player.y + oli.y) / 2;
           this.fxAt('herzen', mx, my, -0.25, 0.1);
+          mangaCue(this.session, { who: 'lina', laut: 'chu' });
         }, KISS * 350);
         window.setTimeout(() => {
           this.kissBusy = false;
+          // danach: beide mit roten Wangen, Blütenblätter schweben (Shōjo-Moment)
+          player.showMood('rot', 3.2);
+          oli.showMood('rot', 3.2);
+          mangaCue(this.session, { who: 'oli', mark: 'blueten' });
           then();
         }, KISS * 1000 + 100);
       }, 180);
@@ -2842,6 +2899,7 @@ export class World3D {
       return;
     }
     this.cutscene = true;
+    this.episode('oli');
     player.cancelPath();
     const grid = this.session.map.grid;
     const lt = player.tile;
@@ -2942,6 +3000,14 @@ export class World3D {
     });
   }
 
+  /** Folgen-Titelkarte wie im Anime (jeder Einzug ist eine neue Folge) – mit kleinem Jingle */
+  private episode(id: string) {
+    const ep = EPISODES[id];
+    if (!ep) return;
+    this.session.bus.emit('manga:folge', ep);
+    this.session.bus.emit('sfx', 'folge');
+  }
+
   /** Einzugsszene: Bewohner kommt zu Lina, sagt Hallo; `side` = von links (-1) oder rechts (1) */
   private npcArrival(id: string, welcome: readonly string[], side: number, after?: () => void) {
     const player = this.player;
@@ -2954,6 +3020,7 @@ export class World3D {
       return;
     }
     this.cutscene = true;
+    this.episode(id);
     player.cancelPath();
     const grid = this.session.map.grid;
     const lt = player.tile;
@@ -3669,6 +3736,7 @@ export class World3D {
     const data = this.session.data;
     if (!player || !data) return;
     this.cutscene = true;
+    this.episode('insel');
     const grid = this.session.map.grid;
     const spots: Tile[] = [{ x: 26, y: 50 }, { x: 26, y: 54 }, { x: 28, y: 49 }, { x: 28, y: 55 }, { x: 30, y: 50 }, { x: 30, y: 54 }, { x: 31, y: 52 }];
     const guests: Npc[] = [];
@@ -3850,6 +3918,7 @@ export class World3D {
       k.purr();
       this.fxAt('herzen', k.x, k.y, -0.3);
     }
+    mangaCue(this.session, { who: 'kater', laut: this.katerPets++ % 2 === 0 ? 'nyaa' : 'fuwafuwa' });
     this.session.bus.emit('dialog:open', {
       title: KATER_NAME,
       lines: r.lines,
@@ -3867,6 +3936,7 @@ export class World3D {
     w.pet(sleeping);
     if (!sleeping) {
       this.session.bus.emit('sfx', 'bellen');
+      mangaCue(this.session, { who: 'winston', laut: 'wan' });
       this.fxAt('herzen', w.x, w.y, -0.45);
     }
     this.session.bus.emit('dialog:open', {
@@ -4480,12 +4550,15 @@ export class World3D {
       style.transform = `rotate(${roll.toFixed(2)}deg) scale(${fx.zoom.toFixed(3)})`;
       if (!this.tipsyOn) this.nextHiccup = t + 12;
       this.tipsyOn = true;
+      player.baseMood = buzz > 0.5 ? 'beschwipst' : null;
       if (buzz > 0.7 && t > this.nextHiccup && !this.session.uiBlocking) {
         this.nextHiccup = t + 18 + (hashString(`hicks:${Math.floor(t)}`) % 14);
         this.session.bus.emit('toast', { text: HICCUP_TOASTS[hashString(`hicks:${Math.floor(t)}`) % HICCUP_TOASTS.length] });
+        mangaCue(this.session, { who: 'lina', laut: 'hikku' });
       }
     } else if (this.tipsyOn) {
       this.tipsyOn = false;
+      player.baseMood = null;
       style.filter = '';
       style.transform = '';
       this.session.bus.emit('toast', { text: SOBER_TOAST });
@@ -5328,6 +5401,46 @@ export class World3D {
     this.particles.burst(kind, new THREE.Vector3(px, ground + lift, pz));
   }
 
+  /** Die sichtbare Figur zu einer ID: 'lina', Bewohner (draußen, zu Hause, als Gast oder Besuch) */
+  private charOf(who: string): Character | null {
+    if (who === 'lina') return this.player;
+    const guest = this.guestChars.get(who);
+    if (guest?.visible) return guest;
+    if (who === this.visitorId && this.visitor?.visible) return this.visitor;
+    if (who === 'oli' && this.homeOli?.visible) return this.homeOli;
+    const npc = this.npcs.get(who);
+    return npc?.present && npc.char.visible ? npc.char : null;
+  }
+
+  /** Bus-Event `manga`: Gesichtsausdruck, Manga-Zeichen und Lautmalerei an einer Figur */
+  private playManga(cue: MangaCue) {
+    if (cue.who === 'kater' || cue.who === 'winston') {
+      const pos = cue.who === 'winston' ? (this.winston ? { x: this.winston.x, y: this.winston.y } : null) : this.session.inside ? this.homeCatPos : this.kater ? { x: this.kater.x, y: this.kater.y } : null;
+      if (!pos) return;
+      const px = pos.x * UNIT;
+      const pz = pos.y * UNIT;
+      const ground = this.session.inside ? 0 : Math.max(0, this.view.terrain.heightAt(px, pz));
+      this.manga.show(new THREE.Vector3(px, ground + 0.45, pz), 0.16, cue.mark, cue.laut);
+      return;
+    }
+    const c = this.charOf(cue.who);
+    if (!c) return;
+    if (cue.mood) c.showMood(cue.mood, cue.seconds);
+    if (cue.mark || cue.laut) {
+      const { center, radius } = c.chibi.headCenter();
+      this.manga.show(center, radius, cue.mark, cue.laut);
+    }
+  }
+
+  /** Porträt für das Dialogfenster (aus der gerade sichtbaren Figur, sonst aus dem Aussehen in den Daten) */
+  private portrait(who: string, mood?: Mood): string | null {
+    const c = this.charOf(who);
+    if (c) return this.portraits.get(c.chibi.spec, mood);
+    const look = who === 'lina' ? this.session.data?.player.appearance : NPC_BY_ID[who]?.appearance;
+    if (!look) return null;
+    return this.portraits.get({ appearance: look, season: this.session.season, day: this.session.today() }, mood);
+  }
+
   /** Bus-Event `fx`: über einem Bewohner, an einer Stelle oder bei Lina */
   private playFx(kind: FxKind, npcId?: string, x?: number, y?: number) {
     const player = this.player;
@@ -5374,6 +5487,8 @@ export class World3D {
 
   dispose() {
     this.renderer.setAnimationLoop(null);
+    this.manga.dispose();
+    this.portraits.dispose();
     this.keys.destroy();
     for (const u of this.unsubscribers) u();
     window.removeEventListener('resize', this.resize);

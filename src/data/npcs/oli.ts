@@ -39,8 +39,8 @@ export const OLI: NpcDef = {
     { from: '23:30', label: 'schläft', activity: { kind: 'zuhause', sleeping: true } },
   ],
   preferences: {
-    loves: ['airfryer-rippchen', 'ruehrei', 'fischbroetchen', 'ei', 'hering', 'dorsch', 'keks', 'glitzerstein', 'kuerbissuppe', 'strauss-rosen', 'strauss-schwarz'],
-    likes: ['wachtelei', 'apfel', 'birne', 'pfirsich', 'barsch', 'scholle', 'bachforelle', 'makrele', 'sonnenblume', 'rose', 'hirschkaefer', 'stein', 'tomate', 'tomatensalat', 'ratatouille', 'kartoffelsuppe', 'strauss-bunt', 'strauss-sonne', 'raeuchermakrele', 'dorsch-gemuese'],
+    loves: ['barsch-karaage', 'airfryer-rippchen', 'ruehrei', 'fischbroetchen', 'ei', 'hering', 'dorsch', 'keks', 'glitzerstein', 'kuerbissuppe', 'strauss-rosen', 'strauss-schwarz'],
+    likes: ['dango', 'wachtelei', 'apfel', 'birne', 'pfirsich', 'barsch', 'scholle', 'bachforelle', 'makrele', 'sonnenblume', 'rose', 'hirschkaefer', 'stein', 'tomate', 'tomatensalat', 'ratatouille', 'kartoffelsuppe', 'strauss-bunt', 'strauss-sonne', 'raeuchermakrele', 'dorsch-gemuese'],
     dislikes: ['weinbergschnecke', 'ohrenqualle'],
   },
   dialogue: {
@@ -67,7 +67,7 @@ export const OLI: NpcDef = {
       { text: ['Weißt du, was ich an dir mag? Du kannst überall schlafen.', 'Sofa, Futon, Auto, Zug. Ich beneide dich ein bisschen. Und ich passe gern auf, dass du nicht rutschst.'] },
       { text: ['Ich hab mir heute die Bento-Box angeschaut, die du für mich gepackt hast.', 'Jedes Fach genau passend. Du hast sogar einen Apfel zum Häschen geschnitzt. Wie kann man so lieb sein?'] },
       { text: ['Fünf Minuten länger liegen bleiben?', '… Okay, zehn. Mit dir und der schweren Decke ist das keine Verschwendung, das ist Pflege.'], when: { phases: ['morgendaemmerung', 'morgen'] } },
-      { text: ['Kürbiszeit! Ich mach die Suppe, du schnitzt das Gesicht?', 'Oder andersrum. Hauptsache, am Ende gibt’s beides. Lini, wollen wir?'], weight: 3 },
+      { text: ['Kürbiszeit! Ich mach die Suppe, du schnitzt das Gesicht?', 'Oder andersrum. Hauptsache, am Ende gibt’s beides. Lini, wollen wir?'], when: { seasons: ['herbst'] }, weight: 3 },
       { text: ['Lini, dein Doktor No läuft heute wieder.', 'Ich hab schon die Taschentücher hingelegt. Und deinen Platz auf dem Sofa freigehalten. Ich bin ein guter Freund.'] },
       { text: ['Wenn Dr. No „Ein Schritt. Dann noch einer.“ sagt, dann krieg ich auch Lust, was zu machen.', 'Aufräumen zum Beispiel. Oder Hanteln. Oder … nee, ich glaub, Hanteln.'] },
       { text: ['Lini, heute Abend Horrorfilm?', 'Ich such einen aus. Einen nicht ganz so gruseligen. … Okay, du suchst aus. Aber ich halte das Kissen.'], weight: 2 },
@@ -93,6 +93,8 @@ export const OLI: NpcDef = {
       { text: ['Im Frühling will ich immer sofort laufen gehen.', 'Meistens halte ich nach zwei Minuten an und mache Fotos von Blüten. Das ist Cardio für die Seele.'], when: { seasons: ['fruehling'] } },
       { text: ['Im Sommer trainiere ich draußen. Barfuß im Sand, ein bisschen wie im Film.', 'Dann kommt eine Möwe und klaut mein Proteinbrot. Die ist jetzt stärker als ich.'], when: { seasons: ['sommer'] } },
       { text: ['Herbst heißt: Kaffee und dicke Pullis.', 'Ich trag den schwarzen Troyer, du trägst deinen Lieblingspulli. Wir sehen aus wie ein Schattentheater. Mit Kuscheln.'], when: { seasons: ['herbst'] } },
+      // Kotatsu-Abend: Winter, abends, zu Hause – und eine Kotatsu steht im Haus
+      { text: ['Lini … unter der Kotatsu ist es so poka poka. Ich steh nie wieder auf.', 'Reichst du mir eine Mikan? … Ich mein: eine Mandarine. Siehst du? Ich lern mit.', 'Noch eine Folge? Eine noch. Dann schlafen wir. … Hier drunter.'], when: { seasons: ['winter'], phases: ['abend', 'abenddaemmerung', 'nacht'], tags: ['kotatsu', 'zuhause'] }, weight: 4 },
       { text: ['Winterabende sind die besten.', 'Decke, Tee, deine Beine auf meinem Schoß. … Und im Hintergrund irgendein Horrorfilm, bei dem ich so tue, als hätte ich keine Angst.'], when: { seasons: ['winter'] } },
       { text: ['Gewitter, Lini! ⚡', 'Ich zähl mit dir die Sekunden. Und wenn es zu laut wird, halt ich die Hand. Also deine. Nicht aus Angst. Aus Prinzip.'], when: { tags: ['wetter-gewitter'] }, weight: 3 },
       { text: ['Heute ist so ein Tag, an dem man nichts muss.', 'Ich hab das sofort ausgenutzt. Seit zehn Minuten sitze ich einfach nur hier. Es ist großartig.'], when: { tags: ['wetter-wolkig'] } },
@@ -178,6 +180,13 @@ export const PICNIC_LINES: readonly (readonly string[])[] = [
   ['Ich hab Sandwiches gemacht. Und Kaffee in der Thermoskanne, natürlich.', 'Schau mal, wie schön die Wiese ist.', '… Fast so schön wie du, wenn du in der Sonne blinzelst. Sorry, das musste raus. 😊'],
   ['Picknick mit dir ist das Beste.', 'Kein Laptop, kein Training, keine Bugs. Nur wir zwei und die Sonne.', 'Und Winston, der versucht, mein Sandwich zu klauen.'],
   ['Weißt du noch, unser erstes Date?', 'Ich war so aufgeregt, dass ich meinen Kaffee umgekippt hab.', 'Und du hast gelacht. Da wusste ich: Die ist es.'],
+];
+
+/** Picknick in der Hanami-Woche: unter rosa Blüten */
+export const HANAMI_PICNIC_LINES: readonly string[] = [
+  'Hanami-Picknick! Ich hab extra eine rosa Serviette eingepackt. Passend zu den Bäumen.',
+  'Schau mal, wie die Blüten runterwirbeln … „Hanafubuki“, hast du gesagt. Blütenschnee. Ich merk mir das.',
+  'Ich hab eine Blüte in deinen Haaren entdeckt. Ich lass sie da. Steht dir.',
 ];
 
 /** Sterne gucken (Oli, abends) */

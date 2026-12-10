@@ -3,7 +3,7 @@
  */
 import { craft, type CraftResult, learn, missing } from '../core/crafting';
 import { itemDef, maxStackOf } from '../data/items';
-import { RECIPE_BY_FIND, RECIPE_BY_ID, recipeOfItem, RECIPES, type RecipeDef } from '../data/recipes';
+import { RECIPE_BY_ID, RECIPES_BY_FIND, recipeOfItem, RECIPES, type RecipeDef } from '../data/recipes';
 import { itemIconUrl } from '../gfx/items';
 import type { Session } from './session';
 
@@ -46,8 +46,7 @@ export function onItemObtained(session: Session, itemId: string): boolean {
     if (!learnRecipe(session, card.id)) session.bus.emit('toast', { text: `Das Rezept „${recipeName(card)}“ kennst du schon.` });
     return true;
   }
-  const idea = RECIPE_BY_FIND[itemId];
-  if (idea) learnRecipe(session, idea);
+  for (const idea of RECIPES_BY_FIND[itemId] ?? []) learnRecipe(session, idea);
   return false;
 }
 

@@ -1624,6 +1624,14 @@ body:has(.dialog-layer) .decor-bar {
   }
 }
 
+/* Für Elemente, die mit `opacity: 0` warten und dann (mit `forwards`) sichtbar bleiben sollen –
+   `fade-in` blendet nur zur eigenen Deckkraft auf und bliebe dort bei 0 */
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
+}
+
 /* ---------------------------------------------------------------- M5: Einrichtung */
 
 .decor-start {
@@ -2166,7 +2174,30 @@ body:has(.dialog-layer) .decor-bar {
   letter-spacing: 0.06em;
   color: var(--night-star);
   opacity: 0;
-  animation: fade-in 1.6s ease-out 3s forwards;
+  animation: appear 1.6s ease-out 3s forwards;
+}
+
+/* Tsukimi: Vollmond mit zartem Mondhasen (links oben, das Sternbild steht rechts) */
+.stars-overlay .tsukimi-moon {
+  position: absolute;
+  top: 6%;
+  left: 10%;
+  width: min(15vw, 150px);
+  text-align: center;
+  opacity: 0;
+  animation: appear 2s ease-out 0.4s forwards;
+}
+.tsukimi-moon svg {
+  width: 100%;
+  overflow: visible;
+}
+.tsukimi-moon .moon-disc {
+  fill: var(--night-moon);
+  filter: drop-shadow(0 0 14px var(--night-moon));
+}
+.tsukimi-moon .moon-hare {
+  fill: var(--night-moon-shade);
+  opacity: 0.75;
 }
 
 @keyframes constellation-line {
@@ -2810,6 +2841,42 @@ body:has(.dialog-layer) .decor-bar {
 .nb-moment .nb-head {
   margin-top: 10px;
 }
+/* Japanisch-Notizen: großes Kana, Umschrift, Bedeutung */
+.nb-words {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.nb-word {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ui-accent) 7%, transparent);
+}
+.nb-word dt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.nb-word dd {
+  margin: 0;
+  line-height: 1.4;
+  font-size: 0.92rem;
+}
+.nb-kana {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ui-accent);
+}
+.nb-romaji {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  font-style: italic;
+}
 
 /* Einrichten: Vorrat, Farben, Katalog-Knopf */
 .decor-cell {
@@ -3256,4 +3323,254 @@ body:has(.dialog-layer) .decor-bar {
 .card.zusammen .zs-choose-title {
   margin-top: 0;
   font-size: 0.85rem;
+}
+
+/* ---------------------------------------------------------------- Manga-Bildsprache (Japan-Faktor) */
+
+/* Kana-Schrift: abgerundet, wo es sie gibt (Mac: Hiragino Maru, Windows: Yu Gothic / Meiryo) */
+.kana {
+  font-family: 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, 'Noto Sans CJK JP', 'Noto Sans JP', Nunito, sans-serif;
+}
+
+/* Kleines Porträt über dem Dialogfenster, Hintergrund mit Rasterton wie im Manga */
+.dialog-portrait {
+  position: absolute;
+  top: -78px;
+  left: 18px;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  border: 3.5px solid var(--ui-border);
+  background:
+    radial-gradient(color-mix(in srgb, var(--ui-accent) 38%, transparent) 1.3px, transparent 1.8px) 0 0 / 7px 7px,
+    var(--ui-panel);
+  box-shadow: 0 4px 0 var(--ui-border);
+  overflow: hidden;
+  animation: portrait-in 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.dialog-portrait img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dialog-box.with-portrait .dialog-title {
+  left: 116px;
+}
+
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Ausruf („LINA!“, „!!“): etwas größer und ein kurzes Wackeln – wie ein Manga-Ausruf */
+.dialog-text.shout {
+  font-size: 20.5px;
+  font-weight: 900;
+  animation: shout 0.42s ease-out both;
+}
+
+@keyframes shout {
+  0% {
+    transform: scale(1.06) rotate(-0.8deg);
+  }
+  25% {
+    transform: translate(-2px, 0) rotate(0.6deg);
+  }
+  50% {
+    transform: translate(2px, 0) rotate(-0.4deg);
+  }
+  75% {
+    transform: translate(-1px, 0);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Manga-Panel beim Herz-Aufstieg: schräges Bild mit Rasterton, Speedlines, Porträt und Kana-Schriftzug */
+.manga-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(var(--toast-strip) + 4px);
+  display: flex;
+  justify-content: center;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.manga-panel-frame {
+  position: relative;
+  width: min(440px, calc(100% - 40px));
+  height: 190px;
+  background: var(--ui-panel);
+  border: 4px solid var(--ui-text);
+  box-shadow: 8px 8px 0 color-mix(in srgb, var(--ui-text) 30%, transparent);
+  overflow: hidden;
+  transform: rotate(-2deg);
+  animation: manga-panel 2.3s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+.manga-panel-tone {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(color-mix(in srgb, var(--ui-accent) 55%, transparent) 1.6px, transparent 2.1px) 0 0 / 9px 9px;
+}
+
+.manga-panel-lines {
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(from 0deg at 30% 55%, transparent 0deg 5deg, color-mix(in srgb, var(--ui-text) 12%, transparent) 5deg 6deg);
+}
+
+.manga-panel-face {
+  position: absolute;
+  left: 8px;
+  bottom: -6px;
+  width: 190px;
+  height: 190px;
+}
+
+.manga-panel-laut {
+  position: absolute;
+  left: 190px;
+  right: 8px;
+  top: 34px;
+  text-align: center;
+  font-family: 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, 'Noto Sans CJK JP', 'Noto Sans JP', Nunito, sans-serif;
+  font-size: 54px;
+  font-weight: 900;
+  font-style: italic;
+  -webkit-text-stroke: 3px var(--ui-text);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--ui-panel);
+  transform: rotate(-6deg);
+  animation: manga-laut 0.5s 0.12s cubic-bezier(0.34, 1.8, 0.64, 1) both;
+}
+
+.manga-panel-caption {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: var(--ui-text);
+  color: var(--ui-panel);
+  font-weight: 900;
+  font-size: 15px;
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+
+@keyframes manga-panel {
+  0% {
+    opacity: 0;
+    transform: translateX(-60px) rotate(-6deg) scale(0.9);
+  }
+  14% {
+    opacity: 1;
+    transform: rotate(-2deg);
+  }
+  84% {
+    opacity: 1;
+    transform: rotate(-2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(40px) rotate(-1deg);
+  }
+}
+
+@keyframes manga-laut {
+  from {
+    opacity: 0;
+    transform: rotate(-6deg) scale(1.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-6deg) scale(1);
+  }
+}
+
+/* Folgen-Titelkarte wie im Anime (beim Einzug) */
+.manga-episode {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 36;
+  pointer-events: none;
+}
+
+.manga-episode-card {
+  min-width: min(520px, calc(100% - 40px));
+  padding: 22px 34px 20px;
+  background:
+    radial-gradient(color-mix(in srgb, var(--ui-accent) 30%, transparent) 1.4px, transparent 1.9px) 0 0 / 10px 10px,
+    var(--ui-panel);
+  border: 4px solid var(--ui-text);
+  border-radius: 6px;
+  box-shadow: 10px 10px 0 var(--ui-accent);
+  text-align: center;
+  animation: manga-episode 3.6s ease-in-out both;
+}
+
+.manga-episode-nr {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--ui-accent-dark);
+  text-transform: uppercase;
+}
+
+.manga-episode-jp {
+  margin-left: 8px;
+  font-family: 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, 'Noto Sans CJK JP', 'Noto Sans JP', Nunito, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.manga-episode-title {
+  margin-top: 6px;
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--ui-text);
+  line-height: 1.2;
+}
+
+.manga-episode-show {
+  margin-top: 10px;
+  font-family: 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', 'Yu Gothic', Meiryo, 'Noto Sans CJK JP', 'Noto Sans JP', Nunito, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ui-text-soft);
+  letter-spacing: 0.2em;
+}
+
+@keyframes manga-episode {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  10% {
+    opacity: 1;
+    transform: scaleX(1.04);
+  }
+  14% {
+    transform: none;
+  }
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }

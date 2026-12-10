@@ -19,7 +19,7 @@ export const palette = {
   /** Schnee: Fußspuren & Atemwölkchen */
   snow: { base: '#ffffff', print: '#c9dbe8', breath: '#f4f8fb' },
   /** Sternenhimmel (Sterne gucken mit Oli) */
-  night: { sky: '#1e2350', star: '#fff6d8' },
+  night: { sky: '#1e2350', star: '#fff6d8', moon: '#fff1c2', moonShade: '#e3cf92' },
   rainbow: { red: '#ff8a8a', orange: '#ffc27a', yellow: '#fff08a', green: '#9ce59a', blue: '#8ac8ff', violet: '#b79af0' },
   stone: { light: '#e3e0e6', base: '#c9c4cf', dark: '#a9a3b2' },
 

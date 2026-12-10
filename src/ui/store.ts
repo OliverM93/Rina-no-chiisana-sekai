@@ -26,7 +26,7 @@ export interface UIState {
   confirm: ConfirmRequest | null;
   /** Tasche, Verkaufskiste, Briefkasten, Geschenk-Auswahl */
   panel: UiPanel | null;
-  toast: { id: number; text: string; icon?: string } | null;
+  toast: { id: number; text: string; icon?: string; soft?: boolean } | null;
   /** Olis Gruß (Intro) aus dem Spielmenü geöffnet */
   intro: boolean;
 }
@@ -66,8 +66,27 @@ export function useUI(): UIState {
 }
 
 let toastId = 0;
-export function showToast(text: string, icon?: string) {
-  ui.set({ toast: { id: ++toastId, text, icon } });
+/** Nebensächliche Hinweise, die warten, bis der gerade gezeigte weg ist (höchstens ein paar) */
+const softToasts: Array<{ text: string; icon?: string }> = [];
+
+/**
+ * Hinweis oben in der Mitte zeigen. Ein `soft`-Hinweis (z. B. neues Wort im Notizbuch) verdrängt keinen anderen,
+ * sondern wartet; ein normaler Hinweis schiebt einen gerade gezeigten `soft`-Hinweis zurück in die Warteschlange.
+ */
+export function showToast(text: string, icon?: string, soft = false) {
+  const now = ui.state.toast;
+  if (soft && now) {
+    if (softToasts.length < 4) softToasts.push({ text, icon });
+    return;
+  }
+  if (now?.soft) softToasts.unshift({ text: now.text, icon: now.icon });
+  ui.set({ toast: { id: ++toastId, text, icon, soft } });
+}
+
+/** Gezeigten Hinweis ausblenden – wartet noch ein nebensächlicher, kommt er jetzt dran. */
+export function hideToast() {
+  const next = softToasts.shift();
+  ui.set({ toast: next ? { id: ++toastId, ...next, soft: true } : null });
 }
 
 /** Zählt bei jeder Änderung am Spielzustand hoch – zum Neuzeichnen von Anzeigen. */

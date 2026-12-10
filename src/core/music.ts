@@ -39,6 +39,7 @@ export type Mood =
   | 'abend-lagerfeuer'
   | 'abend-grillen'
   | 'abend-laterne'
+  | 'abend-stadtlichter'
   | 'nacht-mond'
   | 'nacht-eule'
   | 'nacht-sternschnuppe'
@@ -131,6 +132,8 @@ export const MOODS: Record<Mood, MoodDef> = {
   // Abend
   'abend-lagerfeuer': { ...base, name: 'Lagerfeuer', bpm: 72, root: 57, scale: DORIAN, progressions: [[0, 3, 0, 4], [0, 6, 3, 0]], density: 0.42, lead: 'zupf', lead2: 'floete', accomp: 'zupf' },
   'abend-grillen': { ...base, name: 'Grillenkonzert', bpm: 84, root: 62, scale: MAJOR_PENTA, progressions: [[0, 3, 4, 3], [0, 4, 2, 3]], density: 0.45, lead: 'marimba', lead2: 'spieluhr', accomp: 'arp' },
+  // Stadtlichter: weiches E-Piano, Septakkorde, laufender Bass – wie eine Abendfahrt durch eine Stadt voller Lichter (City-Pop-Gefühl, ohne Fernost-Klischee)
+  'abend-stadtlichter': { ...base, name: 'Stadtlichter', bpm: 92, root: 63, scale: MAJOR, progressions: [[3, 2, 1, 0], [3, 2, 5, 4], [1, 4, 0, 5]], density: 0.5, lead: 'epiano', lead2: 'glocke', accomp: 'pad', sevenths: true, drums: 'besen', swing: 0.08 },
   'abend-laterne': { ...base, name: 'Laternenweg', bpm: 96, root: 58, scale: MAJOR, progressions: [[0, 4, 0, 3], [5, 1, 4, 0]], beats: 6, density: 0.5, lead: 'floete', lead2: 'glocke', accomp: 'walzer' },
   // Nacht
   'nacht-mond': { ...base, name: 'Mondschein', bpm: 56, root: 62, scale: MINOR_PENTA, progressions: [[0, 3, 2, 4], [0, 2, 3, 0]], density: 0.25, lead: 'glocke', lead2: 'spieluhr', accomp: 'pad', bass: false },
@@ -158,7 +161,7 @@ export const MOODS: Record<Mood, MoodDef> = {
 export const THEMES: Partial<Record<Mood, readonly Mood[]>> = {
   tag: ['tag', 'tag-bach', 'tag-picknick', 'tag-wolken', 'tag-schmetterling'],
   morgen: ['morgen', 'morgen-nebel', 'morgen-vogel', 'morgen-kaffee'],
-  abend: ['abend', 'abend-lagerfeuer', 'abend-grillen', 'abend-laterne'],
+  abend: ['abend', 'abend-lagerfeuer', 'abend-grillen', 'abend-laterne', 'abend-stadtlichter'],
   nacht: ['nacht', 'nacht-mond', 'nacht-eule', 'nacht-sternschnuppe'],
   regen: ['regen', 'regen-pfuetze', 'regen-fenster', 'regen-schirm'],
   schnee: ['schnee', 'schnee-schlitten', 'schnee-kamin', 'schnee-wald'],

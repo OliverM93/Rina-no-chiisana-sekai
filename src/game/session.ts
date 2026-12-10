@@ -9,6 +9,7 @@ import type { PlacedItem, Room, RoomLayout } from '../core/room';
 import { INSEL_YARD_AREA, YARD_AREA, YARD_AREAS, type YardId } from '../data/yard';
 import { RECIPE_BY_ID, START_RECIPES } from '../data/recipes';
 import type { Appearance } from '../core/appearance';
+import type { Episode, MangaCue, MangaPanel, Mood } from '../data/manga';
 import type { RoundResult } from './unternehmungen';
 import { Emitter } from '../core/events';
 import { createNpcState } from '../core/friendship';
@@ -38,6 +39,7 @@ import type { InteractionContext } from '../data/interactions';
 import { syncAlbum } from './album';
 import { INSEL_BOOT_TOAST } from '../data/insel';
 import { syncInsel } from './insel';
+import { learnFromLines } from './manga';
 
 /** Arten von Partikel-Effekten */
 export type FxKind = 'staub' | 'platsch' | 'funkeln' | 'herzen' | 'erde' | 'konfetti' | 'atem';
@@ -49,6 +51,10 @@ export interface DialogChoice {
 
 export interface DialogRequest {
   title?: string;
+  /** Wer spricht (Bewohner-ID oder 'lina') – für das kleine Porträt; ohne Angabe wird es aus dem Titel erkannt */
+  speaker?: string;
+  /** Gesichtsausdruck im Porträt */
+  mood?: Mood;
   /** Herzen neben dem Namen (Freundschaft) */
   hearts?: number;
   lines: string[];
@@ -118,6 +124,8 @@ export type DecorCommand =
 export interface Toast {
   text: string;
   icon?: string;
+  /** Nebensache (z. B. neues Wort im Notizbuch): wartet, bis der gerade gezeigte Hinweis weg ist, und verdrängt ihn nicht */
+  soft?: boolean;
 }
 
 export type GameEvents = {
@@ -152,7 +160,7 @@ export type GameEvents = {
   /** Lautstärke geändert */
   'settings:changed': { musicVolume: number; sfxVolume: number };
   /** Ein Geräusch abspielen (siehe audio/Audio.ts) */
-  sfx: 'kuss' | 'schritt' | 'schritt-holz' | 'aufheben' | 'tuer' | 'platsch' | 'biss' | 'fang' | 'kescher' | 'dialog' | 'klick' | 'muenzen' | 'bauen' | 'bellen' | 'gackern' | 'graben' | 'herz' | 'post' | 'foto' | 'uke-c' | 'uke-am' | 'uke-f' | 'uke-g';
+  sfx: 'kuss' | 'schritt' | 'schritt-holz' | 'aufheben' | 'tuer' | 'platsch' | 'biss' | 'fang' | 'kescher' | 'dialog' | 'klick' | 'muenzen' | 'bauen' | 'bellen' | 'gackern' | 'graben' | 'herz' | 'post' | 'folge' | 'foto' | 'uke-c' | 'uke-am' | 'uke-f' | 'uke-g';
   /**
    * Partikel-Effekt (siehe world3d/Particles3D.ts). Ort in Welteinheiten, `npc` = über diesem Bewohner,
    * ohne Ort = bei Lina.
@@ -164,6 +172,12 @@ export type GameEvents = {
   'overlay:fade': boolean;
   /** Text mitten auf der Abblende (z. B. „Zwei Wochen Hawaii …“); null = weg */
   'overlay:caption': string | null;
+  /** Manga-Reaktion einer Figur: Gesichtsausdruck, Zeichen, Lautmalerei (siehe `game/manga.ts`) */
+  manga: MangaCue;
+  /** Manga-Panel (Herz-Aufstieg): kurzes Bild mit Porträt, Rasterton und großem Schriftzug */
+  'manga:panel': MangaPanel;
+  /** Folgen-Titelkarte wie im Anime (Einzug) */
+  'manga:folge': Episode;
   /** Einrichtungsmodus: an/aus, was gerade gehalten wird */
   'decor:state': DecorState;
   /** Oberfläche → Welt: Einrichten steuern */
@@ -177,6 +191,8 @@ export class Session {
   readonly yardLayout: RoomLayout;
   /** Form des Inselgartens vor der Strandhütte */
   readonly yardLayoutInsel: RoomLayout;
+  /** Kleines Porträt (Bild-URL) einer Figur mit Gesichtsausdruck für das Dialogfenster – setzt die 3D-Welt */
+  portrait: (who: string, mood?: Mood) => string | null = () => null;
   /** Wo sind Lina & die Bewohner gerade (Welteinheiten)? Setzt die 3D-Welt – für Thalias Karte */
   livePositions: () => Record<string, { x: number; y: number }> = () => ({});
   /** Steht Lina gerade in ihrem Garten? */
@@ -224,6 +240,8 @@ export class Session {
     this.yardLayoutInsel = buildYardLayout(this.map, INSEL_YARD_AREA, YARD_INSEL_ID, 'Inselgarten');
     this.saves = new SaveManager(storage, this.spawnPoint(), clock, { ...this.saveOptions, yardLayout: this.yardLayout, yardInselLayout: this.yardLayoutInsel });
     this.season = getSeason(clock());
+    // Japanisch-Notizbuch: Wörter, die in Gesprächen fallen, schreibt Lina sich von selbst auf
+    this.bus.on('dialog:open', (req) => learnFromLines(this, req.lines));
   }
 
   readonly saveOptions = { isKnownItem, npcIds: NPCS.map((n) => n.id), defaultHouse: STARTER_HOUSE, houseRules: HOUSE_RULES, furnitureInfo, isKnownRecipe: (id: string) => id in RECIPE_BY_ID, startRecipes: START_RECIPES };

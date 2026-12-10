@@ -39,6 +39,8 @@ const cssVars: Record<string, string> = {
   '--ui-sky': palette.ui.sky,
   '--night-sky': palette.night.sky,
   '--night-star': palette.night.star,
+  '--night-moon': palette.night.moon,
+  '--night-moon-shade': palette.night.moonShade,
   '--rb-red': palette.rainbow.red,
   '--rb-orange': palette.rainbow.orange,
   '--rb-yellow': palette.rainbow.yellow,

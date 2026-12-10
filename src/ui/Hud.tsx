@@ -1,12 +1,13 @@
 /**
  * Anzeige oben: Uhrzeit, Datum, Jahreszeit und Menü-Knopf.
  */
+import { MangaOverlay } from './MangaOverlay';
 import { useEffect, useState } from 'preact/hooks';
-import { formatDate, formatTime, getDayPhase, getSeason, type Season, SEASON_ICONS, SEASON_LABELS } from '../core/time';
+import { formatDate, formatTime, getDayPhase, getSeason, SEASON_ICONS, SEASON_LABELS } from '../core/time';
 import { WEATHER_ICONS, WEATHER_LABELS } from '../core/weather';
 import { isFireworkTime } from '../core/festivals';
 import { itemDef } from '../data/items';
-import { CONSTELLATION_BY_SEASON } from '../data/sternbilder';
+import { skyOn } from '../data/sternbilder';
 import { currentWeather, ownedTools, toggleTool } from '../game/nature';
 import { itemIconUrl } from '../gfx/items';
 import type { Session } from '../game/session';
@@ -50,7 +51,7 @@ export function Hud({ session }: { session: Session }) {
     <>
       {/* Regenbogen nur draußen – drinnen sieht man keinen Himmel */}
       {weather.rainbow && !inside && <div class="rainbow-overlay" aria-hidden="true" />}
-      {stars && <StarsOverlay season={season} />}
+      {stars && <StarsOverlay now={now} />}
       <div class={`door-fade ${fade ? 'on' : ''}`} aria-hidden="true" />
       {caption && fade && (
         <div class="fade-caption pop-in" aria-hidden="true">
@@ -58,6 +59,7 @@ export function Hud({ session }: { session: Session }) {
         </div>
       )}
       {isFireworkTime(now) && !inside && <FireworksOverlay />}
+      <MangaOverlay session={session} />
       <div class="hud-clock pop-in">
         <div class="hud-time">
           <span class="hud-phase">{PHASE_ICON[getDayPhase(now)]}</span>
@@ -129,9 +131,12 @@ export function Hud({ session }: { session: Session }) {
   );
 }
 
-/** Sternenhimmel oben im Bild mit ein paar Sternschnuppen (die Kamera zeigt keinen echten Himmel) */
-function StarsOverlay({ season }: { season: Season }) {
-  const sign = CONSTELLATION_BY_SEASON[season];
+/**
+ * Sternenhimmel oben im Bild mit ein paar Sternschnuppen (die Kamera zeigt keinen echten Himmel).
+ * Zu Tanabata leuchtet das Sommerdreieck, zu Tsukimi steht der Vollmond mit dem Mondhasen am Himmel.
+ */
+function StarsOverlay({ now }: { now: Date }) {
+  const { sign, moon } = skyOn(now);
   const stars = Array.from({ length: 46 }, (_, i) => ({ x: (i * 37.7) % 100, y: ((i * 53.3) % 40) + (i % 3) * 2, s: 1 + (i % 3), d: (i % 7) * 0.4 }));
   return (
     <div class="stars-overlay" aria-hidden="true">
@@ -149,6 +154,23 @@ function StarsOverlay({ season }: { season: Season }) {
         </svg>
         <span class="constellation-name">{sign.name}</span>
       </div>
+      {moon && (
+        <div class="tsukimi-moon">
+          {/* Der Hase im Mond, der Reiskuchen stampft – ganz zart, wie Mondflecken */}
+          <svg viewBox="0 0 100 100" role="presentation">
+            <circle class="moon-disc" cx="50" cy="50" r="48" />
+            <g class="moon-hare">
+              <ellipse cx="40" cy="58" rx="13" ry="10" />
+              <circle cx="30" cy="46" r="7" />
+              <ellipse cx="25" cy="32" rx="2.6" ry="9" transform="rotate(-18 25 32)" />
+              <ellipse cx="31" cy="31" rx="2.6" ry="9" transform="rotate(8 31 31)" />
+              <path d="M62 64 h16 l-3 12 h-10 z" />
+              <rect x="56" y="40" width="3" height="22" rx="1.5" transform="rotate(-25 57 51)" />
+            </g>
+          </svg>
+          <span class="constellation-name kana">十五夜 · Vollmond</span>
+        </div>
+      )}
       {[0, 1, 2].map((i) => (
         <span key={`s${i}`} class="shooting-star" style={{ top: `${8 + i * 9}%`, left: `${20 + i * 25}%`, animationDelay: `${1 + i * 2.3}s` }} />
       ))}

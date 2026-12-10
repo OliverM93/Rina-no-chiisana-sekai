@@ -6,6 +6,7 @@ import { hashString } from '../core/rng';
 import { type TvChannel, type TvEpisode, TV_BY_ID } from '../data/tv';
 import { learnRecipe } from './crafting';
 import { addFriendship } from './gameplay';
+import { learnFromLines } from './manga';
 import type { Session } from './session';
 
 export function episodeToday(session: Session, ch: TvChannel): TvEpisode {
@@ -34,6 +35,8 @@ export function watchTv(session: Session, channelId: string, withOli: boolean): 
     }
   }
   if (ep.recipe) learnRecipe(session, ep.recipe);
+  // japanische Wörter aus dem Anime landen im Notizbuch
+  learnFromLines(session, lines);
   session.changed();
   session.save();
   return { channel: ch, episode: ep, lines };

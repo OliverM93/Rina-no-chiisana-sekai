@@ -21,6 +21,15 @@
 - ✅ **Winterkleidung (Dez. 2026):** Im Winter tragen die Bewohner draußen Jacke & Mütze passend zu ihrem Stil (Mantel,
   Daunenjacke, Parka; Strick-, Bommel-, Schieber-, Baskenmütze, Ohrenschützer) – drinnen und auf der Insel ihre normalen
   Sachen (D53). Winston bekommt dazu einen himbeerroten Hundemantel mit Teddykragen.
+- ✅ **Japan-Faktor (Dez. 2026):** „Linas Welt durch Linas Brille“ – vier Pakete (D54):
+  **A Manga-Bildsprache** (9 Gesichtsausdrücke, Manga-Zeichen, Kana-Lautmalerei, Dialog-Porträts, wackelnde Ausrufe,
+  Manga-Panel bei neuem Herz, „Folgen“-Titelkarten bei Einzügen), **B Japanisch über Lina** (Notizbuch-Reiter
+  „日本語 Japanisch“, Wörter aus Gesprächen/Briefen/Fernsehen, „Was heißt …?“-Fragen der Bewohner, Okonomiyaki,
+  Tamagoyaki, Barsch-Karaage), **C Jahreszeiten-Momente** (Hanami, Tanabata, Tsukimi, Kotatsu-Abend; Sommerdreieck und
+  Vollmond beim Sterne gucken), **D Kleinigkeiten** (Anime-Kanal, Purikura-Rahmen, Abendlied „Stadtlichter“).
+  Nebenbei behoben: Krautsalat war nie lernbar (Kohleintopf überschrieb die Kohl-Idee), bevorzugte Gesprächszeilen
+  (Regen, Party …) kamen beim ersten Gespräch nie zuerst dran, Olis „Kürbiszeit!“ kam das ganze Jahr, der Name des
+  Sternbilds beim Sterne gucken blieb unsichtbar (Animation blendete nur bis Deckkraft 0 auf).
 - **Als Nächstes denkbar:** Fotomodus & Tagebuch, Oma Giselas Geburtstag (Datum offen), Blumen-Kreuzungen,
   siehe „Ideen-Parkplatz“ und „Offene Fragen“ unten.
 - **Game Design:** Wissensbasis in [`game-design/`](game-design/README.md) mit Analyse und priorisierter
