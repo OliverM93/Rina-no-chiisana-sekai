@@ -72,6 +72,10 @@ export const RECIPES: readonly RecipeDef[] = [
   { id: 'omas-gruenkohl', station: 'kueche', result: 'omas-gruenkohl', ingredients: [{ itemId: 'kohl', count: 1 }, { itemId: 'kartoffel', count: 2 }, { itemId: 'rippchen', count: 1 }], wish: 'oma-dessau', hint: 'Oma Gisela hat ein Grünkohl-Rezept aus Dessau …' },
   { id: 'kohleintopf', station: 'kueche', result: 'kohleintopf', ingredients: [{ itemId: 'kohl', count: 1 }, { itemId: 'kartoffel', count: 2 }, { itemId: 'karotte', count: 1 }], fund: 'kohl', hint: 'Pflanz Kohl im Beet …' },
   // AirFryer (Linas Küchengerät aus dem Möbelkatalog – kocht nur dort)
+  // Japanisch kochen (Lina lernt Japanisch – und kocht leidenschaftlich gern, am liebsten mit Kohl)
+  { id: 'okonomiyaki', station: 'kueche', result: 'okonomiyaki', ingredients: [{ itemId: 'kohl', count: 1 }, { itemId: 'ei', count: 2 }, { itemId: 'karotte', count: 1 }], fund: 'kohl', hint: 'Pflanz Kohl im Beet …' },
+  { id: 'tamagoyaki', station: 'kueche', result: 'tamagoyaki', ingredients: [{ itemId: 'ei', count: 3 }], start: true, hint: '' },
+  { id: 'barsch-karaage', station: 'airfryer', result: 'barsch-karaage', ingredients: [{ itemId: 'barsch', count: 1 }, { itemId: 'ei', count: 1 }], start: true, hint: '' },
   { id: 'airfryer-rippchen', station: 'airfryer', result: 'airfryer-rippchen', ingredients: [{ itemId: 'rippchen', count: 2 }, { itemId: 'krautsalat', count: 1 }], start: true, hint: '' },
   { id: 'airfryer-pommes', station: 'airfryer', result: 'airfryer-pommes', ingredients: [{ itemId: 'kartoffel', count: 2 }], start: true, hint: '' },
   { id: 'kohlchips', station: 'airfryer', result: 'kohlchips', count: 2, ingredients: [{ itemId: 'kohl', count: 1 }], start: true, hint: '' },
@@ -103,8 +107,11 @@ export const RECIPES: readonly RecipeDef[] = [
 
 export const RECIPE_BY_ID: Readonly<Record<string, RecipeDef>> = Object.fromEntries(RECIPES.map((r) => [r.id, r]));
 export const START_RECIPES: readonly string[] = RECIPES.filter((r) => r.start).map((r) => r.id);
-/** Gegenstand → Rezept, das beim ersten Fund gelernt wird */
-export const RECIPE_BY_FIND: Readonly<Record<string, string>> = Object.fromEntries(RECIPES.filter((r) => r.fund).map((r) => [r.fund as string, r.id]));
+/** Gegenstand → Rezepte, die beim ersten Fund gelernt werden (Kohl z. B. bringt gleich mehrere Ideen) */
+export const RECIPES_BY_FIND: Readonly<Record<string, readonly string[]>> = RECIPES.filter((r) => r.fund).reduce<Record<string, string[]>>((acc, r) => {
+  (acc[r.fund as string] ??= []).push(r.id);
+  return acc;
+}, {});
 
 /** Rezeptkarten als Brief-Geschenk: `rezept-<id>` */
 export const RECIPE_ITEM_PREFIX = 'rezept-';

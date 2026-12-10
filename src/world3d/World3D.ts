@@ -27,7 +27,8 @@ import { FISH_BY_ID, type FishHabitat } from '../data/species';
 import { fillPlaceholders, INTERACTIONS } from '../data/interactions';
 import { NPC_BY_ID, NPCS } from '../data/npcs';
 import { activityCues, EPISODES, GIFT_CUES, type MangaCue, type Mood } from '../data/manga';
-import { mangaCue } from '../game/manga';
+import { answerJapanQuestion, japanQuestion, mangaCue, postponeJapanQuestion } from '../game/manga';
+import { JAPAN_QUESTION_LATER, type JapanQuestion } from '../data/japanisch';
 import { giselaToolLines, GISELA_WELCOME, GISELA_WELCOME_2, GISELA_WELCOME_XMAS } from '../data/npcs/gisela';
 import { WINTER_LOOKS } from '../data/npcs/looks';
 import { INTRO_LINES } from '../data/story';
@@ -2038,6 +2039,36 @@ export class World3D {
     };
   }
 
+  /** „Was heißt …?“ – Lina erklärt ein Wort (oder später), die Person reagiert in ihrer eigenen Stimme */
+  private japanQuestionDialog(npc: Npc, q: JapanQuestion) {
+    const id = npc.def.id;
+    mangaCue(this.session, { who: id, mark: 'frage', mood: 'staunen', seconds: 2 });
+    this.session.bus.emit('dialog:open', {
+      title: npc.def.name,
+      speaker: id,
+      mood: 'staunen',
+      hearts: npcHearts(this.session, id),
+      lines: [...q.ask],
+      choices: [
+        {
+          label: '📓 Erklären',
+          onSelect: () => {
+            const reply = answerJapanQuestion(this.session, q);
+            mangaCue(this.session, { who: id, mood: q.mood ?? 'freude', mark: q.mood === 'rot' ? 'blueten' : 'funkeln' });
+            this.npcDialog(npc, [...reply], npcHearts(this.session, id), q.mood ?? 'freude');
+          },
+        },
+        {
+          label: 'Ein andermal',
+          onSelect: () => {
+            postponeJapanQuestion(this.session);
+            this.npcDialog(npc, [JAPAN_QUESTION_LATER[id] ?? 'Okay, ein andermal!'], npcHearts(this.session, id));
+          },
+        },
+      ],
+    });
+  }
+
   private npcDialog(npc: Npc, lines: string[], hearts: number, mood?: Mood) {
     const id = npc.def.id;
     const title = npc.def.name;
@@ -2051,6 +2082,9 @@ export class World3D {
         {
           label: '💬 Plaudern',
           onSelect: () => {
+            // ab und zu fragt jemand, was ein japanisches Wort heißt (höchstens einmal am Tag)
+            const q = japanQuestion(this.session, id);
+            if (q) return this.japanQuestionDialog(npc, q);
             const o = chatWithNpc(this.session, id);
             this.npcDialog(npc, o.lines, o.hearts);
           },

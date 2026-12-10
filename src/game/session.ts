@@ -39,6 +39,7 @@ import type { InteractionContext } from '../data/interactions';
 import { syncAlbum } from './album';
 import { INSEL_BOOT_TOAST } from '../data/insel';
 import { syncInsel } from './insel';
+import { learnFromLines } from './manga';
 
 /** Arten von Partikel-Effekten */
 export type FxKind = 'staub' | 'platsch' | 'funkeln' | 'herzen' | 'erde' | 'konfetti' | 'atem';
@@ -123,6 +124,8 @@ export type DecorCommand =
 export interface Toast {
   text: string;
   icon?: string;
+  /** Nebensache (z. B. neues Wort im Notizbuch): wartet, bis der gerade gezeigte Hinweis weg ist, und verdrängt ihn nicht */
+  soft?: boolean;
 }
 
 export type GameEvents = {
@@ -237,6 +240,8 @@ export class Session {
     this.yardLayoutInsel = buildYardLayout(this.map, INSEL_YARD_AREA, YARD_INSEL_ID, 'Inselgarten');
     this.saves = new SaveManager(storage, this.spawnPoint(), clock, { ...this.saveOptions, yardLayout: this.yardLayout, yardInselLayout: this.yardLayoutInsel });
     this.season = getSeason(clock());
+    // Japanisch-Notizbuch: Wörter, die in Gesprächen fallen, schreibt Lina sich von selbst auf
+    this.bus.on('dialog:open', (req) => learnFromLines(this, req.lines));
   }
 
   readonly saveOptions = { isKnownItem, npcIds: NPCS.map((n) => n.id), defaultHouse: STARTER_HOUSE, houseRules: HOUSE_RULES, furnitureInfo, isKnownRecipe: (id: string) => id in RECIPE_BY_ID, startRecipes: START_RECIPES };

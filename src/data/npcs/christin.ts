@@ -39,7 +39,7 @@ export const CHRISTIN: NpcDef = {
   ],
   preferences: {
     loves: ['lavendel', 'vergissmeinnicht', 'rose', 'ikebana', 'obstsalat', 'lavendelkekse', 'gruener-salat', 'strauss-lavendel', 'strauss-kraeuter'],
-    likes: ['kohlchips', 'ei', 'wachtelei', 'tulpe', 'sonnenblume', 'wildblumen', 'jakobsmuschel', 'herzmuschel', 'pfirsich', 'apfel', 'salat', 'schnittlauch', 'basilikum', 'petersilie', 'karottensuppe', 'strauss-sonne', 'strauss-bunt', 'strauss-rosen'],
+    likes: ['tamagoyaki', 'kohlchips', 'ei', 'wachtelei', 'tulpe', 'sonnenblume', 'wildblumen', 'jakobsmuschel', 'herzmuschel', 'pfirsich', 'apfel', 'salat', 'schnittlauch', 'basilikum', 'petersilie', 'karottensuppe', 'strauss-sonne', 'strauss-bunt', 'strauss-rosen'],
     dislikes: ['ast', 'stein', 'weinbergschnecke', 'waldameise', 'strandkrabbe', 'aal'],
   },
   dialogue: {

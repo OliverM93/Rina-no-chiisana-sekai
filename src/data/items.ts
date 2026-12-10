@@ -104,6 +104,7 @@ const list: ItemDef[] = [
   { id: 'gruener-salat', name: 'Gemischter Salat', plural: 'Schüsseln gemischter Salat', category: 'essen', price: 100, description: 'Salat, Tomate und Schnittlauch. Knackig und frisch. Christin nickt anerkennend.' },
   { id: 'rippchen', name: 'Rippchen', plural: 'Rippchen', category: 'essen', price: 60, description: 'Rippchen vom Metzger in Leipzsch, Jens bringt sie zum Sonntagsessen mit. Linas Lieblingsessen – am liebsten aus dem AirFryer.' },
   { id: 'airfryer-rippchen', name: 'Knusprige Rippchen', plural: 'Portionen knusprige Rippchen', category: 'essen', price: 260, description: 'Aus dem AirFryer: außen knusprig, innen zart, dazu ein Klecks Krautsalat. Linas Lieblingsessen. Oli hat schon den Tisch gedeckt.' },
+  { id: 'barsch-karaage', name: 'Barsch-Karaage', plural: 'Portionen Barsch-Karaage', category: 'essen', price: 210, description: 'Knusprige Fischhäppchen nach japanischer Art – aus dem AirFryer, ganz ohne Fettspritzer. Vorher sagt Lina „Itadakimasu“.' },
   { id: 'airfryer-pommes', name: 'AirFryer-Pommes', plural: 'Portionen AirFryer-Pommes', category: 'essen', price: 90, description: 'Goldgelb und knusprig, mit ganz wenig Öl. Oma hat erst „pfui“ gesagt – und dann die Hälfte gegessen.' },
   { id: 'kohlchips', name: 'Knusprige Kohlchips', plural: 'Schälchen Kohlchips', category: 'essen', price: 70, description: 'Kohlblätter mit etwas Salz und Paprika, knusprig aus dem AirFryer. Lars nennt sie „ärztlich vertretbare Chips“.' },
   { id: 'krautsalat', name: 'Krautsalat', plural: 'Schüsseln Krautsalat', category: 'essen', price: 80, description: 'Fein gehobelter Kohl mit Karotte und einem Hauch Essig. Gehört zu Rippchen wie Winston zu Lina.' },
@@ -128,6 +129,8 @@ const list: ItemDef[] = [
   { id: 'kokoskekse', name: 'Kokoskekse', plural: 'Kokoskekse', category: 'essen', price: 75, description: 'Omas Keks trifft Inselkokos: knusprig, weiß bestäubt, nach Urlaub duftend.' },
   { id: 'kaesebrett', name: 'Käsebrett', plural: 'Käsebretter', category: 'essen', price: 230, description: 'Ein Brett mit Käse, Apfelspalten und Keksen. Ideal für Filmabende (und Linas Herz).' },
   { id: 'bento', name: 'Bento-Box', plural: 'Bento-Boxen', category: 'essen', price: 120, description: 'Ein Fach mit Omelett, eins mit Möhrchen, eins mit Apfelhäschen. Lina packt sie mit viel Liebe – jedes Fach genau passend.' },
+  { id: 'okonomiyaki', name: 'Okonomiyaki', plural: 'Okonomiyaki', category: 'essen', price: 150, description: 'Herzhafter japanischer Pfannkuchen mit ganz viel Kohl – „gebraten, wie man es mag“. Linas Kohl-Liebe auf Japanisch.' },
+  { id: 'tamagoyaki', name: 'Tamagoyaki', plural: 'Portionen Tamagoyaki', category: 'essen', price: 100, description: 'Süßlich gerolltes Omelett in Scheiben, Lage für Lage. Gehört in jede Bento-Box.' },
   { id: 'blumensalat', name: 'Blumensalat', plural: 'Schüsseln Blumensalat', category: 'essen', price: 140, description: 'Ein bunter Salat mit essbaren Blüten. Zu schön zum Essen – Christin hat trotzdem zweimal genommen.' },
   // Feste
   { id: 'plaetzchen', name: 'Omas Plätzchen', plural: 'Omas Plätzchen', category: 'essen', price: 15, description: 'Zimtsterne, Vanillekipferl, Butterplätzchen. Weihnachten in Keksform.' },

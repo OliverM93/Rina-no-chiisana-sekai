@@ -5,20 +5,74 @@
  * Gelernte Wörter stehen im Spielstand unter `world.dates['jp:<id>']` (Tag des ersten Mals) –
  * so braucht es kein neues Spielstand-Format.
  */
-import { JAPANISCH, JAPANISCH_IDS } from '../data/japanisch';
+import { JAPAN_QUESTIONS, JAPANISCH, JAPANISCH_IDS, type JapanQuestion, WOERTER } from '../data/japanisch';
+import { hashString } from '../core/rng';
 import type { MangaCue } from '../data/manga';
 import { NPCS } from '../data/npcs';
 import type { DialogRequest, Session } from './session';
 
 const key = (id: string) => `jp:${id}`;
 
-/** Ein Wort ins Japanisch-Notizbuch schreiben. Gibt true zurück, wenn es neu ist. */
+/** Ein Wort ins Japanisch-Notizbuch schreiben (mit kleinem Hinweis oben). Gibt true zurück, wenn es neu ist. */
 export function learnWord(session: Session, id: string): boolean {
   const data = session.data;
-  if (!data || !JAPANISCH[id] || data.world.dates[key(id)]) return false;
+  const word = JAPANISCH[id];
+  if (!data || !word || data.world.dates[key(id)]) return false;
   data.world.dates[key(id)] = session.today();
+  session.bus.emit('toast', { text: `📓 Neu im Japanisch-Notizbuch: ${word.kana} (${word.romaji})`, soft: true });
   session.changed();
   return true;
+}
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Erkennungsmuster je Alltagswort (Umschrift und weitere Schreibweisen, nicht mitten in anderen Wörtern) */
+const WORD_PATTERNS: ReadonlyArray<readonly [string, RegExp]> = Object.entries(WOERTER).map(([id, w]) => {
+  const forms = [w.romaji, ...('also' in w ? (w.also ?? []) : [])].map(escape).join('|');
+  return [id, new RegExp(`(?<![\\p{L}])(?:${forms})(?![\\p{L}])`, 'iu')] as const;
+});
+
+/** Welche japanischen Alltagswörter kommen in diesem Text vor? */
+export function wordsInText(text: string): string[] {
+  return WORD_PATTERNS.filter(([, re]) => re.test(text)).map(([id]) => id);
+}
+
+/** Japanische Wörter aus Gesprächen ins Notizbuch übernehmen */
+export function learnFromLines(session: Session, lines: readonly string[]): void {
+  if (!session.data) return;
+  for (const id of new Set(lines.flatMap(wordsInText))) learnWord(session, id);
+}
+
+/**
+ * „Was heißt …?“ – fragt diese Person heute nach einem Wort? Höchstens eine Frage am Tag (im ganzen Dorf),
+ * jede Frage nur einmal, und nur manchmal (reproduzierbar je Tag).
+ */
+export function japanQuestion(session: Session, npcId: string): JapanQuestion | null {
+  const data = session.data;
+  if (!data || data.world.dates['jp-frage'] === session.today()) return null;
+  const open = JAPAN_QUESTIONS.filter((q) => q.npc === npcId && !data.world.dates[`jp-frage:${q.id}`]);
+  if (open.length === 0) return null;
+  if (hashString(`jp-frage:${session.today()}:${npcId}`) % 100 >= QUESTION_CHANCE) return null;
+  return open[0];
+}
+
+/** Chance (in %), dass beim Plaudern eine Frage kommt (wenn heute noch keine kam) */
+export const QUESTION_CHANCE = 35;
+
+/** Lina hat die Frage beantwortet: Wörter ins Notizbuch, Frage erledigt */
+export function answerJapanQuestion(session: Session, q: JapanQuestion): readonly string[] {
+  const data = session.data;
+  if (!data) return q.reply;
+  data.world.dates[`jp-frage:${q.id}`] = session.today();
+  data.world.dates['jp-frage'] = session.today();
+  for (const w of q.words) learnWord(session, w);
+  session.changed();
+  return q.reply;
+}
+
+/** Lina hat gerade keine Zeit: heute keine Frage mehr (die Frage kommt an einem anderen Tag wieder) */
+export function postponeJapanQuestion(session: Session): void {
+  if (session.data) session.data.world.dates['jp-frage'] = session.today();
 }
 
 /** Kennt Lina das Wort schon (aus dem Spiel)? */

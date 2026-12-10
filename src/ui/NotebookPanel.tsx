@@ -1,21 +1,24 @@
 /**
  * Linas Notizbuch (Taste N): Was steht gerade an? Notizen in der Stimme der Bewohner,
- * ohne Häkchen und ohne Prozente (Audit 3, M1). Zwei weitere Reiter: Freundschaften (Herzen und
- * Entdecktes) und das Album der Momente.
+ * ohne Häkchen und ohne Prozente (Audit 3, M1). Weitere Reiter: Freundschaften (Herzen und
+ * Entdecktes), das Album der Momente und Linas Japanisch-Notizen (Wörter und Manga-Laute, die im Spiel vorkamen).
  */
 import { useEffect, useState } from 'preact/hooks';
 import { albumEntries } from '../game/album';
 import { friendPages } from '../game/friends';
+import { learnedWords } from '../game/manga';
+import { JAPANISCH, JAPANISCH_IDS } from '../data/japanisch';
 import { notebook } from '../game/notebook';
 import type { Session } from '../game/session';
 import { ui, useSessionVersion } from './store';
 
-type Tab = 'anstehend' | 'freunde' | 'album';
+type Tab = 'anstehend' | 'freunde' | 'album' | 'japanisch';
 
 const TABS: ReadonlyArray<{ id: Tab; label: string }> = [
   { id: 'anstehend', label: 'Anstehendes' },
   { id: 'freunde', label: 'Freundschaften' },
   { id: 'album', label: 'Album' },
+  { id: 'japanisch', label: '日本語 Japanisch' },
 ];
 
 function Hearts({ on, max }: { on: number; max: number }) {
@@ -77,6 +80,53 @@ function Album({ session }: { session: Session }) {
   );
 }
 
+function WordList({ ids }: { ids: readonly string[] }) {
+  return (
+    <dl class="nb-words">
+      {ids.map((id) => {
+        const w = JAPANISCH[id];
+        return (
+          <div key={id} class="nb-word">
+            <dt>
+              <span class="kana nb-kana" lang="ja" style={w.color ? { color: w.color } : undefined}>
+                {w.kana}
+              </span>
+              <span class="nb-romaji">{w.romaji}</span>
+            </dt>
+            <dd>{w.meaning}</dd>
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
+
+/** Linas Japanisch-Notizen: ohne Zähler, ohne Lücken – nur was schon vorkam */
+function Japanisch({ session }: { session: Session }) {
+  const known = learnedWords(session);
+  const words = known.filter((id) => JAPANISCH[id].kind === 'wort');
+  const laute = known.filter((id) => JAPANISCH[id].kind === 'laut');
+  return (
+    <>
+      <p class="soft nb-intro">Was dir im Dorf auf Japanisch begegnet, schreibst du hier auf – Wörter aus Gesprächen und die Laute, die du über den Köpfen siehst.</p>
+      {known.length === 0 && <p class="soft center">Noch steht hier nichts. Hör beim Plaudern gut zu! 🌸</p>}
+      {words.length > 0 && (
+        <section>
+          <h3 class="nb-head">Wörter</h3>
+          <WordList ids={words} />
+        </section>
+      )}
+      {laute.length > 0 && (
+        <section>
+          <h3 class="nb-head">Manga-Laute</h3>
+          <WordList ids={laute} />
+        </section>
+      )}
+      {known.length > 0 && known.length < JAPANISCH_IDS.length && <p class="nb-note soft">Beim Plaudern, Kochen und in besonderen Momenten kommt bestimmt noch mehr dazu.</p>}
+    </>
+  );
+}
+
 export function NotebookPanel({ session }: { session: Session }) {
   useSessionVersion(session);
   const [tab, setTab] = useState<Tab>('anstehend');
@@ -107,6 +157,7 @@ export function NotebookPanel({ session }: { session: Session }) {
         </div>
         {tab === 'freunde' && <Friends session={session} />}
         {tab === 'album' && <Album session={session} />}
+        {tab === 'japanisch' && <Japanisch session={session} />}
         {tab === 'anstehend' && nothing && <p class="soft center">Gerade steht nichts an. Einfach den Tag genießen. 🌸</p>}
         {tab === 'anstehend' && nb.story.length > 0 && (
           <section>

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { hasIcon } from '../gfx/items';
 import { FISH } from './species';
 import { ITEMS, itemDef } from './items';
-import { RECIPE_BY_FIND, RECIPES } from './recipes';
+import { RECIPES, RECIPES_BY_FIND } from './recipes';
 
 describe('Fischgerichte (Audit F2/W6: Fänge mit Verwendung)', () => {
   const fishRecipes = RECIPES.filter((r) => r.station === 'kueche' && r.ingredients.some((i) => FISH.some((f) => f.id === i.itemId)));
@@ -12,7 +12,7 @@ describe('Fischgerichte (Audit F2/W6: Fänge mit Verwendung)', () => {
     for (const r of fishRecipes.filter((x) => x.fund)) {
       const fish = r.ingredients.find((i) => FISH.some((f) => f.id === i.itemId))!;
       expect(r.fund, r.id).toBe(fish.itemId);
-      expect(RECIPE_BY_FIND[fish.itemId], r.id).toBe(r.id);
+      expect(RECIPES_BY_FIND[fish.itemId], r.id).toContain(r.id);
     }
   });
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { FURNITURE_BY_ITEM } from './furniture';
 import { itemDef, isKnownItem } from './items';
 import { NPCS } from './npcs';
-import { RECIPE_BY_FIND, RECIPE_BY_ID } from './recipes';
+import { RECIPE_BY_ID, RECIPES_BY_FIND } from './recipes';
 import { BOUQUETS, EMPTY_VASE, vaseId, WREATHS } from './straeusse';
 
 describe('Sträuße & Blumendeko', () => {
@@ -39,8 +39,8 @@ describe('Sträuße & Blumendeko', () => {
   });
 
   it('seltene Sträuße lernt Lina beim ersten Mal, wenn sie die Mischfarbe hat', () => {
-    expect(RECIPE_BY_FIND['tulpe-orange']).toBe('strauss-mischfarben');
-    expect(RECIPE_BY_FIND['rose-schwarz']).toBe('strauss-schwarz');
+    expect(RECIPES_BY_FIND['tulpe-orange']).toEqual(['strauss-mischfarben']);
+    expect(RECIPES_BY_FIND['rose-schwarz']).toEqual(['strauss-schwarz']);
     expect(RECIPE_BY_ID['strauss-rosen'].start).toBe(true);
   });
 

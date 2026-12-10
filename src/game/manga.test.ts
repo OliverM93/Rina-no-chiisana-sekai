@@ -1,22 +1,29 @@
 import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_LINA } from '../core/appearance';
 import type { StorageLike } from '../core/save';
-import { JAPANISCH, JAPANISCH_IDS, LAUTE, WOERTER } from '../data/japanisch';
+import { JAPAN_QUESTION_LATER, JAPAN_QUESTIONS, JAPANISCH, JAPANISCH_IDS, LAUTE, WOERTER } from '../data/japanisch';
 import { activityCues, EPISODES, GIFT_CUES, heartUpCue, type MangaCue, MOODS, panelCaption } from '../data/manga';
 import { NPCS } from '../data/npcs';
 import { isShout } from '../ui/DialogBox';
-import { addFriendship, giftToNpc, giveItem, talkToNpc } from './gameplay';
-import { dialogSpeaker, knowsWord, learnedWords, learnWord, mangaCue } from './manga';
+import { addFriendship, giftToNpc, giveItem, markLetterRead, talkToNpc } from './gameplay';
+import { answerJapanQuestion, dialogSpeaker, japanQuestion, knowsWord, learnedWords, learnWord, mangaCue, postponeJapanQuestion, wordsInText } from './manga';
 import { Session } from './session';
 
 vi.mock('../gfx/items', () => ({ itemIconUrl: () => '' }));
 
-function session() {
+function session(clock: () => Date = () => new Date('2026-06-10T14:00:00')) {
   const m = new Map<string, string>();
   const storage: StorageLike = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) };
-  const s = new Session(storage, () => new Date('2026-06-10T14:00:00'));
+  const s = new Session(storage, clock);
   s.startNewGame(DEFAULT_LINA, 'Testdorf');
   return s;
+}
+
+/** Spiel mit verstellbarem Datum (für Tageswechsel) */
+function sessionWithDays() {
+  let day = new Date('2026-06-10T14:00:00');
+  const s = session(() => day);
+  return { s, nextDay: () => void (day = new Date(day.getTime() + 86_400_000)) };
 }
 
 describe('Japanisch: Wörter & Lautmalerei', () => {
@@ -127,5 +134,99 @@ describe('Dialog: Porträt & Ausrufe', () => {
     expect(isShout('Emailleschild „TOILETTE“')).toBe(false);
     expect(isShout('Schön, dass du da bist!')).toBe(false);
     expect(isShout('Es MUSS schief!')).toBe(false);
+  });
+});
+
+describe('Japanisch-Notizbuch: Wörter aus Gesprächen', () => {
+  it('erkennt Wörter in Umschrift und anderen Schreibweisen – auch in Bindestrich-Wörtern', () => {
+    expect(wordsInText('Du sagst vor dem Essen immer so ein Wort. „Itadakimasu“, nicht?')).toEqual(['itadakimasu']);
+    expect(wordsInText('Ich versteh ja nur „Arigato“ und „Sushi“.')).toEqual(['arigatou']);
+    expect(wordsInText('Was heißt „Oma“ auf Japanisch? … „Obaachan“?')).toEqual(['obaachan']);
+    expect(wordsInText('Jedes Fach der Bento-Box genau passend.')).toEqual(['bento']);
+    expect(wordsInText('In Kyoto hab ich gelernt: „Ichi-go ichi-e“.')).toEqual(['ichigoichie']);
+  });
+
+  it('erkennt keine Wörter mitten in anderen Wörtern', () => {
+    expect(wordsInText('Ein Fandango mit Hanamichi und Mikanern')).toEqual([]);
+    expect(wordsInText('Hai, hai! Ein Hai im See.')).toEqual([]);
+  });
+
+  it('jedes Wort aus dem Notizbuch wird an seiner Umschrift erkannt', () => {
+    for (const [id, w] of Object.entries(WOERTER)) expect(wordsInText(`„${w.romaji}“!`), id).toContain(id);
+  });
+
+  it('ein Gespräch mit japanischem Wort schreibt es ins Notizbuch – mit sanftem Hinweis, nur beim ersten Mal', () => {
+    const s = session();
+    const toasts: Array<{ text: string; soft?: boolean }> = [];
+    s.bus.on('toast', (t) => toasts.push(t));
+    s.bus.emit('dialog:open', { title: 'Oma Gisela', lines: ['Du sagst vor dem Essen immer so ein Wort. „Itadakimasu“, nicht?'] });
+    expect(knowsWord(s, 'itadakimasu')).toBe(true);
+    expect(toasts).toEqual([{ text: '📓 Neu im Japanisch-Notizbuch: いただきます (itadakimasu)', soft: true }]);
+    s.bus.emit('dialog:open', { title: 'Oma Gisela', lines: ['Itadakimasu!'] });
+    expect(toasts).toHaveLength(1);
+  });
+
+  it('auch Briefe bringen Wörter mit (Jens schreibt „Oishii!“)', () => {
+    const s = session();
+    s.data!.mail.letters.push({ id: 'b1', from: 'jens', subject: 'Bento', body: 'Genau wie du. Oishii!\n\nOnkel Jens', day: s.today(), read: false, giftTaken: false });
+    markLetterRead(s, 'b1');
+    expect(knowsWord(s, 'oishii')).toBe(true);
+  });
+});
+
+describe('„Was heißt …?“ – Bewohner fragen nach Wörtern', () => {
+  it('Fragen sind vollständig: bekannte Person, echte Wörter, „Ein andermal“-Zeile in ihrer Stimme', () => {
+    const ids = new Set<string>();
+    for (const q of JAPAN_QUESTIONS) {
+      expect(ids.has(q.id), q.id).toBe(false);
+      ids.add(q.id);
+      expect(NPCS.some((n) => n.id === q.npc), q.id).toBe(true);
+      expect(JAPAN_QUESTION_LATER[q.npc], q.id).toBeTruthy();
+      expect(q.words.length, q.id).toBeGreaterThan(0);
+      for (const w of q.words) expect(WOERTER[w as keyof typeof WOERTER], `${q.id}: ${w}`).toBeDefined();
+      expect(q.ask.length * q.reply.length, q.id).toBeGreaterThan(0);
+      if (q.mood) expect(MOODS, q.id).toContain(q.mood);
+    }
+    // jede Person mit Fragen fragt mindestens einmal
+    expect(new Set(JAPAN_QUESTIONS.map((q) => q.npc)).size).toBeGreaterThanOrEqual(7);
+  });
+
+  it('höchstens eine Frage am Tag, jede nur einmal – und irgendwann hat jeder gefragt', () => {
+    const { s, nextDay } = sessionWithDays();
+    const asked: string[] = [];
+    for (let d = 0; d < 400 && asked.length < JAPAN_QUESTIONS.length; d++) {
+      let today = 0;
+      for (const n of NPCS) {
+        const q = japanQuestion(s, n.id);
+        if (!q) continue;
+        today++;
+        expect(asked, q.id).not.toContain(q.id);
+        asked.push(q.id);
+        answerJapanQuestion(s, q);
+        for (const w of q.words) expect(knowsWord(s, w), w).toBe(true);
+      }
+      expect(today).toBeLessThanOrEqual(1);
+      nextDay();
+    }
+    expect(asked).toHaveLength(JAPAN_QUESTIONS.length);
+    for (const n of NPCS) expect(japanQuestion(s, n.id)).toBeNull();
+  });
+
+  it('„Ein andermal“: heute keine Frage mehr, an einem anderen Tag kommt dieselbe wieder', () => {
+    const { s, nextDay } = sessionWithDays();
+    let q = null;
+    for (let d = 0; d < 60 && !q; d++) {
+      q = japanQuestion(s, 'oli');
+      if (!q) nextDay();
+    }
+    expect(q).not.toBeNull();
+    postponeJapanQuestion(s);
+    expect(japanQuestion(s, 'oli')).toBeNull();
+    let again = null;
+    for (let d = 0; d < 60 && !again; d++) {
+      nextDay();
+      again = japanQuestion(s, 'oli');
+    }
+    expect(again?.id).toBe(q!.id);
   });
 });

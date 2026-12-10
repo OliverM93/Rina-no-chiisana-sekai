@@ -33,7 +33,7 @@ import { UkulelePanel } from './UkulelePanel';
 import { NotebookPanel } from './NotebookPanel';
 import { TvPanel } from './TvPanel';
 import { handleArrowKey } from './navigation';
-import { type ConfirmRequest, showToast, ui, useUI } from './store';
+import { type ConfirmRequest, hideToast, showToast, ui, useUI } from './store';
 import { backupHint, requestPersistentStorage } from './backupReminder';
 
 /**
@@ -67,7 +67,7 @@ export function App({ session }: { session: Session }) {
       // Dialoge & Fenster sind vom Menü getrennt: ein offenes Menü schließt sich, wenn sie aufgehen
       // Ein Gespräch, das von selbst beginnt (z. B. jemand kommt zu Lina), schließt reine Ansichtsfenster – sonst lägen beide übereinander
       session.bus.on('dialog:open', (dialog) => ui.set({ dialog, menuOpen: false, ...(ui.state.panel && VIEW_PANELS.includes(ui.state.panel.kind) ? { panel: null } : {}) })),
-      session.bus.on('toast', (t) => showToast(t.text, t.icon)),
+      session.bus.on('toast', (t) => showToast(t.text, t.icon, t.soft)),
       session.bus.on('ui:open', (panel) => ui.set({ panel, menuOpen: false })),
     ];
     if (session.worldReady) onReady();
@@ -282,7 +282,7 @@ function Confirm({ request }: { request: ConfirmRequest }) {
 
 function Toast({ text, icon }: { text: string; icon?: string }) {
   useEffect(() => {
-    const id = window.setTimeout(() => ui.set({ toast: null }), 2600);
+    const id = window.setTimeout(hideToast, 2600);
     return () => window.clearTimeout(id);
   }, [text]);
   return (

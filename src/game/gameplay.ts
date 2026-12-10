@@ -46,7 +46,7 @@ import { bouquetBonus, straussLustLines } from './straussLust';
 import { thaliaMapLines } from './verstecke';
 import { welcomeBackLines } from './willkommen';
 import { GIFT_CUES, heartUpCue, panelCaption } from '../data/manga';
-import { mangaCue } from './manga';
+import { learnFromLines, mangaCue } from './manga';
 
 // ---------------------------------------------------------------------------
 // Tasche & Sternchen
@@ -500,6 +500,7 @@ export function markLetterRead(session: Session, letterId: string) {
   const letter = session.data?.mail.letters.find((l) => l.id === letterId);
   if (letter && !letter.read) {
     letter.read = true;
+    learnFromLines(session, [letter.body]);
     session.changed();
   }
 }
