@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { formatDate, getSeason, SEASON_LABELS } from '../core/time';
 import { drawFramedPhoto, FRAME_STYLES, type FrameStyle, photoFileName } from '../gfx/photoFrame';
+import { learnWord } from '../game/manga';
 import type { Session } from '../game/session';
 import { showToast, ui } from './store';
 
@@ -67,7 +68,15 @@ export function PhotoPanel({ session, image }: { session: Session; image: string
         <div class="photo-frame" ref={holder} />
         <div class="photo-styles">
           {FRAME_STYLES.map((f) => (
-            <button key={f.id} class={`chip small ${style === f.id ? 'active' : ''}`} onClick={() => setStyle(f.id)}>
+            <button
+              key={f.id}
+              class={`chip small ${style === f.id ? 'active' : ''}`}
+              onClick={() => {
+                setStyle(f.id);
+                // Purikura: Die Stempel-Wörter kommen ins Japanisch-Notizbuch
+                if (f.id === 'purikura') for (const w of ['purikura', 'kawaii', 'zuttoissho']) learnWord(session, w);
+              }}
+            >
               {f.label}
             </button>
           ))}
