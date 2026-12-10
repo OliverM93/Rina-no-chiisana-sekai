@@ -1,18 +1,13 @@
 /**
  * Spielmenü: Aussehen, Speichern, Export/Import, Vollbild, Hilfe, Neues Spiel.
  */
+import { formatPlayTime, importNotice } from '../core/saveCompare';
 import { noteExport } from './backupReminder';
 import { useEffect, useState } from 'preact/hooks';
 import type { Session } from '../game/session';
 import { downloadText, pickTextFile } from './files';
 import { showToast, ui } from './store';
 
-function formatPlayTime(sec: number): string {
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  if (h > 0) return `${h} Std. ${m} Min.`;
-  return `${Math.max(1, m)} Min.`;
-}
 
 export function Menu({ session }: { session: Session }) {
   const [help, setHelp] = useState(false);
@@ -46,11 +41,14 @@ export function Menu({ session }: { session: Session }) {
       showToast(result.error);
       return;
     }
+    const notice = importNotice(result.data, session.currentSummary());
     ui.set({
       confirm: {
         title: 'Spielstand laden?',
-        message: `Der Spielstand aus „${result.data.villageName}“ ersetzt dein aktuelles Spiel.`,
-        confirmLabel: 'Laden',
+        message: notice.message,
+        details: notice.details,
+        confirmLabel: notice.danger ? 'Trotzdem laden' : 'Laden',
+        danger: notice.danger,
         onConfirm: () => {
           session.importSave(result.data);
           ui.set({ menuOpen: false });

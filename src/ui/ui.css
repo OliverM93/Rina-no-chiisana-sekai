@@ -225,6 +225,22 @@ body {
   justify-content: center;
 }
 
+.confirm-details {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  list-style: none;
+  border-radius: 14px;
+  background: var(--ui-bg);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--ui-text-soft);
+}
+
+.confirm-details li + li {
+  margin-top: 4px;
+}
+
 /* ---------------------------------------------------------------- Titel */
 
 .title-layer {

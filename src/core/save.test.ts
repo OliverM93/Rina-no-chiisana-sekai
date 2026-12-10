@@ -127,6 +127,16 @@ describe('SaveManager', () => {
     expect(manager.load()?.player.x).toBe(999);
   });
 
+  it('merkt sich den Speicher-Zeitpunkt auch im laufenden Spiel (ein späterer Export trägt ihn mit)', () => {
+    const later = new Date(2026, 11, 8, 21, 14, 0);
+    const manager = new SaveManager(new MemoryStorage(), SPAWN, () => later);
+    const s = freshSave();
+    s.lastPlayedAt = NOW.toISOString();
+    manager.save(s);
+    expect(s.lastPlayedAt).toBe(later.toISOString());
+    expect(JSON.parse(serializeSave(s)).lastPlayedAt).toBe(later.toISOString());
+  });
+
   it('fällt bei beschädigtem Spielstand auf das Backup zurück', () => {
     const storage = new MemoryStorage();
     const manager = new SaveManager(storage, SPAWN, () => NOW);

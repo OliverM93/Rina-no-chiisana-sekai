@@ -24,6 +24,7 @@ import {
   serializeSave,
   type StorageLike,
 } from '../core/save';
+import type { SaveSummary } from '../core/saveCompare';
 import { type Clock, formatIsoDay, getDayPhase, getSeason, type Season } from '../core/time';
 import { parseWeatherOverride, type WeatherKind } from '../core/weather';
 import { buildWorldMap, tileCenter, type WorldMap } from '../core/worldmap';
@@ -392,6 +393,13 @@ export class Session {
     if (!this.data) return null;
     this.save();
     return { fileName: exportFileName(this.clock()), json: serializeSave(this.data) };
+  }
+
+  /** Kurzinfo zum Spiel hier (laufend oder gespeichert) – zum Vergleich, bevor eine Datei es ersetzt */
+  currentSummary(): SaveSummary | null {
+    if (this.data) return { villageName: this.data.villageName, lastPlayedAt: this.clock().toISOString(), playTimeSec: this.playTime() };
+    const saved = this.saves.load();
+    return saved ? { villageName: saved.villageName, lastPlayedAt: saved.lastPlayedAt, playTimeSec: saved.playTimeSec } : null;
   }
 
   /** Prüft eine Datei, ohne sie schon zu übernehmen. */

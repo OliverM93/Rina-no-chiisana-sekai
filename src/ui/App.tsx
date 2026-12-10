@@ -238,6 +238,13 @@ function Confirm({ request }: { request: ConfirmRequest }) {
       <div class="card confirm pop-in" role="alertdialog">
         <h2 class="card-title">{request.title}</h2>
         <p>{request.message}</p>
+        {request.details && (
+          <ul class="confirm-details">
+            {request.details.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+        )}
         <div class="card-actions">
           <button class="btn ghost" onClick={close}>
             {request.cancelLabel ?? 'Lieber nicht'}

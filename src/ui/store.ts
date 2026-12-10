@@ -10,6 +10,8 @@ export type Screen = 'loading' | 'title' | 'editor' | 'playing';
 export interface ConfirmRequest {
   title: string;
   message: string;
+  /** Kleine Zusatzzeilen unter dem Text (z. B. Spielstände im Vergleich) */
+  details?: string[];
   confirmLabel: string;
   cancelLabel?: string;
   danger?: boolean;
