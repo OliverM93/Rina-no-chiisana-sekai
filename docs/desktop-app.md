@@ -68,7 +68,7 @@ Das Spiel erinnert höchstens alle 30 Tage ganz sanft ans Exportieren (`src/ui/b
 | `desktop/main.cjs` | Fenster, Menü, F11, eigenes Protokoll `app://rina/…`, nur eine Instanz gleichzeitig |
 | `desktop/prepare-app.cjs` | kopiert `dist/` nach `desktop/app/` |
 | `desktop/package.json` | Electron + electron-builder, Bau-Einstellungen (dmg, nsis, portable) |
-| `desktop/build/icon.png` | App-Symbol (aus `public/favicon.svg` gerendert) |
+| `desktop/build/icon.png` | App-Symbol (1024 × 1024): Lina als 3D-Chibi aus dem Spiel, frontal gerendert, mit „キラキラ“ auf rosa Strahlenkranz – im Mac-Format (abgerundetes Quadrat mit Rand) |
 | `.github/workflows/desktop.yml` | baut Mac- und Windows-Version auf GitHub |
 
 - **Warum `app://` und nicht einfach die Datei öffnen?** Über `file://` blockiert Chromium die Skripte des Spiels
