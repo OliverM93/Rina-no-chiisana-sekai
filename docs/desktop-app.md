@@ -10,7 +10,7 @@ Am einfachsten über GitHub – dort stehen ein Mac und ein Windows-Rechner zum 
 
 1. GitHub → **Actions** → links **„Desktop-App“** → **„Run workflow“** (Branch `main`).
 2. Nach ca. 5–10 Minuten unten im Lauf unter **Artifacts** herunterladen:
-   - `Rina-no-Chiisana-Sekai-mac` → darin `Rina-no-Chiisana-Sekai-Mac.dmg` (läuft auf Intel- und Apple-Silicon-Macs)
+   - `Rina-no-Chiisana-Sekai-mac` → darin `Rina-no-Chiisana-Sekai-Mac.dmg` (läuft auf Intel- und Apple-Silicon-Macs ab **macOS 12 Monterey**)
    - `Rina-no-Chiisana-Sekai-win` → darin
      - `Rina-no-Chiisana-Sekai-Windows-Setup.exe` (installiert, mit Verknüpfung auf dem Desktop) **oder**
      - `Rina-no-Chiisana-Sekai-Windows-ohne-Installation.exe` (einfach doppelklicken, nichts wird installiert)
@@ -67,7 +67,7 @@ Das Spiel erinnert höchstens alle 30 Tage ganz sanft ans Exportieren (`src/ui/b
 |---|---|
 | `desktop/main.cjs` | Fenster, Menü, F11, eigenes Protokoll `app://rina/…`, nur eine Instanz gleichzeitig |
 | `desktop/prepare-app.cjs` | kopiert `dist/` nach `desktop/app/` |
-| `desktop/package.json` | Electron + electron-builder, Bau-Einstellungen (dmg, nsis, portable) |
+| `desktop/package.json` | Electron + electron-builder, Bau-Einstellungen (dmg, nsis, portable) – Electron bewusst auf **43.x** festgehalten (`~43.10.1`): ab Electron 44 läuft die App erst ab macOS 13 |
 | `desktop/build/icon.png` | App-Symbol (1024 × 1024): Lina als 3D-Chibi aus dem Spiel, frontal gerendert, mit „キラキラ“ auf rosa Strahlenkranz – im Mac-Format (abgerundetes Quadrat mit Rand) |
 | `.github/workflows/desktop.yml` | baut Mac- und Windows-Version auf GitHub |
 
