@@ -13,7 +13,7 @@
     "dist:win": "npm run prepare-app && electron-builder --win --publish never"
   },
   "devDependencies": {
-    "electron": "^45.6.0",
+    "electron": "~43.10.1",
     "electron-builder": "^26.18.0"
   },
   "build": {
@@ -23,6 +23,7 @@
     "files": ["main.cjs", "app/**/*"],
     "mac": {
       "category": "public.app-category.games",
+      "minimumSystemVersion": "12.0",
       "target": [{ "target": "dmg", "arch": ["universal"] }],
       "identity": "-",
       "hardenedRuntime": false,
